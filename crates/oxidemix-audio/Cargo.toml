@@ -1,0 +1,22 @@
+[package]
+name = "oxidemix-audio"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Audio engine traits and zero-dependency stubs for OxideMix (Phase 2)."
+
+[features]
+default = []
+# Tier 2 audio backend and DSP (Phase 3)
+cpal_backend = []
+audio_dsp_pro = []
+# Tier 3 plugin hosting (Phase 4)
+vst3_host = []
+
+[dependencies]
+
+[lints]
+workspace = true

@@ -1,0 +1,212 @@
+name: OxideMix CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  schema-check:
+    name: Schema Contract Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo registry and target
+        uses: Swatinem/rust-cache@v2
+        with:
+          key: schema-check
+
+      - name: Ensure schemars is excluded from default oxidemix-core build
+        run: |
+          if cargo tree -p oxidemix-core --no-default-features | grep -q "schemars"; then
+            echo "ERROR: schemars leaked into default oxidemix-core dependency graph"
+            exit 1
+          fi
+          echo "OK: schemars is strictly gated behind feature 'schema-gen'"
+
+      - name: Generate JSON Schema via feature schema-gen
+        run: |
+          cargo run -p oxidemix-core --features schema-gen --bin oxidemix-schema > /tmp/generated.schema.json
+
+      - name: Verify structural compatibility with frozen v1.0.0 schema and fixture
+        run: |
+          python3 - <<'PY'
+          import json, sys
+
+          with open("schemas/v1.0.0/switcher.schema.json", "r", encoding="utf-8") as f:
+              frozen = json.load(f)
+          with open("/tmp/generated.schema.json", "r", encoding="utf-8") as f:
+              generated = json.load(f)
+          with open("fixtures/oxidemix-default-studio-layout.json", "r", encoding="utf-8") as f:
+              fixture = json.load(f)
+
+          frozen_req = set(frozen.get("required", []))
+          gen_req = set(generated.get("required", []))
+          missing_req = sorted(frozen_req - gen_req)
+          if missing_req:
+              print(f"ERROR: generated schema missing required root keys: {missing_req}")
+              sys.exit(1)
+
+          frozen_props = set(frozen.get("properties", {}).keys())
+          gen_props = set(generated.get("properties", {}).keys())
+          if frozen_props != gen_props:
+              print(f"ERROR: root property drift. frozen={sorted(frozen_props)}, gen={sorted(gen_props)}")
+              sys.exit(1)
+
+          if generated.get("additionalProperties") is not False:
+              print("ERROR: root schema must enforce additionalProperties=false")
+              sys.exit(1)
+
+          defs = generated.get("definitions", {})
+          tally_enum = defs.get("TallyConvention", {}).get("enum")
+          if tally_enum != ["vmix", "conventional"]:
+              print(f"ERROR: unexpected TallyConvention enum: {tally_enum}")
+              sys.exit(1)
+
+          buses_props = set(defs.get("AudioBuses", {}).get("properties", {}).keys())
+          expected_buses = {"M", "A", "B", "C", "D", "E", "F", "G"}
+          if buses_props != expected_buses:
+              print(f"ERROR: AudioBuses keys mismatch: {sorted(buses_props)}")
+              sys.exit(1)
+
+          if fixture.get("schemaVersion") != "1.0.0":
+              print(f"ERROR: fixture schemaVersion drifted: {fixture.get('schemaVersion')}")
+              sys.exit(1)
+
+          missing_in_fixture = sorted(frozen_req - set(fixture.keys()))
+          if missing_in_fixture:
+              print(f"ERROR: fixture missing required keys: {missing_in_fixture}")
+              sys.exit(1)
+
+          if len(fixture.get("overlays", [])) != 4:
+              print("ERROR: fixture overlays length must remain 4 in v1.0.0")
+              sys.exit(1)
+
+          print("OK: generated schema and frozen fixture match v1.0.0 contract")
+          PY
+
+  rust-quality:
+    name: Rust Quality (fmt, clippy, tree)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install minimal Linux GUI headers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            pkg-config libxkbcommon-dev libwayland-dev libx11-dev \
+            libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libfontconfig1-dev
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Cache Cargo registry and target
+        uses: Swatinem/rust-cache@v2
+        with:
+          key: rust-quality
+
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+
+      - name: Run Clippy with warnings denied
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Inspect duplicate dependencies
+        run: cargo tree -d
+
+  test-matrix:
+    name: Test Matrix (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install minimal Linux GUI headers
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            pkg-config libxkbcommon-dev libwayland-dev libx11-dev \
+            libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libfontconfig1-dev
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo registry and target
+        uses: Swatinem/rust-cache@v2
+        with:
+          key: test-matrix-${{ matrix.os }}
+
+      - name: Run workspace tests (default minimal features)
+        run: cargo test --workspace --no-default-features
+
+      - name: Run oxidemix-core schema-gen tests
+        run: cargo test -p oxidemix-core --features schema-gen
+
+  size-budget:
+    name: Size Budget (Release & Bloat)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo registry and target
+        uses: Swatinem/rust-cache@v2
+        with:
+          key: size-budget
+
+      - name: Install cargo-bloat
+        uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-bloat
+
+      - name: Build release headless binary (--no-default-features)
+        run: cargo build --release -p oxidemix-control --no-default-features
+
+      - name: Record binary size and crate bloat report
+        run: |
+          BIN="target/release/oxidemix-control"
+          BYTES=$(stat -c%s "$BIN")
+          MIB=$(awk "BEGIN { printf \"%.2f\", $BYTES / (1024 * 1024) }")
+          CARGO_TARGET_DIR=target/bloat CARGO_PROFILE_RELEASE_STRIP=none cargo bloat \
+            --release \
+            -p oxidemix-control \
+            --no-default-features \
+            --crates -n 20 > /tmp/bloat-report.txt
+          {
+            echo "### Release Size Budget (\`oxidemix-control --no-default-features\`)"
+            echo ""
+            echo "- Stripped binary size: **${BYTES} bytes** (**${MIB} MiB**)"
+            echo ""
+            echo '```text'
+            cat /tmp/bloat-report.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload release binary and bloat report
+        uses: actions/upload-artifact@v4
+        with:
+          name: oxidemix-control-release-budget
+          retention-days: 14
+          path: |
+            target/release/oxidemix-control
+            /tmp/bloat-report.txt

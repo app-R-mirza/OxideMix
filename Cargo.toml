@@ -1,0 +1,53 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/oxidemix-core",
+    "crates/oxidemix-control",
+    "crates/oxidemix-ui",
+    "crates/oxidemix-media",
+    "crates/oxidemix-audio",
+]
+
+[workspace.package]
+version = "0.2.0"
+edition = "2021"
+rust-version = "1.83"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/oxidemix/oxidemix"
+authors = ["OxideMix Contributors"]
+
+[workspace.dependencies]
+serde = { version = "1.0", default-features = false, features = ["derive", "std"] }
+serde_json = { version = "1.0", default-features = false, features = ["std"] }
+schemars = { version = "0.8", default-features = false, features = ["derive"] }
+tokio = { version = "1.43", default-features = false, features = ["rt-multi-thread", "macros", "net", "sync", "signal", "time"] }
+axum = { version = "0.8", default-features = false, features = ["tokio", "http1", "json", "ws"] }
+eframe = { version = "0.31", default-features = false, features = ["wgpu", "default_fonts"] }
+
+oxidemix-core = { path = "crates/oxidemix-core", default-features = false }
+oxidemix-media = { path = "crates/oxidemix-media", default-features = false }
+oxidemix-audio = { path = "crates/oxidemix-audio", default-features = false }
+oxidemix-control = { path = "crates/oxidemix-control", default-features = false }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_debug_implementations = "warn"
+
+[workspace.lints.clippy]
+all = "warn"
+unwrap_used = "warn"
+expect_used = "warn"
+
+[profile.release]
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
+
+[profile.release.package.oxidemix-audio]
+opt-level = 3
+
+[profile.dev]
+opt-level = 1
+debug = 1

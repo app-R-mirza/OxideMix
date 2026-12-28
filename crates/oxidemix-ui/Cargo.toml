@@ -1,0 +1,27 @@
+[package]
+name = "oxidemix-ui"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Minimal native egui + wgpu UI skeleton for OxideMix (Phase 2)."
+
+[features]
+default = []
+# Tier 1 additive UI features (Phase 3+)
+scopes = []
+overlay_8ch = []
+audio_dsp_pro = []
+
+[dependencies]
+oxidemix-core = { workspace = true }
+serde_json = { workspace = true }
+eframe = { workspace = true }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+eframe = { workspace = true, features = ["x11", "wayland"] }
+
+[lints]
+workspace = true

@@ -1,0 +1,43 @@
+[package]
+name = "oxidemix-media"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Media pipeline traits and zero-dependency stubs for OxideMix (Phase 2)."
+
+[features]
+default = []
+# Tier 2 core media features (Phase 3)
+ffmpeg = []
+wgpu_compositor = []
+stinger_gpu = []
+color_fx = []
+scopes = []
+dual_recorder = []
+overlay_8ch = []
+# Tier 3 heavy optional integrations (Phase 4)
+streaming_rtmp = []
+srt_transport = []
+ndi_output = []
+desktop_capture = []
+decklink_keyfill = []
+mix_inputs = []
+title_anim = []
+web_input = []
+webrtc_call = []
+zoom_bridge = []
+telestrator = []
+virtual_sets = []
+multicorder = []
+instant_replay = []
+video_delay = []
+ptz = []
+
+[dependencies]
+oxidemix-core = { workspace = true }
+
+[lints]
+workspace = true
