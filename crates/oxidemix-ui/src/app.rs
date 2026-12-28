@@ -228,11 +228,8 @@ impl OxideMixApp {
                                     ui.with_layout(
                                         egui::Layout::right_to_left(egui::Align::Center),
                                         |ui| {
-                                            let mute_fill = if muted {
-                                                COLOR_RED
-                                            } else {
-                                                COLOR_BORDER
-                                            };
+                                            let mute_fill =
+                                                if muted { COLOR_RED } else { COLOR_BORDER };
                                             if ui
                                                 .add(
                                                     egui::Button::new(
@@ -252,11 +249,8 @@ impl OxideMixApp {
                                                     }),
                                                 ));
                                             }
-                                            let solo_fill = if solo {
-                                                COLOR_AMBER
-                                            } else {
-                                                COLOR_BORDER
-                                            };
+                                            let solo_fill =
+                                                if solo { COLOR_AMBER } else { COLOR_BORDER };
                                             if ui
                                                 .add(
                                                     egui::Button::new(
@@ -281,8 +275,7 @@ impl OxideMixApp {
                                 });
                                 let changed = ui
                                     .add(
-                                        egui::Slider::new(&mut gain_db, -60.0..=12.0)
-                                            .suffix(" dB"),
+                                        egui::Slider::new(&mut gain_db, -60.0..=12.0).suffix(" dB"),
                                     )
                                     .changed();
                                 if changed {
@@ -416,7 +409,8 @@ impl OxideMixApp {
                                             .unwrap_or(&[]);
                                         for ch in 1_u8..=4 {
                                             let is_on = active_list.contains(&ch);
-                                            let fill = if is_on { COLOR_BLUE } else { COLOR_BORDER };
+                                            let fill =
+                                                if is_on { COLOR_BLUE } else { COLOR_BORDER };
                                             if ui
                                                 .add(
                                                     egui::Button::new(
@@ -494,7 +488,14 @@ impl OxideMixApp {
                 let monitor_h = (monitor_w * 9.0 / 16.0).clamp(160.0, 380.0);
 
                 ui.horizontal_top(|ui| {
-                    render_monitor(ui, "PREVIEW", &preview_name, preview_color, monitor_w, monitor_h);
+                    render_monitor(
+                        ui,
+                        "PREVIEW",
+                        &preview_name,
+                        preview_color,
+                        monitor_w,
+                        monitor_h,
+                    );
                     ui.add_space(12.0);
 
                     ui.vertical(|ui| {
@@ -548,7 +549,11 @@ impl OxideMixApp {
                                 "T-Bar"
                             })
                             .size(11.0)
-                            .color(if tbar_locked { COLOR_AMBER } else { COLOR_MUTED }),
+                            .color(if tbar_locked {
+                                COLOR_AMBER
+                            } else {
+                                COLOR_MUTED
+                            }),
                         );
                         ui.spacing_mut().slider_width = center_w - 16.0;
                         if ui
@@ -561,10 +566,7 @@ impl OxideMixApp {
                             ));
                         }
                         if ui
-                            .add_sized(
-                                [center_w - 8.0, 24.0],
-                                egui::Button::new("Commit T-Bar"),
-                            )
+                            .add_sized([center_w - 8.0, 24.0], egui::Button::new("Commit T-Bar"))
                             .clicked()
                         {
                             pending.push((CommandType::TBarCommit, json!({})));
@@ -594,16 +596,21 @@ impl OxideMixApp {
                                 )
                                 .clicked()
                             {
-                                pending.push((
-                                    CommandType::OverlayToggle,
-                                    json!({ "channel": ch }),
-                                ));
+                                pending
+                                    .push((CommandType::OverlayToggle, json!({ "channel": ch })));
                             }
                         }
                     });
 
                     ui.add_space(12.0);
-                    render_monitor(ui, "PROGRAM", &program_name, program_color, monitor_w, monitor_h);
+                    render_monitor(
+                        ui,
+                        "PROGRAM",
+                        &program_name,
+                        program_color,
+                        monitor_w,
+                        monitor_h,
+                    );
                 });
             });
 

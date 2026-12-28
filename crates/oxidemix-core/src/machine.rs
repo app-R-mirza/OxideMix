@@ -1,6 +1,8 @@
 use serde_json::{Map, Value};
 
-use crate::command::{CommandEnvelope, CommandResult, CommandType, EventMessage, InvariantViolation};
+use crate::command::{
+    CommandEnvelope, CommandResult, CommandType, EventMessage, InvariantViolation,
+};
 use crate::invariants::{check_audio_preserved, check_invariants, check_overlay_isolation};
 use crate::schema::{
     AudioBusId, BorderConfig, ColorKeyConfig, InputAudioConfig, InputItem, InputKind,
@@ -102,7 +104,9 @@ impl SwitcherStateMachine {
         let mut overlay_target: Option<u8> = None;
 
         let apply_result = match envelope.command_type {
-            CommandType::PreviewSelect => apply_preview_select(&mut next, &envelope.payload, &mut events),
+            CommandType::PreviewSelect => {
+                apply_preview_select(&mut next, &envelope.payload, &mut events)
+            }
             CommandType::TransitionExecute => {
                 check_audio_switch = true;
                 apply_transition_execute(&mut next, &envelope.payload, &mut events)
@@ -565,10 +569,7 @@ fn apply_audio_update_bus(
     Ok(())
 }
 
-fn apply_input_add(
-    state: &mut SwitcherState,
-    payload: &Map<String, Value>,
-) -> Result<(), String> {
+fn apply_input_add(state: &mut SwitcherState, payload: &Map<String, Value>) -> Result<(), String> {
     let name = read_str(payload, "name")?;
     let kind_val = payload
         .get("kind")

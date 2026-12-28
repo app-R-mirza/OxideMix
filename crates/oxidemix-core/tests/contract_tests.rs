@@ -54,7 +54,10 @@ fn normalizes_legacy_broadcast_tally_convention_to_conventional(
         json!({ "convention": "broadcast" }),
     ));
     assert!(res.ok);
-    assert_eq!(machine.state().tally_convention, TallyConvention::Conventional);
+    assert_eq!(
+        machine.state().tally_convention,
+        TallyConvention::Conventional
+    );
     assert!(!res.warnings.is_empty());
     Ok(())
 }

@@ -150,10 +150,7 @@ pub fn check_invariants(state: &SwitcherState) -> Vec<InvariantViolation> {
                 violations.push(InvariantViolation::new(
                     "LAYER_INPUT_MISSING",
                     format!("inputs[{}].layers", item.id),
-                    format!(
-                        "layer references unknown inputId '{}'",
-                        layer.input_id
-                    ),
+                    format!("layer references unknown inputId '{}'", layer.input_id),
                 ));
             } else if has_layer_cycle(item.id.as_str(), &input_map) {
                 violations.push(InvariantViolation::new(
@@ -350,7 +347,10 @@ fn has_layer_cycle(start_id: &str, inputs: &HashMap<&str, &InputItem>) -> bool {
 
 /// Ensures switching transitions never accidentally modify input or bus audio state.
 #[must_use]
-pub fn check_audio_preserved(before: &SwitcherState, after: &SwitcherState) -> Vec<InvariantViolation> {
+pub fn check_audio_preserved(
+    before: &SwitcherState,
+    after: &SwitcherState,
+) -> Vec<InvariantViolation> {
     let mut violations = Vec::new();
     for id in AudioBusId::ALL {
         let b = before.audio_buses.get(id);

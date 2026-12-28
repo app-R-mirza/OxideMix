@@ -454,8 +454,8 @@ impl SwitcherState {
             clipping: false,
         };
 
-        let make_input = |id: &str, index: u32, name: &str, kind: InputKind, accent: &str| {
-            InputItem {
+        let make_input =
+            |id: &str, index: u32, name: &str, kind: InputKind, accent: &str| InputItem {
                 id: id.to_owned(),
                 index,
                 name: name.to_owned(),
@@ -489,8 +489,7 @@ impl SwitcherState {
                 simulated: true,
                 title_text: None,
                 subtitle_text: None,
-            }
-        };
+            };
 
         let make_overlay = |channel: u8| OverlayChannel {
             channel,

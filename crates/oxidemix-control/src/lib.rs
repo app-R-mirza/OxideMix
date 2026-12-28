@@ -59,7 +59,10 @@ impl AppState {
     }
 
     /// Dispatches a validated command atomically and broadcasts resulting events.
-    pub fn dispatch_command(&self, envelope: CommandEnvelope) -> Result<CommandResult, ControlError> {
+    pub fn dispatch_command(
+        &self,
+        envelope: CommandEnvelope,
+    ) -> Result<CommandResult, ControlError> {
         let result = {
             let mut guard = self
                 .machine
@@ -416,9 +419,18 @@ mod tests {
         assert!(is_origin_permitted("http://127.0.0.1:3000", &allow_list));
         assert!(is_origin_permitted("http://localhost:8088", &allow_list));
         assert!(is_origin_permitted("http://[::1]:5173", &allow_list));
-        assert!(is_origin_permitted("https://studio.local:8443", &allow_list));
-        assert!(!is_origin_permitted("https://untrusted.example", &allow_list));
-        assert!(!is_origin_permitted("http://127.0.0.1.evil.test", &allow_list));
+        assert!(is_origin_permitted(
+            "https://studio.local:8443",
+            &allow_list
+        ));
+        assert!(!is_origin_permitted(
+            "https://untrusted.example",
+            &allow_list
+        ));
+        assert!(!is_origin_permitted(
+            "http://127.0.0.1.evil.test",
+            &allow_list
+        ));
         assert!(!is_origin_permitted("javascript:alert(1)", &allow_list));
         assert!(!is_origin_permitted("", &allow_list));
     }

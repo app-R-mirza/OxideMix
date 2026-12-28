@@ -41,16 +41,20 @@ pub struct CommandEnvelope {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct InvariantViolation {
-    pub code: &'static str,
+    pub code: String,
     pub field: String,
     pub message: String,
 }
 
 impl InvariantViolation {
     #[must_use]
-    pub fn new(code: &'static str, field: impl Into<String>, message: impl Into<String>) -> Self {
+    pub fn new(
+        code: impl Into<String>,
+        field: impl Into<String>,
+        message: impl Into<String>,
+    ) -> Self {
         Self {
-            code,
+            code: code.into(),
             field: field.into(),
             message: message.into(),
         }

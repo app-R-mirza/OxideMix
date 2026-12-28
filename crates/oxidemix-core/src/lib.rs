@@ -5,9 +5,7 @@ pub mod invariants;
 pub mod machine;
 pub mod schema;
 
-pub use command::{
-    CommandEnvelope, CommandResult, CommandType, EventMessage, InvariantViolation,
-};
+pub use command::{CommandEnvelope, CommandResult, CommandType, EventMessage, InvariantViolation};
 pub use invariants::{check_audio_preserved, check_invariants, check_overlay_isolation};
 pub use machine::{CoreError, SwitcherStateMachine};
 pub use schema::{

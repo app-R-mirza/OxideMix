@@ -69,7 +69,10 @@ impl fmt::Display for AudioError {
             Self::NotImplemented(feature) => write!(f, "audio feature not enabled: {feature}"),
             Self::DeviceUnavailable(name) => write!(f, "audio device unavailable: {name}"),
             Self::BufferSizeMismatch { expected, actual } => {
-                write!(f, "audio buffer mismatch: expected {expected}, got {actual}")
+                write!(
+                    f,
+                    "audio buffer mismatch: expected {expected}, got {actual}"
+                )
             }
         }
     }

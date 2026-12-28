@@ -25,9 +25,6 @@ axum = { version = "0.8", default-features = false, features = ["tokio", "http1"
 eframe = { version = "0.31", default-features = false, features = ["wgpu", "default_fonts"] }
 
 oxidemix-core = { path = "crates/oxidemix-core", default-features = false }
-oxidemix-media = { path = "crates/oxidemix-media", default-features = false }
-oxidemix-audio = { path = "crates/oxidemix-audio", default-features = false }
-oxidemix-control = { path = "crates/oxidemix-control", default-features = false }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"

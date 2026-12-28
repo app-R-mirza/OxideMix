@@ -1,0 +1,971 @@
+2026-12-28T14:55:00.3173898Z Current runner version: '2.338.2'
+2026-12-28T14:55:00.3229259Z ##[group]Runner Image Provisioner
+2026-12-28T14:55:00.3251035Z Hosted Compute Agent
+2026-12-28T14:55:00.3252160Z Version: 20261207.648
+2026-12-28T14:55:00.3253518Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-28T14:55:00.3254831Z Build Date: 2026-12-07T12:11:09Z
+2026-12-28T14:55:00.3256248Z Worker ID: {6b9edfdb-3811-4cd0-8c47-64d393863221}
+2026-12-28T14:55:00.3257668Z Region: westus3
+2026-12-28T14:55:00.3258633Z Cloud: Azure
+2026-12-28T14:55:00.3260087Z ##[endgroup]
+2026-12-28T14:55:00.3262556Z ##[group]Operating System
+2026-12-28T14:55:00.3263820Z Ubuntu
+2026-12-28T14:55:00.3264734Z 26.04.1
+2026-12-28T14:55:00.3265619Z LTS
+2026-12-28T14:55:00.3266706Z ##[endgroup]
+2026-12-28T14:55:00.3267720Z ##[group]Runner Image
+2026-12-28T14:55:00.3268779Z Image: ubuntu-26.04
+2026-12-28T14:55:00.3290408Z Version: 20261214.36.1
+2026-12-28T14:55:00.3292677Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-28T14:55:00.3295470Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-28T14:55:00.3297447Z ##[endgroup]
+2026-12-28T14:55:00.3299853Z ##[group]GITHUB_TOKEN Permissions
+2026-12-28T14:55:00.3303521Z Contents: read
+2026-12-28T14:55:00.3304532Z Metadata: read
+2026-12-28T14:55:00.3305456Z Packages: read
+2026-12-28T14:55:00.3306500Z ##[endgroup]
+2026-12-28T14:55:00.3309518Z Secret source: Actions
+2026-12-28T14:55:00.3331492Z Cache mode: write
+2026-12-28T14:55:00.3332301Z Prepare workflow directory
+2026-12-28T14:55:00.3741835Z Prepare all required actions
+2026-12-28T14:55:00.3818993Z Getting action download info
+2026-12-28T14:55:00.7735771Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-28T14:55:00.8896599Z Download action repository 'dtolnay/rust-toolchain@stable' (SHA:e3de266d830a87de7ef0d2a8fd0427848d6e58f1)
+2026-12-28T14:55:01.1445866Z Download action repository 'Swatinem/rust-cache@v2' (SHA:d1527c8f67ef9af357290475d4af4b0fab8f12e0)
+2026-12-28T14:55:01.9808038Z Complete job name: Test Matrix (ubuntu-latest)
+2026-12-28T14:55:02.0979352Z ##[group]Run actions/checkout@v4
+2026-12-28T14:55:02.0981210Z with:
+2026-12-28T14:55:02.0982132Z   repository: app-R-mirza/OxideMix
+2026-12-28T14:55:02.0991881Z   token: ***
+2026-12-28T14:55:02.0992766Z   ssh-strict: true
+2026-12-28T14:55:02.0993655Z   ssh-user: git
+2026-12-28T14:55:02.0994565Z   persist-credentials: true
+2026-12-28T14:55:02.0995551Z   clean: true
+2026-12-28T14:55:02.0996466Z   sparse-checkout-cone-mode: true
+2026-12-28T14:55:02.0997535Z   fetch-depth: 1
+2026-12-28T14:55:02.0998420Z   fetch-tags: false
+2026-12-28T14:55:02.0999340Z   show-progress: true
+2026-12-28T14:55:02.1000694Z   lfs: false
+2026-12-28T14:55:02.1001558Z   submodules: false
+2026-12-28T14:55:02.1002495Z   set-safe-directory: true
+2026-12-28T14:55:02.1003545Z   allow-unsafe-pr-checkout: false
+2026-12-28T14:55:02.1004936Z env:
+2026-12-28T14:55:02.1005777Z   CARGO_TERM_COLOR: always
+2026-12-28T14:55:02.1006776Z ##[endgroup]
+2026-12-28T14:55:02.2263260Z Syncing repository: app-R-mirza/OxideMix
+2026-12-28T14:55:02.2267484Z ##[group]Getting Git version info
+2026-12-28T14:55:02.2270326Z Working directory is '/home/runner/work/OxideMix/OxideMix'
+2026-12-28T14:55:02.2305263Z [command]/usr/bin/git version
+2026-12-28T14:55:02.2351002Z git version 2.56.1
+2026-12-28T14:55:02.2368932Z ##[endgroup]
+2026-12-28T14:55:02.2381078Z Temporarily overriding HOME='/home/runner/work/_temp/a87a46b2-185e-4754-808f-7e86df0321e0' before making global git config changes
+2026-12-28T14:55:02.2422146Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-28T14:55:02.2459024Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/OxideMix/OxideMix
+2026-12-28T14:55:02.3118750Z Deleting the contents of '/home/runner/work/OxideMix/OxideMix'
+2026-12-28T14:55:02.3134217Z ##[group]Initializing the repository
+2026-12-28T14:55:02.3161668Z [command]/usr/bin/git init /home/runner/work/OxideMix/OxideMix
+2026-12-28T14:55:02.3198717Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-28T14:55:02.3202984Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-28T14:55:02.3206946Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-28T14:55:02.3257633Z hint: call:
+2026-12-28T14:55:02.3259075Z hint:
+2026-12-28T14:55:02.3261304Z hint: 	git config --global init.defaultBranch <name>
+2026-12-28T14:55:02.3264020Z hint:
+2026-12-28T14:55:02.3269454Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-28T14:55:02.3279865Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-28T14:55:02.3283352Z hint:
+2026-12-28T14:55:02.3288773Z hint: 	git branch -m <name>
+2026-12-28T14:55:02.3291034Z hint:
+2026-12-28T14:55:02.3293363Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-28T14:55:02.3301266Z Initialized empty Git repository in /home/runner/work/OxideMix/OxideMix/.git/
+2026-12-28T14:55:02.3360063Z [command]/usr/bin/git remote add origin https://github.com/app-R-mirza/OxideMix
+2026-12-28T14:55:02.3403378Z ##[endgroup]
+2026-12-28T14:55:02.3411885Z ##[group]Disabling automatic garbage collection
+2026-12-28T14:55:02.3414240Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-28T14:55:02.3419073Z ##[endgroup]
+2026-12-28T14:55:02.3421920Z ##[group]Setting up auth
+2026-12-28T14:55:02.3424400Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-28T14:55:02.4557621Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-28T14:55:02.6183701Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-28T14:55:02.6193711Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-28T14:55:02.6538270Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-28T14:55:02.6575482Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-28T14:55:02.6964226Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-28T14:55:03.0964376Z ##[endgroup]
+2026-12-28T14:55:03.0966617Z ##[group]Fetching the repository
+2026-12-28T14:55:03.0970022Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +284a227606c0318f7b63fd133d308e36f1896f0d:refs/remotes/origin/main
+2026-12-28T14:55:04.5092570Z From https://github.com/app-R-mirza/OxideMix
+2026-12-28T14:55:04.5104086Z  * [new ref]         284a227606c0318f7b63fd133d308e36f1896f0d -> origin/main
+2026-12-28T14:55:04.5126914Z ##[endgroup]
+2026-12-28T14:55:04.5135043Z ##[group]Determining the checkout info
+2026-12-28T14:55:04.5153132Z ##[endgroup]
+2026-12-28T14:55:04.5158040Z [command]/usr/bin/git sparse-checkout disable
+2026-12-28T14:55:04.5218324Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-28T14:55:04.5261553Z ##[group]Checking out the ref
+2026-12-28T14:55:04.5280780Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-28T14:55:04.5693229Z Switched to a new branch 'main'
+2026-12-28T14:55:04.5708814Z branch 'main' set up to track 'origin/main'.
+2026-12-28T14:55:04.5712489Z ##[endgroup]
+2026-12-28T14:55:04.5759145Z [command]/usr/bin/git log -1 --format=%H
+2026-12-28T14:55:04.5786936Z 284a227606c0318f7b63fd133d308e36f1896f0d
+2026-12-28T14:55:04.6034203Z ##[group]Run sudo apt-get update
+2026-12-28T14:55:04.6034631Z [36;1msudo apt-get update[0m
+2026-12-28T14:55:04.6035014Z [36;1msudo apt-get install -y --no-install-recommends \[0m
+2026-12-28T14:55:04.6035740Z [36;1m  pkg-config libxkbcommon-dev libwayland-dev libx11-dev \[0m
+2026-12-28T14:55:04.6036298Z [36;1m  libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libfontconfig1-dev[0m
+2026-12-28T14:55:04.6078077Z shell: /usr/bin/bash -e {0}
+2026-12-28T14:55:04.6078365Z env:
+2026-12-28T14:55:04.6078577Z   CARGO_TERM_COLOR: always
+2026-12-28T14:55:04.6078826Z ##[endgroup]
+2026-12-28T14:55:04.7122225Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-28T14:55:04.7614818Z Get:6 https://packages.microsoft.com/ubuntu/26.04/prod resolute InRelease [3964 B]
+2026-12-28T14:55:04.8274966Z Hit:2 http://azure.archive.ubuntu.com/ubuntu resolute InRelease
+2026-12-28T14:55:04.8276554Z Get:3 http://azure.archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+2026-12-28T14:55:04.8303726Z Get:4 http://azure.archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+2026-12-28T14:55:04.8370364Z Get:5 http://azure.archive.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+2026-12-28T14:55:04.8954408Z Get:7 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main arm64 Packages [234 kB]
+2026-12-28T14:55:04.9481572Z Get:8 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main amd64 Packages [247 kB]
+2026-12-28T14:55:04.9513379Z Get:9 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 Packages [1091 kB]
+2026-12-28T14:55:04.9566066Z Get:10 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main Translation-en [238 kB]
+2026-12-28T14:55:04.9598409Z Get:11 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe amd64v3 Packages [818 kB]
+2026-12-28T14:55:04.9891599Z Get:12 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe Translation-en [186 kB]
+2026-12-28T14:55:04.9892943Z Get:13 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted amd64v3 Packages [790 kB]
+2026-12-28T14:55:04.9894168Z Get:14 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted Translation-en [167 kB]
+2026-12-28T14:55:04.9895407Z Get:15 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64v3 Packages [34.5 kB]
+2026-12-28T14:55:04.9896650Z Get:16 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse Translation-en [6780 B]
+2026-12-28T14:55:05.0045927Z Get:17 http://azure.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 Packages [873 kB]
+2026-12-28T14:55:05.0060963Z Get:18 http://azure.archive.ubuntu.com/ubuntu resolute-security/main Translation-en [192 kB]
+2026-12-28T14:55:05.0609416Z Get:19 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe amd64v3 Packages [628 kB]
+2026-12-28T14:55:05.0624883Z Get:20 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe Translation-en [127 kB]
+2026-12-28T14:55:05.0633853Z Get:21 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted amd64v3 Packages [692 kB]
+2026-12-28T14:55:05.0640230Z Get:22 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted Translation-en [148 kB]
+2026-12-28T14:55:05.0642227Z Get:23 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse amd64v3 Packages [44.6 kB]
+2026-12-28T14:55:05.0644230Z Get:24 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse Translation-en [8320 B]
+2026-12-28T14:55:08.5379492Z Fetched 6940 kB in 1s (8706 kB/s)
+2026-12-28T14:55:09.3484403Z Reading package lists...
+2026-12-28T14:55:09.3841684Z Reading package lists...
+2026-12-28T14:55:09.5694567Z Building dependency tree...
+2026-12-28T14:55:09.5703395Z Reading state information...
+2026-12-28T14:55:09.6040984Z pkg-config is already the newest version (2.5.1-4).
+2026-12-28T14:55:09.6669119Z Solving dependencies...
+2026-12-28T14:55:09.7562612Z The following additional packages will be installed:
+2026-12-28T14:55:09.7574269Z   libbrotli-dev libbz2-dev libfontconfig-dev libfreetype-dev libpng-dev
+2026-12-28T14:55:09.7575518Z   libwayland-bin libwayland-server0 libxau-dev libxcb-shape0 libxcb1-dev
+2026-12-28T14:55:09.7576811Z   libxdmcp-dev uuid-dev x11proto-dev xorg-sgml-doctools xtrans-dev
+2026-12-28T14:55:09.7578699Z Suggested packages:
+2026-12-28T14:55:09.7579343Z   freetype2-doc libwayland-doc libx11-doc libxcb-doc
+2026-12-28T14:55:09.7580294Z Recommended packages:
+2026-12-28T14:55:09.7580871Z   bzip2-doc libpng-tools
+2026-12-28T14:55:09.7896293Z The following NEW packages will be installed:
+2026-12-28T14:55:09.7897733Z   libbrotli-dev libbz2-dev libfontconfig-dev libfontconfig1-dev
+2026-12-28T14:55:09.7903356Z   libfreetype-dev libpng-dev libwayland-bin libwayland-dev libwayland-server0
+2026-12-28T14:55:09.7904362Z   libx11-dev libxau-dev libxcb-render0-dev libxcb-shape0 libxcb-shape0-dev
+2026-12-28T14:55:09.7908491Z   libxcb-xfixes0-dev libxcb1-dev libxdmcp-dev libxkbcommon-dev uuid-dev
+2026-12-28T14:55:09.7909486Z   x11proto-dev xorg-sgml-doctools xtrans-dev
+2026-12-28T14:55:09.8149295Z 0 upgraded, 22 newly installed, 0 to remove and 106 not upgraded.
+2026-12-28T14:55:09.8150634Z Need to get 3286 kB of archives.
+2026-12-28T14:55:09.8151434Z After this operation, 12.2 MB of additional disk space will be used.
+2026-12-28T14:55:09.8152343Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-28T14:55:09.8356286Z Get:2 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libbrotli-dev amd64 1.2.0-3ubuntu0.1 [371 kB]
+2026-12-28T14:55:09.8392825Z Get:3 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libbz2-dev amd64 1.0.8-6ubuntu0.1 [37.2 kB]
+2026-12-28T14:55:09.8411168Z Get:4 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libpng-dev amd64 1.6.57-1ubuntu0.1 [276 kB]
+2026-12-28T14:55:09.8433386Z Get:5 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libfreetype-dev amd64 2.14.2+dfsg-1ubuntu0.2 [591 kB]
+2026-12-28T14:55:09.8481502Z Get:6 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 uuid-dev amd64 2.41.3-3ubuntu2.4 [49.3 kB]
+2026-12-28T14:55:09.8495010Z Get:7 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 libfontconfig-dev amd64 2.17.1-3ubuntu1 [167 kB]
+2026-12-28T14:55:09.8522573Z Get:8 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 libfontconfig1-dev amd64 2.17.1-3ubuntu1 [1844 B]
+2026-12-28T14:55:09.8530244Z Get:9 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 libwayland-server0 amd64 1.24.0-2 [36.0 kB]
+2026-12-28T14:55:09.8541899Z Get:10 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 xorg-sgml-doctools all 1:1.11-1.1build1 [10.3 kB]
+2026-12-28T14:55:09.8550756Z Get:11 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 x11proto-dev all 2025.1-1 [608 kB]
+2026-12-28T14:55:09.8595799Z Get:12 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 libxau-dev amd64 1:1.0.11-1build2 [9780 B]
+2026-12-28T14:55:09.8603846Z Get:13 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 libxdmcp-dev amd64 1:1.1.5-2 [25.7 kB]
+2026-12-28T14:55:09.8616115Z Get:14 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 xtrans-dev all 1.6.0-1build1 [66.2 kB]
+2026-12-28T14:55:09.8627828Z Get:15 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 libxcb1-dev amd64 1.17.0-2ubuntu1 [86.4 kB]
+2026-12-28T14:55:09.8642823Z Get:16 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libx11-dev amd64 2:1.8.13-1ubuntu0.1 [743 kB]
+2026-12-28T14:55:09.8697962Z Get:17 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 libxcb-render0-dev amd64 1.17.0-2ubuntu1 [19.3 kB]
+2026-12-28T14:55:09.8707060Z Get:18 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 libxcb-shape0 amd64 1.17.0-2ubuntu1 [6196 B]
+2026-12-28T14:55:09.8715645Z Get:19 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 libxcb-shape0-dev amd64 1.17.0-2ubuntu1 [7324 B]
+2026-12-28T14:55:09.9192466Z Get:20 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 libxcb-xfixes0-dev amd64 1.17.0-2ubuntu1 [12.6 kB]
+2026-12-28T14:55:09.9202364Z Get:21 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 libxkbcommon-dev amd64 1.13.1-1 [63.9 kB]
+2026-12-28T14:55:09.9213337Z Get:22 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 libwayland-bin amd64 1.24.0-2 [22.0 kB]
+2026-12-28T14:55:09.9224410Z Get:23 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 libwayland-dev amd64 1.24.0-2 [75.8 kB]
+2026-12-28T14:55:10.2596234Z Fetched 3286 kB in 0s (26.8 MB/s)
+2026-12-28T14:55:10.2841245Z Selecting previously unselected package libbrotli-dev:amd64.
+2026-12-28T14:55:10.3125546Z (Reading database ... 
+2026-12-28T14:55:10.3126181Z (Reading database ... 5%
+2026-12-28T14:55:10.3127779Z (Reading database ... 10%
+2026-12-28T14:55:10.3128735Z (Reading database ... 15%
+2026-12-28T14:55:10.3129271Z (Reading database ... 20%
+2026-12-28T14:55:10.3130214Z (Reading database ... 25%
+2026-12-28T14:55:10.3131771Z (Reading database ... 30%
+2026-12-28T14:55:10.3132498Z (Reading database ... 35%
+2026-12-28T14:55:10.3133055Z (Reading database ... 40%
+2026-12-28T14:55:10.3133954Z (Reading database ... 45%
+2026-12-28T14:55:10.3134662Z (Reading database ... 50%
+2026-12-28T14:55:10.3413470Z (Reading database ... 55%
+2026-12-28T14:55:10.4348468Z (Reading database ... 60%
+2026-12-28T14:55:10.4714925Z (Reading database ... 65%
+2026-12-28T14:55:10.5066287Z (Reading database ... 70%
+2026-12-28T14:55:10.5442683Z (Reading database ... 75%
+2026-12-28T14:55:10.5972417Z (Reading database ... 80%
+2026-12-28T14:55:10.7432447Z (Reading database ... 85%
+2026-12-28T14:55:10.8882024Z (Reading database ... 90%
+2026-12-28T14:55:11.0506750Z (Reading database ... 95%
+2026-12-28T14:55:11.0507828Z (Reading database ... 100%
+2026-12-28T14:55:11.0510450Z (Reading database ... 214874 files and directories currently installed.)
+2026-12-28T14:55:11.0511563Z Preparing to unpack .../00-libbrotli-dev_1.2.0-3ubuntu0.1_amd64v3.deb ...
+2026-12-28T14:55:11.0549917Z Unpacking libbrotli-dev:amd64 (1.2.0-3ubuntu0.1) ...
+2026-12-28T14:55:11.0901691Z Selecting previously unselected package libbz2-dev:amd64.
+2026-12-28T14:55:11.1028347Z Preparing to unpack .../01-libbz2-dev_1.0.8-6ubuntu0.1_amd64v3.deb ...
+2026-12-28T14:55:11.1040709Z Unpacking libbz2-dev:amd64 (1.0.8-6ubuntu0.1) ...
+2026-12-28T14:55:11.1284396Z Selecting previously unselected package libpng-dev:amd64.
+2026-12-28T14:55:11.1427825Z Preparing to unpack .../02-libpng-dev_1.6.57-1ubuntu0.1_amd64v3.deb ...
+2026-12-28T14:55:11.1444691Z Unpacking libpng-dev:amd64 (1.6.57-1ubuntu0.1) ...
+2026-12-28T14:55:11.1847342Z Selecting previously unselected package libfreetype-dev:amd64.
+2026-12-28T14:55:11.1986671Z Preparing to unpack .../03-libfreetype-dev_2.14.2+dfsg-1ubuntu0.2_amd64v3.deb ...
+2026-12-28T14:55:11.1995494Z Unpacking libfreetype-dev:amd64 (2.14.2+dfsg-1ubuntu0.2) ...
+2026-12-28T14:55:11.2395341Z Selecting previously unselected package uuid-dev:amd64.
+2026-12-28T14:55:11.2536186Z Preparing to unpack .../04-uuid-dev_2.41.3-3ubuntu2.4_amd64v3.deb ...
+2026-12-28T14:55:11.2546818Z Unpacking uuid-dev:amd64 (2.41.3-3ubuntu2.4) ...
+2026-12-28T14:55:11.2864237Z Selecting previously unselected package libfontconfig-dev:amd64.
+2026-12-28T14:55:11.3001770Z Preparing to unpack .../05-libfontconfig-dev_2.17.1-3ubuntu1_amd64v3.deb ...
+2026-12-28T14:55:11.3009316Z Unpacking libfontconfig-dev:amd64 (2.17.1-3ubuntu1) ...
+2026-12-28T14:55:11.3304169Z Selecting previously unselected package libfontconfig1-dev:amd64.
+2026-12-28T14:55:11.3444698Z Preparing to unpack .../06-libfontconfig1-dev_2.17.1-3ubuntu1_amd64v3.deb ...
+2026-12-28T14:55:11.3452370Z Unpacking libfontconfig1-dev:amd64 (2.17.1-3ubuntu1) ...
+2026-12-28T14:55:11.3728696Z Selecting previously unselected package libwayland-server0:amd64.
+2026-12-28T14:55:11.3868150Z Preparing to unpack .../07-libwayland-server0_1.24.0-2_amd64v3.deb ...
+2026-12-28T14:55:11.3888386Z Unpacking libwayland-server0:amd64 (1.24.0-2) ...
+2026-12-28T14:55:11.4153004Z Selecting previously unselected package xorg-sgml-doctools.
+2026-12-28T14:55:11.4307779Z Preparing to unpack .../08-xorg-sgml-doctools_1%3a1.11-1.1build1_all.deb ...
+2026-12-28T14:55:11.4340421Z Unpacking xorg-sgml-doctools (1:1.11-1.1build1) ...
+2026-12-28T14:55:11.4615646Z Selecting previously unselected package x11proto-dev.
+2026-12-28T14:55:11.4754510Z Preparing to unpack .../09-x11proto-dev_2025.1-1_all.deb ...
+2026-12-28T14:55:11.4765593Z Unpacking x11proto-dev (2025.1-1) ...
+2026-12-28T14:55:11.5317601Z Selecting previously unselected package libxau-dev:amd64.
+2026-12-28T14:55:11.5456258Z Preparing to unpack .../10-libxau-dev_1%3a1.0.11-1build2_amd64v3.deb ...
+2026-12-28T14:55:11.5466403Z Unpacking libxau-dev:amd64 (1:1.0.11-1build2) ...
+2026-12-28T14:55:11.5703779Z Selecting previously unselected package libxdmcp-dev:amd64.
+2026-12-28T14:55:11.5842159Z Preparing to unpack .../11-libxdmcp-dev_1%3a1.1.5-2_amd64v3.deb ...
+2026-12-28T14:55:11.5854311Z Unpacking libxdmcp-dev:amd64 (1:1.1.5-2) ...
+2026-12-28T14:55:11.6097044Z Selecting previously unselected package xtrans-dev.
+2026-12-28T14:55:11.6236156Z Preparing to unpack .../12-xtrans-dev_1.6.0-1build1_all.deb ...
+2026-12-28T14:55:11.6243957Z Unpacking xtrans-dev (1.6.0-1build1) ...
+2026-12-28T14:55:11.6550839Z Selecting previously unselected package libxcb1-dev:amd64.
+2026-12-28T14:55:11.6676200Z Preparing to unpack .../13-libxcb1-dev_1.17.0-2ubuntu1_amd64v3.deb ...
+2026-12-28T14:55:11.6684023Z Unpacking libxcb1-dev:amd64 (1.17.0-2ubuntu1) ...
+2026-12-28T14:55:11.6961167Z Selecting previously unselected package libx11-dev:amd64.
+2026-12-28T14:55:11.7087829Z Preparing to unpack .../14-libx11-dev_2%3a1.8.13-1ubuntu0.1_amd64v3.deb ...
+2026-12-28T14:55:11.7096315Z Unpacking libx11-dev:amd64 (2:1.8.13-1ubuntu0.1) ...
+2026-12-28T14:55:11.7456411Z Selecting previously unselected package libxcb-render0-dev:amd64.
+2026-12-28T14:55:11.7593449Z Preparing to unpack .../15-libxcb-render0-dev_1.17.0-2ubuntu1_amd64v3.deb ...
+2026-12-28T14:55:11.7602332Z Unpacking libxcb-render0-dev:amd64 (1.17.0-2ubuntu1) ...
+2026-12-28T14:55:11.7868300Z Selecting previously unselected package libxcb-shape0:amd64.
+2026-12-28T14:55:11.8004707Z Preparing to unpack .../16-libxcb-shape0_1.17.0-2ubuntu1_amd64v3.deb ...
+2026-12-28T14:55:11.8013106Z Unpacking libxcb-shape0:amd64 (1.17.0-2ubuntu1) ...
+2026-12-28T14:55:11.8244293Z Selecting previously unselected package libxcb-shape0-dev:amd64.
+2026-12-28T14:55:11.8380464Z Preparing to unpack .../17-libxcb-shape0-dev_1.17.0-2ubuntu1_amd64v3.deb ...
+2026-12-28T14:55:11.8389820Z Unpacking libxcb-shape0-dev:amd64 (1.17.0-2ubuntu1) ...
+2026-12-28T14:55:11.8627790Z Selecting previously unselected package libxcb-xfixes0-dev:amd64.
+2026-12-28T14:55:11.8770659Z Preparing to unpack .../18-libxcb-xfixes0-dev_1.17.0-2ubuntu1_amd64v3.deb ...
+2026-12-28T14:55:11.8797224Z Unpacking libxcb-xfixes0-dev:amd64 (1.17.0-2ubuntu1) ...
+2026-12-28T14:55:11.9030007Z Selecting previously unselected package libxkbcommon-dev:amd64.
+2026-12-28T14:55:11.9205807Z Preparing to unpack .../19-libxkbcommon-dev_1.13.1-1_amd64v3.deb ...
+2026-12-28T14:55:11.9214708Z Unpacking libxkbcommon-dev:amd64 (1.13.1-1) ...
+2026-12-28T14:55:11.9464212Z Selecting previously unselected package libwayland-bin.
+2026-12-28T14:55:11.9602441Z Preparing to unpack .../20-libwayland-bin_1.24.0-2_amd64v3.deb ...
+2026-12-28T14:55:11.9611849Z Unpacking libwayland-bin (1.24.0-2) ...
+2026-12-28T14:55:11.9865716Z Selecting previously unselected package libwayland-dev:amd64.
+2026-12-28T14:55:12.0009183Z Preparing to unpack .../21-libwayland-dev_1.24.0-2_amd64v3.deb ...
+2026-12-28T14:55:12.0020801Z Unpacking libwayland-dev:amd64 (1.24.0-2) ...
+2026-12-28T14:55:12.0573162Z Setting up libwayland-server0:amd64 (1.24.0-2) ...
+2026-12-28T14:55:12.0605846Z Setting up libxkbcommon-dev:amd64 (1.13.1-1) ...
+2026-12-28T14:55:12.0642140Z Setting up libpng-dev:amd64 (1.6.57-1ubuntu0.1) ...
+2026-12-28T14:55:12.0668092Z Setting up libxcb-shape0:amd64 (1.17.0-2ubuntu1) ...
+2026-12-28T14:55:12.0691661Z Setting up xtrans-dev (1.6.0-1build1) ...
+2026-12-28T14:55:12.0713573Z Setting up libwayland-bin (1.24.0-2) ...
+2026-12-28T14:55:12.0736102Z Setting up uuid-dev:amd64 (2.41.3-3ubuntu2.4) ...
+2026-12-28T14:55:12.0757980Z Setting up xorg-sgml-doctools (1:1.11-1.1build1) ...
+2026-12-28T14:55:12.0781363Z Setting up libbrotli-dev:amd64 (1.2.0-3ubuntu0.1) ...
+2026-12-28T14:55:12.0804270Z Setting up libbz2-dev:amd64 (1.0.8-6ubuntu0.1) ...
+2026-12-28T14:55:12.0828205Z Setting up libwayland-dev:amd64 (1.24.0-2) ...
+2026-12-28T14:55:12.0850203Z Setting up libfreetype-dev:amd64 (2.14.2+dfsg-1ubuntu0.2) ...
+2026-12-28T14:55:12.0876864Z Setting up libfontconfig-dev:amd64 (2.17.1-3ubuntu1) ...
+2026-12-28T14:55:12.0899491Z Setting up libfontconfig1-dev:amd64 (2.17.1-3ubuntu1) ...
+2026-12-28T14:55:12.0948987Z Processing triggers for libc-bin (2.43-2ubuntu2.8) ...
+2026-12-28T14:55:12.1273871Z Processing triggers for man-db (2.13.1-1build1) ...
+2026-12-28T14:55:12.1298930Z Not building database; man-db/auto-update is not 'true'.
+2026-12-28T14:55:12.1318154Z Processing triggers for sgml-base (1.31+nmu1build1) ...
+2026-12-28T14:55:12.1551960Z Setting up x11proto-dev (2025.1-1) ...
+2026-12-28T14:55:12.1580857Z Setting up libxau-dev:amd64 (1:1.0.11-1build2) ...
+2026-12-28T14:55:12.1607037Z Setting up libxdmcp-dev:amd64 (1:1.1.5-2) ...
+2026-12-28T14:55:12.1635329Z Setting up libxcb1-dev:amd64 (1.17.0-2ubuntu1) ...
+2026-12-28T14:55:12.1657193Z Setting up libx11-dev:amd64 (2:1.8.13-1ubuntu0.1) ...
+2026-12-28T14:55:12.1680471Z Setting up libxcb-render0-dev:amd64 (1.17.0-2ubuntu1) ...
+2026-12-28T14:55:12.1702183Z Setting up libxcb-shape0-dev:amd64 (1.17.0-2ubuntu1) ...
+2026-12-28T14:55:12.1731230Z Setting up libxcb-xfixes0-dev:amd64 (1.17.0-2ubuntu1) ...
+2026-12-28T14:55:12.8722089Z 
+2026-12-28T14:55:12.8722919Z Running kernel seems to be up-to-date.
+2026-12-28T14:55:12.8723709Z 
+2026-12-28T14:55:12.8724123Z Restarting services...
+2026-12-28T14:55:12.8826247Z 
+2026-12-28T14:55:12.8826770Z Service restarts being deferred:
+2026-12-28T14:55:12.8829349Z  systemctl restart hosted-compute-agent.service
+2026-12-28T14:55:12.8830277Z 
+2026-12-28T14:55:12.8830847Z No containers need to be restarted.
+2026-12-28T14:55:12.8831459Z 
+2026-12-28T14:55:12.8831872Z No user sessions are running outdated binaries.
+2026-12-28T14:55:12.8832456Z 
+2026-12-28T14:55:12.8832992Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-28T14:55:13.9829348Z ##[group]Run dtolnay/rust-toolchain@stable
+2026-12-28T14:55:13.9830041Z with:
+2026-12-28T14:55:13.9830265Z   toolchain: stable
+2026-12-28T14:55:13.9830477Z env:
+2026-12-28T14:55:13.9830668Z   CARGO_TERM_COLOR: always
+2026-12-28T14:55:13.9830900Z ##[endgroup]
+2026-12-28T14:55:13.9898981Z ##[start-action display=Parse toolchain version;id=__dtolnay_rust-toolchain.parse]
+2026-12-28T14:55:13.9944006Z ##[group]Run if [[ -z $toolchain ]]; then
+2026-12-28T14:55:13.9944373Z [36;1mif [[ -z $toolchain ]]; then[0m
+2026-12-28T14:55:13.9944922Z [36;1m  # GitHub does not enforce `required: true` inputs itself. https://github.com/actions/runner/issues/1070[0m
+2026-12-28T14:55:13.9945499Z [36;1m  echo "'toolchain' is a required input" >&2[0m
+2026-12-28T14:55:13.9945806Z [36;1m  exit 1[0m
+2026-12-28T14:55:13.9946149Z [36;1melif [[ $toolchain =~ ^stable' '[0-9]+' '(year|month|week|day)s?' 'ago$ ]]; then[0m
+2026-12-28T14:55:13.9946594Z [36;1m  if [[ Linux == macOS ]]; then[0m
+2026-12-28T14:55:13.9947167Z [36;1m    echo "toolchain=1.$((($(date -v-$(sed 's/stable \([0-9]*\) \(.\).*/\1\2/' <<< $toolchain) +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2026-12-28T14:55:13.9947685Z [36;1m  else[0m
+2026-12-28T14:55:13.9948090Z [36;1m    echo "toolchain=1.$((($(date --date "${toolchain#stable }" +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2026-12-28T14:55:13.9948553Z [36;1m  fi[0m
+2026-12-28T14:55:13.9948856Z [36;1melif [[ $toolchain =~ ^stable' 'minus' '[0-9]+' 'releases?$ ]]; then[0m
+2026-12-28T14:55:13.9949393Z [36;1m  echo "toolchain=1.$((($(date +%s)/60/60/24-16569)/7/6-${toolchain//[^0-9]/}))" >> $GITHUB_OUTPUT[0m
+2026-12-28T14:55:13.9950112Z [36;1melif [[ $toolchain =~ ^1\.[0-9]+$ ]]; then[0m
+2026-12-28T14:55:13.9950650Z [36;1m  echo "toolchain=1.$((i=${toolchain#1.}, c=($(date +%s)/60/60/24-16569)/7/6, i+9*i*(10*i<=c)+90*i*(100*i<=c)))" >> $GITHUB_OUTPUT[0m
+2026-12-28T14:55:13.9951148Z [36;1melse[0m
+2026-12-28T14:55:13.9951565Z [36;1m  delimiter=EOF[0m
+2026-12-28T14:55:13.9951899Z [36;1m  while [[ $toolchain == *$delimiter* ]]; do delimiter+=_; done[0m
+2026-12-28T14:55:13.9952423Z [36;1m  printf 'toolchain<<%s\n%s\n%s\n' "$delimiter" "$toolchain" "$delimiter" >> $GITHUB_OUTPUT[0m
+2026-12-28T14:55:13.9952849Z [36;1mfi[0m
+2026-12-28T14:55:13.9990040Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-28T14:55:13.9990395Z env:
+2026-12-28T14:55:13.9990605Z   CARGO_TERM_COLOR: always
+2026-12-28T14:55:13.9990849Z   toolchain: stable
+2026-12-28T14:55:13.9991062Z ##[endgroup]
+2026-12-28T14:55:14.0092491Z ##[end-action id=__dtolnay_rust-toolchain.parse;outcome=success;conclusion=success;duration_ms=19]
+2026-12-28T14:55:14.0097136Z ##[start-action display=Set $CARGO_HOME;id=__dtolnay_rust-toolchain.__run]
+2026-12-28T14:55:14.0121506Z ##[group]Run echo CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV
+2026-12-28T14:55:14.0122006Z [36;1mecho CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV[0m
+2026-12-28T14:55:14.0157373Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-28T14:55:14.0157736Z env:
+2026-12-28T14:55:14.0157936Z   CARGO_TERM_COLOR: always
+2026-12-28T14:55:14.0158184Z ##[endgroup]
+2026-12-28T14:55:14.0226937Z ##[end-action id=__dtolnay_rust-toolchain.__run;outcome=success;conclusion=success;duration_ms=12]
+2026-12-28T14:55:14.0229283Z ##[start-action display=Install rustup if needed;id=__dtolnay_rust-toolchain.__run_2]
+2026-12-28T14:55:14.0253898Z ##[group]Run if ! command -v rustup &>/dev/null; then
+2026-12-28T14:55:14.0254301Z [36;1mif ! command -v rustup &>/dev/null; then[0m
+2026-12-28T14:55:14.0255070Z [36;1m  curl --proto '=https' --tlsv1.2 --retry 10 --retry-connrefused --location --silent --show-error --fail https://sh.rustup.rs | sh -s -- --default-toolchain none -y[0m
+2026-12-28T14:55:14.0255820Z [36;1m  echo "$CARGO_HOME/bin" >> $GITHUB_PATH[0m
+2026-12-28T14:55:14.0256117Z [36;1mfi[0m
+2026-12-28T14:55:14.0291020Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-28T14:55:14.0291615Z env:
+2026-12-28T14:55:14.0291847Z   CARGO_TERM_COLOR: always
+2026-12-28T14:55:14.0292099Z   CARGO_HOME: /home/runner/.cargo
+2026-12-28T14:55:14.0292351Z ##[endgroup]
+2026-12-28T14:55:14.0356845Z ##[end-action id=__dtolnay_rust-toolchain.__run_2;outcome=success;conclusion=success;duration_ms=12]
+2026-12-28T14:55:14.0359161Z ##[start-action display=Install rustup if needed on windows;id=__dtolnay_rust-toolchain.__run_3]
+2026-12-28T14:55:14.0365389Z ##[end-action id=__dtolnay_rust-toolchain.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-28T14:55:14.0382643Z ##[start-action display=rustup toolchain install stable;id=__dtolnay_rust-toolchain.__run_4]
+2026-12-28T14:55:14.0400727Z ##[group]Run set -f  # split targets and components on commas and whitespace, without glob expansion
+2026-12-28T14:55:14.0401453Z [36;1mset -f  # split targets and components on commas and whitespace, without glob expansion[0m
+2026-12-28T14:55:14.0401915Z [36;1mflags=()[0m
+2026-12-28T14:55:14.0402321Z [36;1mfor t in ${targets//,/ }; do flags+=(--target "$t"); done[0m
+2026-12-28T14:55:14.0426072Z [36;1mfor c in ${components//,/ }; do flags+=(--component "$c"); done[0m
+2026-12-28T14:55:14.0426857Z [36;1mif [[ $toolchain == nightly && -n $components ]]; then flags+=(--allow-downgrade); fi[0m
+2026-12-28T14:55:14.0427315Z [36;1mlog=$(mktemp)[0m
+2026-12-28T14:55:14.0427570Z [36;1mtrap 'rm -f "$log"' EXIT[0m
+2026-12-28T14:55:14.0427859Z [36;1mfor attempt in 1 2 3 4 5; do[0m
+2026-12-28T14:55:14.0428479Z [36;1m  if rustup toolchain install "$toolchain" "${flags[@]}" --profile minimal --no-self-update --force-non-host 2>&1 | tee "$log"; then[0m
+2026-12-28T14:55:14.0429091Z [36;1m    break[0m
+2026-12-28T14:55:14.0429302Z [36;1m  else[0m
+2026-12-28T14:55:14.0429506Z [36;1m    status=$?[0m
+2026-12-28T14:55:14.0430066Z [36;1m  fi[0m
+2026-12-28T14:55:14.0430385Z [36;1m  if [[ $attempt == 5 ]] || ! grep -Fq 'checksum failed for ' "$log" \[0m
+2026-12-28T14:55:14.0431207Z [36;1m      || ! grep -Fq 'this is likely due to an ongoing update of the official release server' "$log"; then[0m
+2026-12-28T14:55:14.0431687Z [36;1m    exit "$status"[0m
+2026-12-28T14:55:14.0431932Z [36;1m  fi[0m
+2026-12-28T14:55:14.0432291Z [36;1m  echo "Retrying rustup toolchain install in 30 seconds (retry $attempt of 4)" >&2[0m
+2026-12-28T14:55:14.0432734Z [36;1m  sleep 30[0m
+2026-12-28T14:55:14.0432943Z [36;1mdone[0m
+2026-12-28T14:55:14.0468077Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-28T14:55:14.0468425Z env:
+2026-12-28T14:55:14.0468625Z   CARGO_TERM_COLOR: always
+2026-12-28T14:55:14.0468874Z   CARGO_HOME: /home/runner/.cargo
+2026-12-28T14:55:14.0469132Z   toolchain: stable
+2026-12-28T14:55:14.0469342Z   targets: 
+2026-12-28T14:55:14.0469535Z   components: 
+2026-12-28T14:55:14.0470028Z   RUSTUP_PERMIT_COPY_RENAME: 1
+2026-12-28T14:55:14.0470279Z ##[endgroup]
+2026-12-28T14:55:14.3838475Z info: syncing channel updates for stable-x86_64-unknown-linux-gnu
+2026-12-28T14:55:14.6564484Z info: latest update on 2026-12-24 for version 1.101.0 (4fe83d837 2026-12-22)
+2026-12-28T14:55:14.6846951Z info: removing previous version of component rustfmt
+2026-12-28T14:55:14.6929909Z info: removing previous version of component clippy
+2026-12-28T14:55:14.6968643Z info: removing previous version of component cargo
+2026-12-28T14:55:14.7016877Z info: removing previous version of component rust-std
+2026-12-28T14:55:14.7100289Z info: removing previous version of component rustc
+2026-12-28T14:55:14.7153999Z info: downloading 5 components
+2026-12-28T14:55:23.7775263Z 
+2026-12-28T14:55:23.7846595Z   stable-x86_64-unknown-linux-gnu updated - rustc 1.101.0 (4fe83d837 2026-12-22) (from rustc 1.100.1 (20ddd0171 2026-11-25))
+2026-12-28T14:55:23.7847601Z 
+2026-12-28T14:55:23.8103094Z ##[end-action id=__dtolnay_rust-toolchain.__run_4;outcome=success;conclusion=success;duration_ms=9771]
+2026-12-28T14:55:23.8115152Z ##[start-action display=rustup default stable;id=__dtolnay_rust-toolchain.__run_5]
+2026-12-28T14:55:23.8142999Z ##[group]Run rustup default "$toolchain" --force-non-host
+2026-12-28T14:55:23.8143461Z [36;1mrustup default "$toolchain" --force-non-host[0m
+2026-12-28T14:55:23.8180364Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-28T14:55:23.8180723Z env:
+2026-12-28T14:55:23.8180935Z   CARGO_TERM_COLOR: always
+2026-12-28T14:55:23.8181199Z   CARGO_HOME: /home/runner/.cargo
+2026-12-28T14:55:23.8181456Z   toolchain: stable
+2026-12-28T14:55:23.8181670Z ##[endgroup]
+2026-12-28T14:55:23.8298547Z info: using existing install for stable-x86_64-unknown-linux-gnu
+2026-12-28T14:55:23.8304636Z info: default toolchain set to stable-x86_64-unknown-linux-gnu
+2026-12-28T14:55:23.8320547Z 
+2026-12-28T14:55:23.8375178Z   stable-x86_64-unknown-linux-gnu unchanged - rustc 1.101.0 (4fe83d837 2026-12-22)
+2026-12-28T14:55:23.8375960Z 
+2026-12-28T14:55:23.8395640Z ##[end-action id=__dtolnay_rust-toolchain.__run_5;outcome=success;conclusion=success;duration_ms=27]
+2026-12-28T14:55:23.8399458Z ##[start-action display=Create cachekey;id=__dtolnay_rust-toolchain.rustc-version]
+2026-12-28T14:55:23.8418317Z ##[group]Run DATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')
+2026-12-28T14:55:23.8419253Z [36;1mDATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')[0m
+2026-12-28T14:55:23.8420323Z [36;1mHASH=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-hash: //p')[0m
+2026-12-28T14:55:23.8420888Z [36;1mecho "cachekey=$(echo $DATE$HASH | head -c12)" >> $GITHUB_OUTPUT[0m
+2026-12-28T14:55:23.8456906Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-28T14:55:23.8457247Z env:
+2026-12-28T14:55:23.8457448Z   CARGO_TERM_COLOR: always
+2026-12-28T14:55:23.8457699Z   CARGO_HOME: /home/runner/.cargo
+2026-12-28T14:55:23.8457956Z   toolchain: stable
+2026-12-28T14:55:23.8458174Z ##[endgroup]
+2026-12-28T14:55:23.8812096Z ##[end-action id=__dtolnay_rust-toolchain.rustc-version;outcome=success;conclusion=success;duration_ms=41]
+2026-12-28T14:55:23.8814667Z ##[start-action display=Disable incremental compilation;id=__dtolnay_rust-toolchain.__run_6]
+2026-12-28T14:55:23.8832133Z ##[group]Run if [ -z "${CARGO_INCREMENTAL+set}" ]; then
+2026-12-28T14:55:23.8832548Z [36;1mif [ -z "${CARGO_INCREMENTAL+set}" ]; then[0m
+2026-12-28T14:55:23.8832887Z [36;1m  echo CARGO_INCREMENTAL=0 >> $GITHUB_ENV[0m
+2026-12-28T14:55:23.8833193Z [36;1mfi[0m
+2026-12-28T14:55:23.8868835Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-28T14:55:23.8869186Z env:
+2026-12-28T14:55:23.8869393Z   CARGO_TERM_COLOR: always
+2026-12-28T14:55:23.8869918Z   CARGO_HOME: /home/runner/.cargo
+2026-12-28T14:55:23.8870191Z ##[endgroup]
+2026-12-28T14:55:23.8934111Z ##[end-action id=__dtolnay_rust-toolchain.__run_6;outcome=success;conclusion=success;duration_ms=11]
+2026-12-28T14:55:23.8936230Z ##[start-action display=Enable colors in Cargo output;id=__dtolnay_rust-toolchain.__run_7]
+2026-12-28T14:55:23.8953523Z ##[group]Run if [ -z "${CARGO_TERM_COLOR+set}" ]; then
+2026-12-28T14:55:23.8953935Z [36;1mif [ -z "${CARGO_TERM_COLOR+set}" ]; then[0m
+2026-12-28T14:55:23.8954285Z [36;1m  echo CARGO_TERM_COLOR=always >> $GITHUB_ENV[0m
+2026-12-28T14:55:23.8954587Z [36;1mfi[0m
+2026-12-28T14:55:23.8989056Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-28T14:55:23.8989408Z env:
+2026-12-28T14:55:23.8989895Z   CARGO_TERM_COLOR: always
+2026-12-28T14:55:23.8990207Z   CARGO_HOME: /home/runner/.cargo
+2026-12-28T14:55:23.8990484Z   CARGO_INCREMENTAL: 0
+2026-12-28T14:55:23.8990707Z ##[endgroup]
+2026-12-28T14:55:23.9052417Z ##[end-action id=__dtolnay_rust-toolchain.__run_7;outcome=success;conclusion=success;duration_ms=11]
+2026-12-28T14:55:23.9055688Z ##[start-action display=Enable Cargo sparse registry;id=__dtolnay_rust-toolchain.__run_8]
+2026-12-28T14:55:23.9073624Z ##[group]Run # implemented in 1.66, stabilized in 1.68, made default in 1.70
+2026-12-28T14:55:23.9074378Z [36;1m# implemented in 1.66, stabilized in 1.68, made default in 1.70[0m
+2026-12-28T14:55:23.9075128Z [36;1mif [ -z "${CARGO_REGISTRIES_CRATES_IO_PROTOCOL+set}" -o -f "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol ]; then[0m
+2026-12-28T14:55:23.9075887Z [36;1m  if rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[89]\.'; then[0m
+2026-12-28T14:55:23.9076525Z [36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-12-28T14:55:23.9077087Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse >> $GITHUB_ENV[0m
+2026-12-28T14:55:23.9077625Z [36;1m  elif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[67]\.'; then[0m
+2026-12-28T14:55:23.9078226Z [36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-12-28T14:55:23.9078774Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=git >> $GITHUB_ENV[0m
+2026-12-28T14:55:23.9079143Z [36;1m  fi[0m
+2026-12-28T14:55:23.9079345Z [36;1mfi[0m
+2026-12-28T14:55:23.9112929Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-28T14:55:23.9113283Z env:
+2026-12-28T14:55:23.9113483Z   CARGO_TERM_COLOR: always
+2026-12-28T14:55:23.9113744Z   CARGO_HOME: /home/runner/.cargo
+2026-12-28T14:55:23.9114010Z   CARGO_INCREMENTAL: 0
+2026-12-28T14:55:23.9114227Z   toolchain: stable
+2026-12-28T14:55:23.9114436Z ##[endgroup]
+2026-12-28T14:55:23.9584694Z ##[end-action id=__dtolnay_rust-toolchain.__run_8;outcome=success;conclusion=success;duration_ms=52]
+2026-12-28T14:55:23.9588457Z ##[start-action display=Work around spurious network errors in curl 8.0;id=__dtolnay_rust-toolchain.__run_9]
+2026-12-28T14:55:23.9607169Z ##[group]Run # https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation
+2026-12-28T14:55:23.9607959Z [36;1m# https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation[0m
+2026-12-28T14:55:23.9608634Z [36;1mif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.7[01]\.'; then[0m
+2026-12-28T14:55:23.9609379Z [36;1m  echo CARGO_HTTP_MULTIPLEXING=false >> $GITHUB_ENV[0m
+2026-12-28T14:55:23.9610001Z [36;1mfi[0m
+2026-12-28T14:55:23.9645483Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-28T14:55:23.9645829Z env:
+2026-12-28T14:55:23.9646027Z   CARGO_TERM_COLOR: always
+2026-12-28T14:55:23.9646272Z   CARGO_HOME: /home/runner/.cargo
+2026-12-28T14:55:23.9646533Z   CARGO_INCREMENTAL: 0
+2026-12-28T14:55:23.9646756Z   toolchain: stable
+2026-12-28T14:55:23.9646982Z ##[endgroup]
+2026-12-28T14:55:23.9834786Z ##[end-action id=__dtolnay_rust-toolchain.__run_9;outcome=success;conclusion=success;duration_ms=24]
+2026-12-28T14:55:23.9840225Z ##[start-action display=rustc +stable --version --verbose;id=__dtolnay_rust-toolchain.__run_10]
+2026-12-28T14:55:23.9857985Z ##[group]Run rustc +"$toolchain" --version --verbose
+2026-12-28T14:55:23.9858378Z [36;1mrustc +"$toolchain" --version --verbose[0m
+2026-12-28T14:55:23.9894312Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-28T14:55:23.9894660Z env:
+2026-12-28T14:55:23.9894862Z   CARGO_TERM_COLOR: always
+2026-12-28T14:55:23.9895109Z   CARGO_HOME: /home/runner/.cargo
+2026-12-28T14:55:23.9895375Z   CARGO_INCREMENTAL: 0
+2026-12-28T14:55:23.9895594Z   toolchain: stable
+2026-12-28T14:55:23.9895804Z ##[endgroup]
+2026-12-28T14:55:24.0065894Z rustc 1.101.0 (4fe83d837 2026-12-22)
+2026-12-28T14:55:24.0066622Z binary: rustc
+2026-12-28T14:55:24.0067225Z commit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25
+2026-12-28T14:55:24.0067904Z commit-date: 2026-12-22
+2026-12-28T14:55:24.0068477Z host: x86_64-unknown-linux-gnu
+2026-12-28T14:55:24.0069045Z release: 1.101.0
+2026-12-28T14:55:24.0076602Z LLVM version: 23.1.8
+2026-12-28T14:55:24.0087383Z ##[end-action id=__dtolnay_rust-toolchain.__run_10;outcome=success;conclusion=success;duration_ms=24]
+2026-12-28T14:55:24.0264999Z ##[group]Run Swatinem/rust-cache@v2
+2026-12-28T14:55:24.0265318Z with:
+2026-12-28T14:55:24.0265550Z   key: test-matrix-ubuntu-latest
+2026-12-28T14:55:24.0265811Z   prefix-key: v0-rust
+2026-12-28T14:55:24.0266036Z   add-job-id-key: true
+2026-12-28T14:55:24.0266283Z   add-rust-environment-hash-key: true
+2026-12-28T14:55:24.0266555Z   cache-targets: true
+2026-12-28T14:55:24.0266776Z   cache-all-crates: false
+2026-12-28T14:55:24.0267025Z   cache-workspace-crates: false
+2026-12-28T14:55:24.0267274Z   save-if: true
+2026-12-28T14:55:24.0267484Z   cache-provider: github
+2026-12-28T14:55:24.0267719Z   cache-bin: true
+2026-12-28T14:55:24.0267926Z   lookup-only: false
+2026-12-28T14:55:24.0268136Z   cmd-format: {0}
+2026-12-28T14:55:24.0268332Z env:
+2026-12-28T14:55:24.0268525Z   CARGO_TERM_COLOR: always
+2026-12-28T14:55:24.0268769Z   CARGO_HOME: /home/runner/.cargo
+2026-12-28T14:55:24.0269024Z   CARGO_INCREMENTAL: 0
+2026-12-28T14:55:24.0269239Z ##[endgroup]
+2026-12-28T14:55:24.4529070Z ##[group]Cache Configuration
+2026-12-28T14:55:24.4560643Z Cache Provider:
+2026-12-28T14:55:24.4561252Z     github
+2026-12-28T14:55:24.4583490Z Workspaces:
+2026-12-28T14:55:24.4602571Z     /home/runner/work/OxideMix/OxideMix
+2026-12-28T14:55:24.4620127Z Cache Paths:
+2026-12-28T14:55:24.4640153Z     /home/runner/.cargo/bin
+2026-12-28T14:55:24.4640817Z     /home/runner/.cargo/.crates.toml
+2026-12-28T14:55:24.4660238Z     /home/runner/.cargo/.crates2.json
+2026-12-28T14:55:24.4680132Z     /home/runner/.cargo/registry
+2026-12-28T14:55:24.4700244Z     /home/runner/.cargo/git
+2026-12-28T14:55:24.4700984Z     /home/runner/work/OxideMix/OxideMix/target
+2026-12-28T14:55:24.4720142Z Restore Key:
+2026-12-28T14:55:24.4740304Z     v0-rust-test-matrix-ubuntu-latest-test-matrix-Linux-x64-15d7adf4
+2026-12-28T14:55:24.4760101Z Cache Key:
+2026-12-28T14:55:24.4760948Z     v0-rust-test-matrix-ubuntu-latest-test-matrix-Linux-x64-15d7adf4-0c61a1b9
+2026-12-28T14:55:24.4780151Z .. Prefix:
+2026-12-28T14:55:24.4800415Z   - v0-rust-test-matrix-ubuntu-latest-test-matrix-Linux-x64
+2026-12-28T14:55:24.4820111Z .. Environment considered:
+2026-12-28T14:55:24.4821068Z   - Rust Versions:
+2026-12-28T14:55:24.4825758Z     - 1.101.0 x86_64-unknown-linux-gnu 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25
+2026-12-28T14:55:24.4826329Z   - CARGO_HOME
+2026-12-28T14:55:24.4826624Z   - CARGO_INCREMENTAL
+2026-12-28T14:55:24.4826929Z   - CARGO_TERM_COLOR
+2026-12-28T14:55:24.4827238Z .. Lockfiles considered:
+2026-12-28T14:55:24.4827667Z   - /home/runner/work/OxideMix/OxideMix/crates/oxidemix-audio/Cargo.toml
+2026-12-28T14:55:24.4828265Z   - /home/runner/work/OxideMix/OxideMix/crates/oxidemix-control/Cargo.toml
+2026-12-28T14:55:24.4828851Z   - /home/runner/work/OxideMix/OxideMix/crates/oxidemix-core/Cargo.toml
+2026-12-28T14:55:24.4829424Z   - /home/runner/work/OxideMix/OxideMix/crates/oxidemix-media/Cargo.toml
+2026-12-28T14:55:24.4830455Z   - /home/runner/work/OxideMix/OxideMix/crates/oxidemix-ui/Cargo.toml
+2026-12-28T14:55:24.4831483Z ##[endgroup]
+2026-12-28T14:55:24.4831741Z 
+2026-12-28T14:55:24.4831969Z ... Restoring cache ...
+2026-12-28T14:55:24.6610863Z No cache found.
+2026-12-28T14:55:24.6758968Z ##[group]Run cargo test --workspace --no-default-features
+2026-12-28T14:55:24.6760101Z [36;1mcargo test --workspace --no-default-features[0m
+2026-12-28T14:55:24.6805413Z shell: /usr/bin/bash -e {0}
+2026-12-28T14:55:24.6805674Z env:
+2026-12-28T14:55:24.6805875Z   CARGO_TERM_COLOR: always
+2026-12-28T14:55:24.6806135Z   CARGO_HOME: /home/runner/.cargo
+2026-12-28T14:55:24.6806401Z   CARGO_INCREMENTAL: 0
+2026-12-28T14:55:24.6806628Z   CACHE_ON_FAILURE: false
+2026-12-28T14:55:24.6806868Z ##[endgroup]
+2026-12-28T14:55:24.7014193Z [1m[33mwarning[0m[1m: unused workspace dependency `oxidemix-audio`[0m
+2026-12-28T14:55:24.7015465Z   [1m[94m--> [0mCargo.toml:29:1
+2026-12-28T14:55:24.7017605Z    [1m[94m|[0m
+2026-12-28T14:55:24.7031161Z [1m[94m29[0m [1m[94m|[0m oxidemix-audio = { path = "crates/oxidemix-audio", default-features = false }
+2026-12-28T14:55:24.7032307Z    [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^[0m
+2026-12-28T14:55:24.7033173Z    [1m[94m|[0m
+2026-12-28T14:55:24.7040336Z    [1m[94m= [0m[1mnote[0m: `cargo::unused_workspace_dependencies` is set to `warn` by default
+2026-12-28T14:55:24.7041939Z [1m[96mhelp[0m: consider removing the workspace dependency `oxidemix-audio`
+2026-12-28T14:55:24.7043199Z [1m[33mwarning[0m[1m: unused workspace dependency `oxidemix-control`[0m
+2026-12-28T14:55:24.7044165Z   [1m[94m--> [0mCargo.toml:30:1
+2026-12-28T14:55:24.7044856Z    [1m[94m|[0m
+2026-12-28T14:55:24.7045921Z [1m[94m30[0m [1m[94m|[0m oxidemix-control = { path = "crates/oxidemix-control", default-features = false }
+2026-12-28T14:55:24.7047072Z    [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^[0m
+2026-12-28T14:55:24.7047794Z    [1m[94m|[0m
+2026-12-28T14:55:24.7048695Z [1m[96mhelp[0m: consider removing the workspace dependency `oxidemix-control`
+2026-12-28T14:55:24.7050013Z [1m[33mwarning[0m[1m: unused workspace dependency `oxidemix-media`[0m
+2026-12-28T14:55:24.7050972Z   [1m[94m--> [0mCargo.toml:28:1
+2026-12-28T14:55:24.7051670Z    [1m[94m|[0m
+2026-12-28T14:55:24.7052693Z [1m[94m28[0m [1m[94m|[0m oxidemix-media = { path = "crates/oxidemix-media", default-features = false }
+2026-12-28T14:55:24.7053786Z    [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^[0m
+2026-12-28T14:55:24.7054512Z    [1m[94m|[0m
+2026-12-28T14:55:24.7055352Z [1m[96mhelp[0m: consider removing the workspace dependency `oxidemix-media`
+2026-12-28T14:55:24.7056353Z [1m[33mwarning[0m: workspace (manifest) generated 3 warnings
+2026-12-28T14:55:24.7177296Z [1m[92m    Updating[0m crates.io index
+2026-12-28T14:55:25.4061129Z [1m[92m     Locking[0m 368 packages to highest compatible versions
+2026-12-28T14:55:25.4100990Z [1m[92m      Adding[0m eframe v0.31.1 [1m[33m(available: v0.38.1)[0m
+2026-12-28T14:55:25.4126710Z [1m[92m      Adding[0m generic-array v0.14.7 [1m[33m(available: v0.14.9)[0m
+2026-12-28T14:55:25.4203348Z [1m[92m      Adding[0m matchit v0.8.4 [1m[33m(available: v0.8.6)[0m
+2026-12-28T14:55:25.4334269Z [1m[92m      Adding[0m schemars v0.8.22 [1m[33m(available: v1.2.3)[0m
+2026-12-28T14:55:25.4686957Z [1m[92m Downloading[0m crates ...
+2026-12-28T14:55:25.5314366Z [1m[92m  Downloaded[0m smol_str v0.2.2
+2026-12-28T14:55:25.5343249Z [1m[92m  Downloaded[0m ab_glyph v0.2.33
+2026-12-28T14:55:25.5369918Z [1m[92m  Downloaded[0m socket2 v0.6.7
+2026-12-28T14:55:25.5399219Z [1m[92m  Downloaded[0m percent-encoding v2.3.2
+2026-12-28T14:55:25.5420526Z [1m[92m  Downloaded[0m type-map v0.5.1
+2026-12-28T14:55:25.5440412Z [1m[92m  Downloaded[0m tokio-macros v2.7.2
+2026-12-28T14:55:25.5460470Z [1m[92m  Downloaded[0m tower-layer v0.3.3
+2026-12-28T14:55:25.5470350Z [1m[92m  Downloaded[0m spirv v0.3.0+sdk-1.3.268.0
+2026-12-28T14:55:25.5486143Z [1m[92m  Downloaded[0m stable_deref_trait v1.2.1
+2026-12-28T14:55:25.5510251Z [1m[92m  Downloaded[0m smithay-clipboard v0.7.3
+2026-12-28T14:55:25.5530259Z [1m[92m  Downloaded[0m thiserror-impl v2.0.27
+2026-12-28T14:55:25.5560278Z [1m[92m  Downloaded[0m tinystr v0.8.5
+2026-12-28T14:55:25.5590661Z [1m[92m  Downloaded[0m parking_lot v0.12.5
+2026-12-28T14:55:25.5632778Z [1m[92m  Downloaded[0m owned_ttf_parser v0.25.3
+2026-12-28T14:55:25.5670238Z [1m[92m  Downloaded[0m potential_utf v0.1.6
+2026-12-28T14:55:25.5689930Z [1m[92m  Downloaded[0m tokio-tungstenite v0.29.0
+2026-12-28T14:55:25.5706249Z [1m[92m  Downloaded[0m tower-service v0.3.3
+2026-12-28T14:55:25.5730556Z [1m[92m  Downloaded[0m pollster v0.4.0
+2026-12-28T14:55:25.5750477Z [1m[92m  Downloaded[0m tiff v0.11.3
+2026-12-28T14:55:25.5820335Z [1m[92m  Downloaded[0m tracing v0.1.45
+2026-12-28T14:55:25.5862268Z [1m[92m  Downloaded[0m tungstenite v0.29.0
+2026-12-28T14:55:25.5938426Z [1m[92m  Downloaded[0m utf_types v1.0.0
+2026-12-28T14:55:25.5968279Z [1m[92m  Downloaded[0m wayland-sys v0.31.11
+2026-12-28T14:55:25.6000520Z [1m[92m  Downloaded[0m wayland-csd-frame v0.3.0
+2026-12-28T14:55:25.6012203Z [1m[92m  Downloaded[0m arboard v3.7.0
+2026-12-28T14:55:25.6067244Z [1m[92m  Downloaded[0m pkg-config v0.3.34
+2026-12-28T14:55:25.6101558Z [1m[92m  Downloaded[0m tower v0.5.3
+2026-12-28T14:55:25.6316056Z [1m[92m  Downloaded[0m zmij v1.0.23
+2026-12-28T14:55:25.6360490Z [1m[92m  Downloaded[0m parking_lot_core v0.9.12
+2026-12-28T14:55:25.6380130Z [1m[92m  Downloaded[0m pin-project-lite v0.2.19
+2026-12-28T14:55:25.6450464Z [1m[92m  Downloaded[0m thiserror v1.0.69
+2026-12-28T14:55:25.6501297Z [1m[92m  Downloaded[0m thiserror-impl v1.0.69
+2026-12-28T14:55:25.6513884Z [1m[92m  Downloaded[0m tracing-core v0.1.37
+2026-12-28T14:55:25.6538688Z [1m[92m  Downloaded[0m ttf-parser v0.25.1
+2026-12-28T14:55:25.6628760Z [1m[92m  Downloaded[0m unicode-xid v0.2.6
+2026-12-28T14:55:25.6641200Z [1m[92m  Downloaded[0m wayland-protocols-experimental v20250721.0.1
+2026-12-28T14:55:25.6656960Z [1m[92m  Downloaded[0m x11rb v0.13.2
+2026-12-28T14:55:25.6735681Z [1m[92m  Downloaded[0m zerofrom v0.1.8
+2026-12-28T14:55:25.6745187Z [1m[92m  Downloaded[0m zerovec-derive v0.11.7
+2026-12-28T14:55:25.6761508Z [1m[92m  Downloaded[0m zlib-rs v0.6.10
+2026-12-28T14:55:25.6813552Z [1m[92m  Downloaded[0m ab_glyph_rasterizer v0.1.10
+2026-12-28T14:55:25.6824168Z [1m[92m  Downloaded[0m adler2 v2.0.1
+2026-12-28T14:55:25.6835746Z [1m[92m  Downloaded[0m bit-set v0.8.0
+2026-12-28T14:55:25.6848043Z [1m[92m  Downloaded[0m glutin_glx_sys v0.6.1
+2026-12-28T14:55:25.6855238Z [1m[92m  Downloaded[0m gpu-descriptor v0.3.2
+2026-12-28T14:55:25.6862933Z [1m[92m  Downloaded[0m polling v3.12.0
+2026-12-28T14:55:25.6891186Z [1m[92m  Downloaded[0m quick-error v2.0.1
+2026-12-28T14:55:25.6902988Z [1m[92m  Downloaded[0m scopeguard v1.2.0
+2026-12-28T14:55:25.6914568Z [1m[92m  Downloaded[0m sha1 v0.10.7
+2026-12-28T14:55:25.6929001Z [1m[92m  Downloaded[0m shlex v2.0.1
+2026-12-28T14:55:25.6941494Z [1m[92m  Downloaded[0m sync_wrapper v1.0.3
+2026-12-28T14:55:25.6949223Z [1m[92m  Downloaded[0m unicode-ident v1.0.27
+2026-12-28T14:55:25.6975558Z [1m[92m  Downloaded[0m unicode-width v0.1.14
+2026-12-28T14:55:25.7028423Z [1m[92m  Downloaded[0m utf8_iter v1.1.0
+2026-12-28T14:55:25.7040985Z [1m[92m  Downloaded[0m wayland-backend v0.3.17
+2026-12-28T14:55:25.7079248Z [1m[92m  Downloaded[0m wayland-client v0.31.15
+2026-12-28T14:55:25.7099521Z [1m[92m  Downloaded[0m wayland-protocols-misc v0.3.12
+2026-12-28T14:55:25.7111651Z [1m[92m  Downloaded[0m weezl v0.1.12
+2026-12-28T14:55:25.7134862Z [1m[92m  Downloaded[0m xcursor v0.3.12
+2026-12-28T14:55:25.7143073Z [1m[92m  Downloaded[0m ahash v0.8.17
+2026-12-28T14:55:25.7190427Z [1m[92m  Downloaded[0m autocfg v1.5.2
+2026-12-28T14:55:25.7210355Z [1m[92m  Downloaded[0m bit-vec v0.8.0
+2026-12-28T14:55:25.7230404Z [1m[92m  Downloaded[0m bitflags v2.13.2
+2026-12-28T14:55:25.7290445Z [1m[92m  Downloaded[0m errno v0.3.15
+2026-12-28T14:55:25.7310439Z [1m[92m  Downloaded[0m rustversion v1.0.23
+2026-12-28T14:55:25.7340380Z [1m[92m  Downloaded[0m scoped-tls v1.0.1
+2026-12-28T14:55:25.7355873Z [1m[92m  Downloaded[0m find-msvc-tools v0.1.18
+2026-12-28T14:55:25.7375447Z [1m[92m  Downloaded[0m serde_derive v1.0.230
+2026-12-28T14:55:25.7410398Z [1m[92m  Downloaded[0m calloop v0.13.0
+2026-12-28T14:55:25.7460564Z [1m[92m  Downloaded[0m rand_chacha v0.9.0
+2026-12-28T14:55:25.7467741Z [1m[92m  Downloaded[0m rand_core v0.9.5
+2026-12-28T14:55:25.7487776Z [1m[92m  Downloaded[0m serde_path_to_error v0.1.20
+2026-12-28T14:55:25.7506782Z [1m[92m  Downloaded[0m dlib v0.5.3
+2026-12-28T14:55:25.7520395Z [1m[92m  Downloaded[0m gethostname v1.1.0
+2026-12-28T14:55:25.7528067Z [1m[92m  Downloaded[0m glutin-winit v0.5.0
+2026-12-28T14:55:25.7540471Z [1m[92m  Downloaded[0m renderdoc-sys v1.1.0
+2026-12-28T14:55:25.7549413Z [1m[92m  Downloaded[0m cursor-icon v1.2.0
+2026-12-28T14:55:25.7569191Z [1m[92m  Downloaded[0m png v0.18.1
+2026-12-28T14:55:25.7655577Z [1m[92m  Downloaded[0m serde v1.0.230
+2026-12-28T14:55:25.7686908Z [1m[92m  Downloaded[0m cpufeatures v0.2.17
+2026-12-28T14:55:25.7730334Z [1m[92m  Downloaded[0m fax v0.2.7
+2026-12-28T14:55:25.7752760Z [1m[92m  Downloaded[0m foldhash v0.1.5
+2026-12-28T14:55:25.7815550Z [1m[92m  Downloaded[0m gl_generator v0.14.0
+2026-12-28T14:55:25.7840352Z [1m[92m  Downloaded[0m gpu-alloc v0.6.2
+2026-12-28T14:55:25.7855588Z [1m[92m  Downloaded[0m serde_core v1.0.230
+2026-12-28T14:55:25.7880389Z [1m[92m  Downloaded[0m signal-hook-registry v1.4.9
+2026-12-28T14:55:25.7901924Z [1m[92m  Downloaded[0m digest v0.10.7
+2026-12-28T14:55:25.7930217Z [1m[92m  Downloaded[0m egui-wgpu v0.31.1
+2026-12-28T14:55:25.7960087Z [1m[92m  Downloaded[0m form_urlencoded v1.2.3
+2026-12-28T14:55:25.7970481Z [1m[92m  Downloaded[0m futures-sink v0.3.34
+2026-12-28T14:55:25.7985592Z [1m[92m  Downloaded[0m getrandom v0.3.4
+2026-12-28T14:55:25.7986262Z [1m[92m  Downloaded[0m hexf-parse v0.2.1
+2026-12-28T14:55:25.8000366Z [1m[92m  Downloaded[0m profiling v1.0.18
+2026-12-28T14:55:25.8020367Z [1m[92m  Downloaded[0m rand v0.9.5
+2026-12-28T14:55:25.8040800Z [1m[92m  Downloaded[0m raw-window-handle v0.6.2
+2026-12-28T14:55:25.8041767Z [1m[92m  Downloaded[0m rustc-hash v1.1.0
+2026-12-28T14:55:25.8060451Z [1m[92m  Downloaded[0m rustc-hash v2.1.5
+2026-12-28T14:55:25.8080535Z [1m[92m  Downloaded[0m slab v0.4.12
+2026-12-28T14:55:25.8100336Z [1m[92m  Downloaded[0m strum_macros v0.26.4
+2026-12-28T14:55:25.8120895Z [1m[92m  Downloaded[0m block-buffer v0.10.4
+2026-12-28T14:55:25.8140423Z [1m[92m  Downloaded[0m calloop-wayland-source v0.3.0
+2026-12-28T14:55:25.8160708Z [1m[92m  Downloaded[0m calloop-wayland-source v0.4.2
+2026-12-28T14:55:25.8161761Z [1m[92m  Downloaded[0m cfg-if v1.0.5
+2026-12-28T14:55:25.8180371Z [1m[92m  Downloaded[0m cfg_aliases v0.2.2
+2026-12-28T14:55:25.8200284Z [1m[92m  Downloaded[0m data-encoding v2.11.1
+2026-12-28T14:55:25.8200987Z [1m[92m  Downloaded[0m document-features v0.2.12
+2026-12-28T14:55:25.8220183Z [1m[92m  Downloaded[0m dpi v0.1.2
+2026-12-28T14:55:25.8240288Z [1m[92m  Downloaded[0m ecolor v0.31.1
+2026-12-28T14:55:25.8250270Z [1m[92m  Downloaded[0m emath v0.31.1
+2026-12-28T14:55:25.8280544Z [1m[92m  Downloaded[0m equivalent v1.0.3
+2026-12-28T14:55:25.8296878Z [1m[92m  Downloaded[0m fdeflate v0.3.7
+2026-12-28T14:55:25.8310660Z [1m[92m  Downloaded[0m futures-core v0.3.34
+2026-12-28T14:55:25.8321973Z [1m[92m  Downloaded[0m futures-task v0.3.34
+2026-12-28T14:55:25.8360705Z [1m[92m  Downloaded[0m generic-array v0.14.7
+2026-12-28T14:55:25.8365383Z [1m[92m  Downloaded[0m gpu-alloc-types v0.3.1
+2026-12-28T14:55:25.8380331Z [1m[92m  Downloaded[0m gpu-descriptor-types v0.2.0
+2026-12-28T14:55:25.8383091Z [1m[92m  Downloaded[0m ppv-lite86 v0.2.21
+2026-12-28T14:55:25.8400650Z [1m[92m  Downloaded[0m quote v1.0.47
+2026-12-28T14:55:25.8440733Z [1m[92m  Downloaded[0m simd-adler32 v0.3.10
+2026-12-28T14:55:25.8460647Z [1m[92m  Downloaded[0m egui_glow v0.31.1
+2026-12-28T14:55:25.8480577Z [1m[92m  Downloaded[0m serde_json v1.0.157
+2026-12-28T14:55:25.8580742Z [1m[92m  Downloaded[0m strum v0.26.3
+2026-12-28T14:55:25.8584433Z [1m[92m  Downloaded[0m thiserror v2.0.27
+2026-12-28T14:55:25.8670730Z [1m[92m  Downloaded[0m version_check v0.9.5
+2026-12-28T14:55:25.8690698Z [1m[92m  Downloaded[0m wayland-cursor v0.31.14
+2026-12-28T14:55:25.8695792Z [1m[92m  Downloaded[0m xkbcommon-dl v0.4.2
+2026-12-28T14:55:25.8707484Z [1m[92m  Downloaded[0m zerofrom-derive v0.1.8
+2026-12-28T14:55:25.8720337Z [1m[92m  Downloaded[0m as-raw-xcb-connection v1.0.1
+2026-12-28T14:55:25.8730651Z [1m[92m  Downloaded[0m atomic-waker v1.1.2
+2026-12-28T14:55:25.8749127Z [1m[92m  Downloaded[0m bytemuck_derive v1.12.1
+2026-12-28T14:55:25.8770485Z [1m[92m  Downloaded[0m byteorder-lite v0.1.0
+2026-12-28T14:55:25.8773325Z [1m[92m  Downloaded[0m codespan-reporting v0.11.1
+2026-12-28T14:55:25.8865357Z [1m[92m  Downloaded[0m crypto-common v0.1.7
+2026-12-28T14:55:25.8880287Z [1m[92m  Downloaded[0m getrandom v0.4.4
+2026-12-28T14:55:25.8923679Z [1m[92m  Downloaded[0m glutin_egl_sys v0.7.1
+2026-12-28T14:55:25.8947135Z [1m[92m  Downloaded[0m half v2.7.1
+2026-12-28T14:55:25.8967429Z [1m[92m  Downloaded[0m heck v0.5.0
+2026-12-28T14:55:25.8979877Z [1m[92m  Downloaded[0m idna_adapter v1.2.2
+2026-12-28T14:55:25.8989012Z [1m[92m  Downloaded[0m itoa v1.0.19
+2026-12-28T14:55:25.9009775Z [1m[92m  Downloaded[0m memoffset v0.9.1
+2026-12-28T14:55:25.9028580Z [1m[92m  Downloaded[0m once_cell v1.21.4
+2026-12-28T14:55:25.9052922Z [1m[92m  Downloaded[0m smallvec v1.16.7
+2026-12-28T14:55:25.9070336Z [1m[92m  Downloaded[0m static_assertions v1.1.0
+2026-12-28T14:55:25.9090176Z [1m[92m  Downloaded[0m synstructure v0.14.0
+2026-12-28T14:55:25.9118064Z [1m[92m  Downloaded[0m termcolor v1.4.1
+2026-12-28T14:55:25.9119227Z [1m[92m  Downloaded[0m wayland-protocols-wlr v0.3.12
+2026-12-28T14:55:25.9150478Z [1m[92m  Downloaded[0m wayland-scanner v0.31.11
+2026-12-28T14:55:25.9177818Z [1m[92m  Downloaded[0m web-time v1.1.0
+2026-12-28T14:55:25.9205827Z [1m[92m  Downloaded[0m wgpu v24.0.5
+2026-12-28T14:55:25.9380844Z [1m[92m  Downloaded[0m writeable v0.6.4
+2026-12-28T14:55:25.9405209Z [1m[92m  Downloaded[0m xml-rs v0.8.29
+2026-12-28T14:55:25.9443830Z [1m[92m  Downloaded[0m yoke-derive v0.8.4
+2026-12-28T14:55:25.9460429Z [1m[92m  Downloaded[0m zune-core v0.5.6
+2026-12-28T14:55:25.9490481Z [1m[92m  Downloaded[0m adler32furious v0.1.2
+2026-12-28T14:55:25.9505355Z [1m[92m  Downloaded[0m arrayvec v0.7.9
+2026-12-28T14:55:25.9540433Z [1m[92m  Downloaded[0m axum-core v0.5.6
+2026-12-28T14:55:25.9564742Z [1m[92m  Downloaded[0m calloop v0.14.5
+2026-12-28T14:55:25.9606467Z [1m[92m  Downloaded[0m crc32fast v1.5.6
+2026-12-28T14:55:25.9639865Z [1m[92m  Downloaded[0m displaydoc v0.2.7
+2026-12-28T14:55:25.9660965Z [1m[92m  Downloaded[0m downcast-rs v1.2.1
+2026-12-28T14:55:25.9677027Z [1m[92m  Downloaded[0m http-body-util v0.1.5
+2026-12-28T14:55:25.9710393Z [1m[92m  Downloaded[0m litemap v0.8.3
+2026-12-28T14:55:25.9730310Z [1m[92m  Downloaded[0m matchit v0.8.4
+2026-12-28T14:55:25.9775899Z [1m[92m  Downloaded[0m nohash-hasher v0.2.0
+2026-12-28T14:55:25.9810833Z [1m[92m  Downloaded[0m wayland-protocols v0.32.13
+2026-12-28T14:55:25.9936164Z [1m[92m  Downloaded[0m x11-dl v2.21.0
+2026-12-28T14:55:25.9962472Z [1m[92m  Downloaded[0m yoke v0.8.4
+2026-12-28T14:55:25.9995022Z [1m[92m  Downloaded[0m zerotrie v0.2.5
+2026-12-28T14:55:26.0053806Z [1m[92m  Downloaded[0m base64 v0.22.1
+2026-12-28T14:55:26.0098703Z [1m[92m  Downloaded[0m bytemuck v1.25.2
+2026-12-28T14:55:26.0154281Z [1m[92m  Downloaded[0m eframe v0.31.1
+2026-12-28T14:55:26.0250442Z [1m[92m  Downloaded[0m egui-winit v0.31.1
+2026-12-28T14:55:26.0270248Z [1m[92m  Downloaded[0m flate2 v1.2.0
+2026-12-28T14:55:26.0390424Z [1m[92m  Downloaded[0m http-body v1.1.0
+2026-12-28T14:55:26.0398723Z [1m[92m  Downloaded[0m httparse v1.10.1
+2026-12-28T14:55:26.0417477Z [1m[92m  Downloaded[0m icu_provider v2.4.0
+2026-12-28T14:55:26.0452132Z [1m[92m  Downloaded[0m khronos-egl v6.0.0
+2026-12-28T14:55:26.0490321Z [1m[92m  Downloaded[0m memmap2 v0.9.12
+2026-12-28T14:55:26.0501208Z [1m[92m  Downloaded[0m proc-macro2 v1.0.113
+2026-12-28T14:55:26.0550348Z [1m[92m  Downloaded[0m smithay-client-toolkit v0.20.0
+2026-12-28T14:55:26.0631675Z [1m[92m  Downloaded[0m typenum v1.20.1
+2026-12-28T14:55:26.0679521Z [1m[92m  Downloaded[0m url v2.5.9
+2026-12-28T14:55:26.0716249Z [1m[92m  Downloaded[0m wayland-protocols-plasma v0.3.12
+2026-12-28T14:55:26.0770751Z [1m[92m  Downloaded[0m webbrowser v1.2.9
+2026-12-28T14:55:26.0820792Z [1m[92m  Downloaded[0m wgpu-types v24.0.0
+2026-12-28T14:55:26.0850687Z [1m[92m  Downloaded[0m xkeysym v0.2.1
+2026-12-28T14:55:26.0877076Z [1m[92m  Downloaded[0m bytes v1.12.2
+2026-12-28T14:55:26.0929412Z [1m[92m  Downloaded[0m epaint v0.31.1
+2026-12-28T14:55:26.0980606Z [1m[92m  Downloaded[0m glutin v0.32.3
+2026-12-28T14:55:26.1026156Z [1m[92m  Downloaded[0m httpdate v1.0.4
+2026-12-28T14:55:26.1042352Z [1m[92m  Downloaded[0m indexmap v2.15.0
+2026-12-28T14:55:26.1099461Z [1m[92m  Downloaded[0m lock_api v0.4.14
+2026-12-28T14:55:26.1120430Z [1m[92m  Downloaded[0m glow v0.16.0
+2026-12-28T14:55:26.1179021Z [1m[92m  Downloaded[0m jobserver v0.1.36
+2026-12-28T14:55:26.1200419Z [1m[92m  Downloaded[0m litrs v1.1.0
+2026-12-28T14:55:26.1238037Z [1m[92m  Downloaded[0m log v0.4.35
+2026-12-28T14:55:26.1270463Z [1m[92m  Downloaded[0m mio v1.2.6
+2026-12-28T14:55:26.1350606Z [1m[92m  Downloaded[0m num-traits v0.2.19
+2026-12-28T14:55:26.1390884Z [1m[92m  Downloaded[0m quick-xml v0.41.0
+2026-12-28T14:55:26.1465497Z [1m[92m  Downloaded[0m sirocco v0.4.3
+2026-12-28T14:55:26.1535665Z [1m[92m  Downloaded[0m zerocopy-derive v0.8.66
+2026-12-28T14:55:26.1711013Z [1m[92m  Downloaded[0m zerovec v0.11.9
+2026-12-28T14:55:26.1780767Z [1m[92m  Downloaded[0m futures-util v0.3.34
+2026-12-28T14:55:26.1958089Z [1m[92m  Downloaded[0m hashbrown v0.15.5
+2026-12-28T14:55:26.2023978Z [1m[92m  Downloaded[0m hyper-util v0.1.22
+2026-12-28T14:55:26.2113039Z [1m[92m  Downloaded[0m icu_locale_core v2.4.0
+2026-12-28T14:55:26.2202765Z [1m[92m  Downloaded[0m smithay-client-toolkit v0.19.2
+2026-12-28T14:55:26.2306048Z [1m[92m  Downloaded[0m axum v0.8.9
+2026-12-28T14:55:26.2411866Z [1m[92m  Downloaded[0m cc v1.16.0
+2026-12-28T14:55:26.2467372Z [1m[92m  Downloaded[0m hashbrown v0.17.2
+2026-12-28T14:55:26.2525843Z [1m[92m  Downloaded[0m icu_collections v2.4.0
+2026-12-28T14:55:26.2620513Z [1m[92m  Downloaded[0m icu_normalizer_data v2.4.0
+2026-12-28T14:55:26.2640485Z [1m[92m  Downloaded[0m memchr v2.8.4
+2026-12-28T14:55:26.2706281Z [1m[92m  Downloaded[0m miniz_oxide v0.8.9
+2026-12-28T14:55:26.2740503Z [1m[92m  Downloaded[0m idna v1.1.0
+2026-12-28T14:55:26.2782397Z [1m[92m  Downloaded[0m mime v0.3.18
+2026-12-28T14:55:26.2801572Z [1m[92m  Downloaded[0m moxcms v0.8.2
+2026-12-28T14:55:26.2941114Z [1m[92m  Downloaded[0m http v1.6.0
+2026-12-28T14:55:26.3000560Z [1m[92m  Downloaded[0m icu_properties v2.4.0
+2026-12-28T14:55:26.3039411Z [1m[92m  Downloaded[0m icu_properties_data v2.4.0
+2026-12-28T14:55:26.3184978Z [1m[92m  Downloaded[0m libloading v0.8.9
+2026-12-28T14:55:26.3220578Z [1m[92m  Downloaded[0m ordered-float v4.6.0
+2026-12-28T14:55:26.3240500Z [1m[92m  Downloaded[0m zune-jpeg v0.5.19
+2026-12-28T14:55:26.3310546Z [1m[92m  Downloaded[0m rustix v0.38.44
+2026-12-28T14:55:26.3638368Z [1m[92m  Downloaded[0m wgpu-core v24.0.5
+2026-12-28T14:55:26.3728375Z [1m[92m  Downloaded[0m hyper v1.13.1
+2026-12-28T14:55:26.3820753Z [1m[92m  Downloaded[0m rustix v1.1.7
+2026-12-28T14:55:26.4171227Z [1m[92m  Downloaded[0m zerocopy v0.8.66
+2026-12-28T14:55:26.4531131Z [1m[92m  Downloaded[0m syn v2.0.119
+2026-12-28T14:55:26.4709194Z [1m[92m  Downloaded[0m syn v3.0.12
+2026-12-28T14:55:26.4850682Z [1m[92m  Downloaded[0m wgpu-hal v24.0.4
+2026-12-28T14:55:26.4960627Z [1m[92m  Downloaded[0m miniz_oxide v0.9.1
+2026-12-28T14:55:26.4990451Z [1m[92m  Downloaded[0m image v0.25.10
+2026-12-28T14:55:26.5110724Z [1m[92m  Downloaded[0m egui v0.31.1
+2026-12-28T14:55:26.5240791Z [1m[92m  Downloaded[0m icu_normalizer v2.4.0
+2026-12-28T14:55:26.5396618Z [1m[92m  Downloaded[0m ash v0.38.0+1.3.281
+2026-12-28T14:55:26.5591355Z [1m[92m  Downloaded[0m x11rb-protocol v0.13.2
+2026-12-28T14:55:26.5730416Z [1m[92m  Downloaded[0m winit v0.30.13
+2026-12-28T14:55:26.6000545Z [1m[92m  Downloaded[0m tokio v1.55.1
+2026-12-28T14:55:26.6631069Z [1m[92m  Downloaded[0m khronos_api v3.1.0
+2026-12-28T14:55:26.6859417Z [1m[92m  Downloaded[0m naga v24.0.0
+2026-12-28T14:55:26.7070828Z [1m[92m  Downloaded[0m epaint_default_fonts v0.31.1
+2026-12-28T14:55:26.7166096Z [1m[92m  Downloaded[0m libc v0.2.192
+2026-12-28T14:55:26.7811515Z [1m[92m  Downloaded[0m pxfm v0.2.5
+2026-12-28T14:55:26.8157814Z [1m[92m  Downloaded[0m linux-raw-sys v0.4.15
+2026-12-28T14:55:26.8788972Z [1m[92m  Downloaded[0m linux-raw-sys v0.12.1
+2026-12-28T14:55:27.4550805Z [1m[92m   Compiling[0m proc-macro2 v1.0.113
+2026-12-28T14:55:27.4610737Z [1m[92m   Compiling[0m unicode-ident v1.0.27
+2026-12-28T14:55:27.5289461Z [1m[92m   Compiling[0m quote v1.0.47
+2026-12-28T14:55:27.7007893Z [1m[92m   Compiling[0m serde_core v1.0.230
+2026-12-28T14:55:28.5171672Z [1m[92m   Compiling[0m syn v3.0.12
+2026-12-28T14:55:30.3781305Z [1m[92m   Compiling[0m cfg-if v1.0.5
+2026-12-28T14:55:30.4171279Z [1m[92m   Compiling[0m libc v0.2.192
+2026-12-28T14:55:31.8561063Z [1m[92m   Compiling[0m bitflags v2.13.2
+2026-12-28T14:55:32.2167798Z [1m[92m   Compiling[0m log v0.4.35
+2026-12-28T14:55:32.4071112Z [1m[92m   Compiling[0m smallvec v1.16.7
+2026-12-28T14:55:32.5931168Z [1m[92m   Compiling[0m once_cell v1.21.4
+2026-12-28T14:55:32.7710792Z [1m[92m   Compiling[0m libloading v0.8.9
+2026-12-28T14:55:32.9340982Z [1m[92m   Compiling[0m rustix v1.1.7
+2026-12-28T14:55:33.2050743Z [1m[92m   Compiling[0m linux-raw-sys v0.12.1
+2026-12-28T14:55:33.6331730Z [1m[92m   Compiling[0m pkg-config v0.3.34
+2026-12-28T14:55:34.0804874Z [1m[92m   Compiling[0m version_check v0.9.5
+2026-12-28T14:55:34.3012606Z [1m[92m   Compiling[0m pin-project-lite v0.2.19
+2026-12-28T14:55:34.3534252Z [1m[92m   Compiling[0m itoa v1.0.19
+2026-12-28T14:55:34.5562536Z [1m[92m   Compiling[0m find-msvc-tools v0.1.18
+2026-12-28T14:55:34.7284414Z [1m[92m   Compiling[0m shlex v2.0.1
+2026-12-28T14:55:34.8431544Z [1m[92m   Compiling[0m cc v1.16.0
+2026-12-28T14:55:36.5713796Z [1m[92m   Compiling[0m wayland-sys v0.31.11
+2026-12-28T14:55:36.6711023Z [1m[92m   Compiling[0m dlib v0.5.3
+2026-12-28T14:55:36.7461026Z [1m[92m   Compiling[0m wayland-backend v0.3.17
+2026-12-28T14:55:36.8666849Z [1m[92m   Compiling[0m synstructure v0.14.0
+2026-12-28T14:55:37.4031269Z [1m[92m   Compiling[0m zerocopy v0.8.66
+2026-12-28T14:55:38.4251237Z [1m[92m   Compiling[0m scoped-tls v1.0.1
+2026-12-28T14:55:38.4790982Z [1m[92m   Compiling[0m downcast-rs v1.2.1
+2026-12-28T14:55:38.5280834Z [1m[92m   Compiling[0m memchr v2.8.4
+2026-12-28T14:55:39.1151827Z [1m[92m   Compiling[0m thiserror v2.0.27
+2026-12-28T14:55:39.3434087Z [1m[92m   Compiling[0m cfg_aliases v0.2.2
+2026-12-28T14:55:39.4323368Z [1m[92m   Compiling[0m quick-xml v0.41.0
+2026-12-28T14:55:43.9691084Z [1m[92m   Compiling[0m zerofrom-derive v0.1.8
+2026-12-28T14:55:45.1441529Z [1m[92m   Compiling[0m thiserror-impl v2.0.27
+2026-12-28T14:55:46.3081572Z [1m[92m   Compiling[0m wayland-client v0.31.15
+2026-12-28T14:55:46.4931434Z [1m[92m   Compiling[0m zerofrom v0.1.8
+2026-12-28T14:55:46.5734010Z [1m[92m   Compiling[0m wayland-scanner v0.31.11
+2026-12-28T14:55:47.1143829Z [1m[92m   Compiling[0m yoke-derive v0.8.4
+2026-12-28T14:55:47.9891516Z [1m[92m   Compiling[0m stable_deref_trait v1.2.1
+2026-12-28T14:55:48.0227393Z [1m[92m   Compiling[0m yoke v0.8.4
+2026-12-28T14:55:48.1902051Z [1m[92m   Compiling[0m syn v2.0.119
+2026-12-28T14:55:51.0561419Z [1m[92m   Compiling[0m slab v0.4.12
+2026-12-28T14:55:51.1728590Z [1m[92m   Compiling[0m zmij v1.0.23
+2026-12-28T14:55:51.3401120Z [1m[92m   Compiling[0m bytemuck_derive v1.12.1
+2026-12-28T14:55:52.3548626Z [1m[92m   Compiling[0m zerovec-derive v0.11.7
+2026-12-28T14:55:53.3140940Z [1m[92m   Compiling[0m bytes v1.12.2
+2026-12-28T14:55:53.8517011Z [1m[92m   Compiling[0m serde_json v1.0.157
+2026-12-28T14:55:53.9967458Z [1m[92m   Compiling[0m zerovec v0.11.9
+2026-12-28T14:55:54.3707537Z [1m[92m   Compiling[0m bytemuck v1.25.2
+2026-12-28T14:55:54.6171480Z [1m[92m   Compiling[0m displaydoc v0.2.7
+2026-12-28T14:55:54.9964462Z [1m[92m   Compiling[0m serde v1.0.230
+2026-12-28T14:55:55.1461274Z [1m[92m   Compiling[0m percent-encoding v2.3.2
+2026-12-28T14:55:55.3253846Z [1m[92m   Compiling[0m autocfg v1.5.2
+2026-12-28T14:55:55.6164086Z [1m[92m   Compiling[0m num-traits v0.2.19
+2026-12-28T14:55:56.6150923Z [1m[92m   Compiling[0m generic-array v0.14.7
+2026-12-28T14:55:56.7092558Z [1m[92m   Compiling[0m serde_derive v1.0.230
+2026-12-28T14:55:59.0411484Z [1m[92m   Compiling[0m parking_lot_core v0.9.12
+2026-12-28T14:55:59.2781195Z [1m[92m   Compiling[0m http v1.6.0
+2026-12-28T14:56:00.3451230Z [1m[92m   Compiling[0m wayland-protocols v0.32.13
+2026-12-28T14:56:01.4301876Z [1m[92m   Compiling[0m polling v3.12.0
+2026-12-28T14:56:01.8374609Z [1m[92m   Compiling[0m scopeguard v1.2.0
+2026-12-28T14:56:01.8833242Z [1m[92m   Compiling[0m typenum v1.20.1
+2026-12-28T14:56:02.6185884Z [1m[92m   Compiling[0m getrandom v0.3.4
+2026-12-28T14:56:02.8021205Z [1m[92m   Compiling[0m futures-core v0.3.34
+2026-12-28T14:56:03.4934579Z [1m[92m   Compiling[0m lock_api v0.4.14
+2026-12-28T14:56:04.8081127Z [1m[92m   Compiling[0m tinystr v0.8.5
+2026-12-28T14:56:04.9621104Z [1m[92m   Compiling[0m errno v0.3.15
+2026-12-28T14:56:05.0641223Z [1m[92m   Compiling[0m litemap v0.8.3
+2026-12-28T14:56:05.2173525Z [1m[92m   Compiling[0m writeable v0.6.4
+2026-12-28T14:56:05.4632040Z [1m[92m   Compiling[0m httparse v1.10.1
+2026-12-28T14:56:05.6564268Z [1m[92m   Compiling[0m rustversion v1.0.23
+2026-12-28T14:56:05.8760993Z [1m[92m   Compiling[0m utf_types v1.0.0
+2026-12-28T14:56:06.0819418Z [1m[92m   Compiling[0m utf8_iter v1.1.0
+2026-12-28T14:56:06.2591100Z [1m[92m   Compiling[0m icu_locale_core v2.4.0
+2026-12-28T14:56:09.3681157Z [1m[92m   Compiling[0m signal-hook-registry v1.4.9
+2026-12-28T14:56:09.7801741Z [1m[92m   Compiling[0m parking_lot v0.12.5
+2026-12-28T14:56:10.9501416Z [1m[92m   Compiling[0m oxidemix-core v0.2.0 (/home/runner/work/OxideMix/OxideMix/crates/oxidemix-core)
+2026-12-28T14:56:11.5940965Z [1m[91merror[0m[1m: lifetime may not live long enough[0m
+2026-12-28T14:56:11.5942357Z   [1m[94m--> [0mcrates/oxidemix-core/src/command.rs:99:9
+2026-12-28T14:56:11.5963110Z    [1m[94m|[0m
+2026-12-28T14:56:11.5980617Z [1m[94m61[0m [1m[94m|[0m #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+2026-12-28T14:56:11.5981832Z    [1m[94m|[0m                                              [1m[94m-----------[0m [1m[94mlifetime `'de` defined here[0m
+2026-12-28T14:56:11.5982634Z [1m[94m...[0m
+2026-12-28T14:56:11.5983296Z [1m[94m99[0m [1m[94m|[0m         violations: Vec<InvariantViolation>,
+2026-12-28T14:56:11.5984948Z    [1m[94m|[0m         [1m[91m^^^^^^^^^^[0m [1m[91mrequires that `'de` must outlive `'static`[0m
+2026-12-28T14:56:11.5985547Z 
+2026-12-28T14:56:11.6050424Z [1m[91merror[0m[1m: lifetime may not live long enough[0m
+2026-12-28T14:56:11.6070363Z    [1m[94m--> [0mcrates/oxidemix-core/src/command.rs:110:5
+2026-12-28T14:56:11.6090140Z     [1m[94m|[0m
+2026-12-28T14:56:11.6110494Z [1m[94m104[0m [1m[94m|[0m #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+2026-12-28T14:56:11.6130576Z     [1m[94m|[0m                                              [1m[94m-----------[0m [1m[94mlifetime `'de` defined here[0m
+2026-12-28T14:56:11.6150114Z [1m[94m...[0m
+2026-12-28T14:56:11.6170593Z [1m[94m110[0m [1m[94m|[0m     pub invariant_violations: Vec<InvariantViolation>,
+2026-12-28T14:56:11.6190469Z     [1m[94m|[0m     [1m[91m^^^[0m [1m[91mrequires that `'de` must outlive `'static`[0m
+2026-12-28T14:56:11.6200184Z 
+2026-12-28T14:56:11.9196484Z [1m[91merror[0m: could not compile `oxidemix-core` (lib) due to 2 previous errors
+2026-12-28T14:56:11.9197990Z [1m[33mwarning[0m: build failed, waiting for other jobs to finish...
+2026-12-28T14:56:16.7243216Z ##[error]Process completed with exit code 101.
+2026-12-28T14:56:16.7371148Z Post job cleanup.
+2026-12-28T14:56:16.8414250Z [command]/usr/bin/git version
+2026-12-28T14:56:16.8500576Z git version 2.56.1
+2026-12-28T14:56:16.8562160Z Temporarily overriding HOME='/home/runner/work/_temp/4112ee0c-e66c-450d-a7c4-64a42c0a1f5e' before making global git config changes
+2026-12-28T14:56:16.8565770Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-28T14:56:16.8569089Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/OxideMix/OxideMix
+2026-12-28T14:56:16.8645301Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-28T14:56:16.8731372Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-28T14:56:16.9198306Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-28T14:56:16.9250656Z http.https://github.com/.extraheader
+2026-12-28T14:56:16.9299388Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-28T14:56:16.9317061Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-28T14:56:16.9830488Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-28T14:56:16.9865502Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-28T14:56:17.0351251Z Cleaning up orphan processes
+2026-12-28T14:56:17.0706374Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+
