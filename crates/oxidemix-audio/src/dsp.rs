@@ -442,9 +442,7 @@ impl DelayLine {
 
     /// Clears buffered samples to silence.
     pub fn clear(&mut self) {
-        for sample in &mut self.buffer {
-            *sample = 0.0_f32;
-        }
+        self.buffer.fill(0.0_f32);
         self.write_pos = 0;
     }
 }

@@ -146,10 +146,11 @@ fn generated_schema_keeps_canonical_tally_enum() -> Result<(), Box<dyn std::erro
 fn rejects_trigger_delay_above_30000_ms() -> Result<(), Box<dyn std::error::Error>> {
     let mut state: SwitcherState = serde_json::from_str(DEFAULT_FIXTURE_JSON)?;
     state.inputs[0].triggers.push(oxidemix_core::InputTrigger {
+        id: "trg-over-limit".to_owned(),
         event: "OnTransitionIn".to_owned(),
         action: "OverlayInput1In".to_owned(),
-        target_id: None,
         delay_ms: 30_001.0,
+        enabled: true,
     });
     let violations = check_invariants(&state);
     assert!(violations.iter().any(|v| v.code == "TRIGGER_DELAY_INVALID"));
@@ -160,6 +161,7 @@ fn rejects_trigger_delay_above_30000_ms() -> Result<(), Box<dyn std::error::Erro
 fn detects_layer_depth_exceeded_and_cycle() -> Result<(), Box<dyn std::error::Error>> {
     let mut state: SwitcherState = serde_json::from_str(DEFAULT_FIXTURE_JSON)?;
     let make_layer = |id: &str| oxidemix_core::MultiViewLayer {
+        id: format!("layer-{id}"),
         input_id: id.to_owned(),
         x: 0.0,
         y: 0.0,

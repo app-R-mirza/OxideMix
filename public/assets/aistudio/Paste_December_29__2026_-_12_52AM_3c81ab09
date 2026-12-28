@@ -1,0 +1,417 @@
+2026-12-28T17:49:27.7153932Z Current runner version: '2.338.2'
+2026-12-28T17:49:27.7176861Z ##[group]Runner Image Provisioner
+2026-12-28T17:49:27.7178112Z Hosted Compute Agent
+2026-12-28T17:49:27.7178569Z Version: 20261207.648
+2026-12-28T17:49:27.7179033Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-28T17:49:27.7179586Z Build Date: 2026-12-07T12:11:09Z
+2026-12-28T17:49:27.7180098Z Worker ID: {d6e3a060-e335-4004-88f2-85b75188b9e5}
+2026-12-28T17:49:27.7180615Z Region: centralus
+2026-12-28T17:49:27.7181047Z Cloud: Azure
+2026-12-28T17:49:27.7181441Z ##[endgroup]
+2026-12-28T17:49:27.7182566Z ##[group]Operating System
+2026-12-28T17:49:27.7183211Z Microsoft Windows Server 2025
+2026-12-28T17:49:27.7183657Z 10.0.26100
+2026-12-28T17:49:27.7184067Z Datacenter
+2026-12-28T17:49:27.7184524Z ##[endgroup]
+2026-12-28T17:49:27.7184930Z ##[group]Runner Image
+2026-12-28T17:49:27.7185397Z Image: windows-2025-vs2026
+2026-12-28T17:49:27.7185846Z Version: 20261213.340.1
+2026-12-28T17:49:27.7187428Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261213.340/images/windows/Windows2025-VS2026-Readme.md
+2026-12-28T17:49:27.7189403Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261213.340
+2026-12-28T17:49:27.7191131Z ##[endgroup]
+2026-12-28T17:49:27.7192695Z ##[group]GITHUB_TOKEN Permissions
+2026-12-28T17:49:27.7195002Z Contents: read
+2026-12-28T17:49:27.7195834Z Metadata: read
+2026-12-28T17:49:27.7196430Z Packages: read
+2026-12-28T17:49:27.7197066Z ##[endgroup]
+2026-12-28T17:49:27.7199424Z Secret source: Actions
+2026-12-28T17:49:27.7200373Z Cache mode: write
+2026-12-28T17:49:27.7201138Z Prepare workflow directory
+2026-12-28T17:49:27.7535180Z Prepare all required actions
+2026-12-28T17:49:27.7593074Z Getting action download info
+2026-12-28T17:49:28.0866215Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-28T17:49:28.1879428Z Download action repository 'dtolnay/rust-toolchain@stable' (SHA:e3de266d830a87de7ef0d2a8fd0427848d6e58f1)
+2026-12-28T17:49:28.3340856Z Download action repository 'Swatinem/rust-cache@v2' (SHA:d1527c8f67ef9af357290475d4af4b0fab8f12e0)
+2026-12-28T17:49:28.8279914Z Complete job name: Test Matrix (windows-latest)
+2026-12-28T17:49:28.9525537Z ##[group]Run actions/checkout@v4
+2026-12-28T17:49:28.9526830Z with:
+2026-12-28T17:49:28.9527195Z   repository: app-R-mirza/OxideMix
+2026-12-28T17:49:28.9531322Z   token: ***
+2026-12-28T17:49:28.9531768Z   ssh-strict: true
+2026-12-28T17:49:28.9532117Z   ssh-user: git
+2026-12-28T17:49:28.9532469Z   persist-credentials: true
+2026-12-28T17:49:28.9533009Z   clean: true
+2026-12-28T17:49:28.9533487Z   sparse-checkout-cone-mode: true
+2026-12-28T17:49:28.9533903Z   fetch-depth: 1
+2026-12-28T17:49:28.9534238Z   fetch-tags: false
+2026-12-28T17:49:28.9534582Z   show-progress: true
+2026-12-28T17:49:28.9534937Z   lfs: false
+2026-12-28T17:49:28.9535270Z   submodules: false
+2026-12-28T17:49:28.9535639Z   set-safe-directory: true
+2026-12-28T17:49:28.9536065Z   allow-unsafe-pr-checkout: false
+2026-12-28T17:49:28.9536729Z env:
+2026-12-28T17:49:28.9537050Z   CARGO_TERM_COLOR: always
+2026-12-28T17:49:28.9537417Z ##[endgroup]
+2026-12-28T17:49:29.0690014Z Syncing repository: app-R-mirza/OxideMix
+2026-12-28T17:49:29.0691482Z ##[group]Getting Git version info
+2026-12-28T17:49:29.0691981Z Working directory is 'D:\a\OxideMix\OxideMix'
+2026-12-28T17:49:29.1318430Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-28T17:49:29.4588402Z git version 2.56.1.windows.2
+2026-12-28T17:49:29.4624240Z ##[endgroup]
+2026-12-28T17:49:29.4640946Z Temporarily overriding HOME='D:\a\_temp\802c166f-3b55-41f1-95f1-77c713523ac8' before making global git config changes
+2026-12-28T17:49:29.4642755Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-28T17:49:29.4649194Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\OxideMix\OxideMix
+2026-12-28T17:49:29.5259253Z Deleting the contents of 'D:\a\OxideMix\OxideMix'
+2026-12-28T17:49:29.5263992Z ##[group]Initializing the repository
+2026-12-28T17:49:29.5270763Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\OxideMix\OxideMix
+2026-12-28T17:49:29.6000263Z Initialized empty Git repository in D:/a/OxideMix/OxideMix/.git/
+2026-12-28T17:49:29.6036254Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/app-R-mirza/OxideMix
+2026-12-28T17:49:29.6781629Z ##[endgroup]
+2026-12-28T17:49:29.6783050Z ##[group]Disabling automatic garbage collection
+2026-12-28T17:49:29.6789166Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-28T17:49:29.7069485Z ##[endgroup]
+2026-12-28T17:49:29.7070893Z ##[group]Setting up auth
+2026-12-28T17:49:29.7078784Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-28T17:49:29.7352791Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-28T17:49:31.1738153Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-28T17:49:31.2011495Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-28T17:49:31.6320244Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-28T17:49:31.6613880Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-28T17:49:32.0722160Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-28T17:49:32.1013480Z ##[endgroup]
+2026-12-28T17:49:32.1013956Z ##[group]Fetching the repository
+2026-12-28T17:49:32.1025993Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +d41f7dcf4224377501826484766509be96e98c63:refs/remotes/origin/main
+2026-12-28T17:49:33.8947046Z From https://github.com/app-R-mirza/OxideMix
+2026-12-28T17:49:33.8947637Z  * [new ref]         d41f7dcf4224377501826484766509be96e98c63 -> origin/main
+2026-12-28T17:49:33.8976443Z ##[endgroup]
+2026-12-28T17:49:33.8976879Z ##[group]Determining the checkout info
+2026-12-28T17:49:33.8978782Z ##[endgroup]
+2026-12-28T17:49:33.8990642Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-28T17:49:33.9433316Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-28T17:49:33.9713727Z ##[group]Checking out the ref
+2026-12-28T17:49:33.9714448Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B main refs/remotes/origin/main
+2026-12-28T17:49:34.0874151Z Switched to a new branch 'main'
+2026-12-28T17:49:34.0938797Z branch 'main' set up to track 'origin/main'.
+2026-12-28T17:49:34.0972097Z ##[endgroup]
+2026-12-28T17:49:34.1355605Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-28T17:49:34.1621702Z d41f7dcf4224377501826484766509be96e98c63
+2026-12-28T17:49:34.2169351Z ##[group]Run dtolnay/rust-toolchain@stable
+2026-12-28T17:49:34.2169644Z with:
+2026-12-28T17:49:34.2169816Z   toolchain: stable
+2026-12-28T17:49:34.2169975Z env:
+2026-12-28T17:49:34.2170117Z   CARGO_TERM_COLOR: always
+2026-12-28T17:49:34.2170295Z ##[endgroup]
+2026-12-28T17:49:34.2224321Z ##[start-action display=Parse toolchain version;id=__dtolnay_rust-toolchain.parse]
+2026-12-28T17:49:34.2360243Z ##[group]Run if [[ -z $toolchain ]]; then
+2026-12-28T17:49:34.2360609Z [36;1mif [[ -z $toolchain ]]; then[0m
+2026-12-28T17:49:34.2361034Z [36;1m  # GitHub does not enforce `required: true` inputs itself. https://github.com/actions/runner/issues/1070[0m
+2026-12-28T17:49:34.2362161Z [36;1m  echo "'toolchain' is a required input" >&2[0m
+2026-12-28T17:49:34.2362381Z [36;1m  exit 1[0m
+2026-12-28T17:49:34.2362635Z [36;1melif [[ $toolchain =~ ^stable' '[0-9]+' '(year|month|week|day)s?' 'ago$ ]]; then[0m
+2026-12-28T17:49:34.2362983Z [36;1m  if [[ Windows == macOS ]]; then[0m
+2026-12-28T17:49:34.2363379Z [36;1m    echo "toolchain=1.$((($(date -v-$(sed 's/stable \([0-9]*\) \(.\).*/\1\2/' <<< $toolchain) +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2026-12-28T17:49:34.2363741Z [36;1m  else[0m
+2026-12-28T17:49:34.2364276Z [36;1m    echo "toolchain=1.$((($(date --date "${toolchain#stable }" +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2026-12-28T17:49:34.2364626Z [36;1m  fi[0m
+2026-12-28T17:49:34.2364850Z [36;1melif [[ $toolchain =~ ^stable' 'minus' '[0-9]+' 'releases?$ ]]; then[0m
+2026-12-28T17:49:34.2365252Z [36;1m  echo "toolchain=1.$((($(date +%s)/60/60/24-16569)/7/6-${toolchain//[^0-9]/}))" >> $GITHUB_OUTPUT[0m
+2026-12-28T17:49:34.2365592Z [36;1melif [[ $toolchain =~ ^1\.[0-9]+$ ]]; then[0m
+2026-12-28T17:49:34.2365968Z [36;1m  echo "toolchain=1.$((i=${toolchain#1.}, c=($(date +%s)/60/60/24-16569)/7/6, i+9*i*(10*i<=c)+90*i*(100*i<=c)))" >> $GITHUB_OUTPUT[0m
+2026-12-28T17:49:34.2366314Z [36;1melse[0m
+2026-12-28T17:49:34.2366461Z [36;1m  delimiter=EOF[0m
+2026-12-28T17:49:34.2366690Z [36;1m  while [[ $toolchain == *$delimiter* ]]; do delimiter+=_; done[0m
+2026-12-28T17:49:34.2367063Z [36;1m  printf 'toolchain<<%s\n%s\n%s\n' "$delimiter" "$toolchain" "$delimiter" >> $GITHUB_OUTPUT[0m
+2026-12-28T17:49:34.2367367Z [36;1mfi[0m
+2026-12-28T17:49:34.2413778Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-28T17:49:34.2414150Z env:
+2026-12-28T17:49:34.2414315Z   CARGO_TERM_COLOR: always
+2026-12-28T17:49:34.2414491Z   toolchain: stable
+2026-12-28T17:49:34.2414646Z ##[endgroup]
+2026-12-28T17:49:34.4441927Z ##[end-action id=__dtolnay_rust-toolchain.parse;outcome=success;conclusion=success;duration_ms=221]
+2026-12-28T17:49:34.4445625Z ##[start-action display=Set $CARGO_HOME;id=__dtolnay_rust-toolchain.__run]
+2026-12-28T17:49:34.4557517Z ##[group]Run echo CARGO_HOME=${CARGO_HOME:-"$USERPROFILE\.cargo"} >> $GITHUB_ENV
+2026-12-28T17:49:34.4557934Z [36;1mecho CARGO_HOME=${CARGO_HOME:-"$USERPROFILE\.cargo"} >> $GITHUB_ENV[0m
+2026-12-28T17:49:34.4568254Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-28T17:49:34.4568557Z env:
+2026-12-28T17:49:34.4568705Z   CARGO_TERM_COLOR: always
+2026-12-28T17:49:34.4568876Z ##[endgroup]
+2026-12-28T17:49:34.4878586Z ##[end-action id=__dtolnay_rust-toolchain.__run;outcome=success;conclusion=success;duration_ms=43]
+2026-12-28T17:49:34.4880840Z ##[start-action display=Install rustup if needed;id=__dtolnay_rust-toolchain.__run_2]
+2026-12-28T17:49:34.4888264Z ##[end-action id=__dtolnay_rust-toolchain.__run_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-28T17:49:34.4890130Z ##[start-action display=Install rustup if needed on windows;id=__dtolnay_rust-toolchain.__run_3]
+2026-12-28T17:49:34.4992444Z ##[group]Run if ! command -v rustup &>/dev/null; then
+2026-12-28T17:49:34.4992745Z [36;1mif ! command -v rustup &>/dev/null; then[0m
+2026-12-28T17:49:34.4994644Z [36;1m  curl --proto '=https' --tlsv1.2 --retry 10 --retry-connrefused --location --silent --show-error --fail https://win.rustup.rs/x86_64 --output 'D:\a\_temp\rustup-init.exe'[0m
+2026-12-28T17:49:34.4995361Z [36;1m  'D:\a\_temp\rustup-init.exe' --default-toolchain none --no-modify-path -y[0m
+2026-12-28T17:49:34.4995716Z [36;1m  echo "$CARGO_HOME\bin" >> $GITHUB_PATH[0m
+2026-12-28T17:49:34.4995929Z [36;1mfi[0m
+2026-12-28T17:49:34.5005899Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-28T17:49:34.5006195Z env:
+2026-12-28T17:49:34.5006339Z   CARGO_TERM_COLOR: always
+2026-12-28T17:49:34.5006536Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-28T17:49:34.5007306Z ##[endgroup]
+2026-12-28T17:49:34.5404569Z ##[end-action id=__dtolnay_rust-toolchain.__run_3;outcome=success;conclusion=success;duration_ms=51]
+2026-12-28T17:49:34.5418475Z ##[start-action display=rustup toolchain install stable;id=__dtolnay_rust-toolchain.__run_4]
+2026-12-28T17:49:34.5521017Z ##[group]Run set -f  # split targets and components on commas and whitespace, without glob expansion
+2026-12-28T17:49:34.5521533Z [36;1mset -f  # split targets and components on commas and whitespace, without glob expansion[0m
+2026-12-28T17:49:34.5521863Z [36;1mflags=()[0m
+2026-12-28T17:49:34.5522239Z [36;1mfor t in ${targets//,/ }; do flags+=(--target "$t"); done[0m
+2026-12-28T17:49:34.5522559Z [36;1mfor c in ${components//,/ }; do flags+=(--component "$c"); done[0m
+2026-12-28T17:49:34.5522935Z [36;1mif [[ $toolchain == nightly && -n $components ]]; then flags+=(--allow-downgrade); fi[0m
+2026-12-28T17:49:34.5523237Z [36;1mlog=$(mktemp)[0m
+2026-12-28T17:49:34.5523407Z [36;1mtrap 'rm -f "$log"' EXIT[0m
+2026-12-28T17:49:34.5523615Z [36;1mfor attempt in 1 2 3 4 5; do[0m
+2026-12-28T17:49:34.5524035Z [36;1m  if rustup toolchain install "$toolchain" "${flags[@]}" --profile minimal --no-self-update --force-non-host 2>&1 | tee "$log"; then[0m
+2026-12-28T17:49:34.5524477Z [36;1m    break[0m
+2026-12-28T17:49:34.5524620Z [36;1m  else[0m
+2026-12-28T17:49:34.5524772Z [36;1m    status=$?[0m
+2026-12-28T17:49:34.5524925Z [36;1m  fi[0m
+2026-12-28T17:49:34.5525141Z [36;1m  if [[ $attempt == 5 ]] || ! grep -Fq 'checksum failed for ' "$log" \[0m
+2026-12-28T17:49:34.5525547Z [36;1m      || ! grep -Fq 'this is likely due to an ongoing update of the official release server' "$log"; then[0m
+2026-12-28T17:49:34.5525879Z [36;1m    exit "$status"[0m
+2026-12-28T17:49:34.5526039Z [36;1m  fi[0m
+2026-12-28T17:49:34.5526298Z [36;1m  echo "Retrying rustup toolchain install in 30 seconds (retry $attempt of 4)" >&2[0m
+2026-12-28T17:49:34.5526607Z [36;1m  sleep 30[0m
+2026-12-28T17:49:34.5526765Z [36;1mdone[0m
+2026-12-28T17:49:34.5536878Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-28T17:49:34.5537185Z env:
+2026-12-28T17:49:34.5537335Z   CARGO_TERM_COLOR: always
+2026-12-28T17:49:34.5537524Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-28T17:49:34.5537724Z   toolchain: stable
+2026-12-28T17:49:34.5537885Z   targets: 
+2026-12-28T17:49:34.5538017Z   components: 
+2026-12-28T17:49:34.5538165Z   RUSTUP_PERMIT_COPY_RENAME: 1
+2026-12-28T17:49:34.5538336Z ##[endgroup]
+2026-12-28T17:49:38.6894189Z info: syncing channel updates for stable-x86_64-pc-windows-msvc
+2026-12-28T17:49:39.2746306Z info: latest update on 2026-12-24 for version 1.101.0 (4fe83d837 2026-12-22)
+2026-12-28T17:49:39.3082401Z info: removing previous version of component rustfmt
+2026-12-28T17:49:39.3377877Z info: removing previous version of component clippy
+2026-12-28T17:49:39.3694305Z info: removing previous version of component rust-std for target x86_64-pc-windows-gnu
+2026-12-28T17:49:39.4805513Z info: removing previous version of component rust-std for target i686-pc-windows-msvc
+2026-12-28T17:49:39.5759075Z info: removing previous version of component cargo
+2026-12-28T17:49:39.6389665Z info: removing previous version of component rust-std
+2026-12-28T17:49:39.7337995Z info: removing previous version of component rustc
+2026-12-28T17:49:39.8129671Z info: downloading 7 components
+2026-12-28T17:49:52.8936350Z 
+2026-12-28T17:49:52.9254062Z   stable-x86_64-pc-windows-msvc updated - rustc 1.101.0 (4fe83d837 2026-12-22) (from rustc 1.100.1 (20ddd0171 2026-11-25))
+2026-12-28T17:49:52.9254804Z 
+2026-12-28T17:49:52.9531031Z ##[end-action id=__dtolnay_rust-toolchain.__run_4;outcome=success;conclusion=success;duration_ms=18410]
+2026-12-28T17:49:52.9536858Z ##[start-action display=rustup default stable;id=__dtolnay_rust-toolchain.__run_5]
+2026-12-28T17:49:52.9639810Z ##[group]Run rustup default "$toolchain" --force-non-host
+2026-12-28T17:49:52.9640156Z [36;1mrustup default "$toolchain" --force-non-host[0m
+2026-12-28T17:49:52.9651563Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-28T17:49:52.9651977Z env:
+2026-12-28T17:49:52.9652129Z   CARGO_TERM_COLOR: always
+2026-12-28T17:49:52.9652337Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-28T17:49:52.9652563Z   toolchain: stable
+2026-12-28T17:49:52.9652738Z ##[endgroup]
+2026-12-28T17:49:53.0228787Z info: using existing install for stable-x86_64-pc-windows-msvc
+2026-12-28T17:49:53.0281677Z info: default toolchain set to stable-x86_64-pc-windows-msvc
+2026-12-28T17:49:53.0282048Z 
+2026-12-28T17:49:53.0446997Z   stable-x86_64-pc-windows-msvc unchanged - rustc 1.101.0 (4fe83d837 2026-12-22)
+2026-12-28T17:49:53.0447275Z 
+2026-12-28T17:49:53.0507875Z ##[end-action id=__dtolnay_rust-toolchain.__run_5;outcome=success;conclusion=success;duration_ms=97]
+2026-12-28T17:49:53.0511549Z ##[start-action display=Create cachekey;id=__dtolnay_rust-toolchain.rustc-version]
+2026-12-28T17:49:53.0627168Z ##[group]Run DATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')
+2026-12-28T17:49:53.0628220Z [36;1mDATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')[0m
+2026-12-28T17:49:53.0629059Z [36;1mHASH=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-hash: //p')[0m
+2026-12-28T17:49:53.0629693Z [36;1mecho "cachekey=$(echo $DATE$HASH | head -c12)" >> $GITHUB_OUTPUT[0m
+2026-12-28T17:49:53.0640705Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-28T17:49:53.0641013Z env:
+2026-12-28T17:49:53.0641165Z   CARGO_TERM_COLOR: always
+2026-12-28T17:49:53.0641352Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-28T17:49:53.0641554Z   toolchain: stable
+2026-12-28T17:49:53.0641706Z ##[endgroup]
+2026-12-28T17:49:53.7833214Z ##[end-action id=__dtolnay_rust-toolchain.rustc-version;outcome=success;conclusion=success;duration_ms=732]
+2026-12-28T17:49:53.7835551Z ##[start-action display=Disable incremental compilation;id=__dtolnay_rust-toolchain.__run_6]
+2026-12-28T17:49:53.7931269Z ##[group]Run if [ -z "${CARGO_INCREMENTAL+set}" ]; then
+2026-12-28T17:49:53.7931563Z [36;1mif [ -z "${CARGO_INCREMENTAL+set}" ]; then[0m
+2026-12-28T17:49:53.7931828Z [36;1m  echo CARGO_INCREMENTAL=0 >> $GITHUB_ENV[0m
+2026-12-28T17:49:53.7932036Z [36;1mfi[0m
+2026-12-28T17:49:53.7941816Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-28T17:49:53.7942106Z env:
+2026-12-28T17:49:53.7942250Z   CARGO_TERM_COLOR: always
+2026-12-28T17:49:53.7942435Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-28T17:49:53.7942630Z ##[endgroup]
+2026-12-28T17:49:53.8254181Z ##[end-action id=__dtolnay_rust-toolchain.__run_6;outcome=success;conclusion=success;duration_ms=41]
+2026-12-28T17:49:53.8256124Z ##[start-action display=Enable colors in Cargo output;id=__dtolnay_rust-toolchain.__run_7]
+2026-12-28T17:49:53.8354416Z ##[group]Run if [ -z "${CARGO_TERM_COLOR+set}" ]; then
+2026-12-28T17:49:53.8354702Z [36;1mif [ -z "${CARGO_TERM_COLOR+set}" ]; then[0m
+2026-12-28T17:49:53.8354955Z [36;1m  echo CARGO_TERM_COLOR=always >> $GITHUB_ENV[0m
+2026-12-28T17:49:53.8355167Z [36;1mfi[0m
+2026-12-28T17:49:53.8364913Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-28T17:49:53.8365204Z env:
+2026-12-28T17:49:53.8365347Z   CARGO_TERM_COLOR: always
+2026-12-28T17:49:53.8365534Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-28T17:49:53.8365737Z   CARGO_INCREMENTAL: 0
+2026-12-28T17:49:53.8365888Z ##[endgroup]
+2026-12-28T17:49:53.8656002Z ##[end-action id=__dtolnay_rust-toolchain.__run_7;outcome=success;conclusion=success;duration_ms=39]
+2026-12-28T17:49:53.8659066Z ##[start-action display=Enable Cargo sparse registry;id=__dtolnay_rust-toolchain.__run_8]
+2026-12-28T17:49:53.8757909Z ##[group]Run # implemented in 1.66, stabilized in 1.68, made default in 1.70
+2026-12-28T17:49:53.8759029Z [36;1m# implemented in 1.66, stabilized in 1.68, made default in 1.70[0m
+2026-12-28T17:49:53.8759524Z [36;1mif [ -z "${CARGO_REGISTRIES_CRATES_IO_PROTOCOL+set}" -o -f "D:\a\_temp"/.implicit_cargo_registries_crates_io_protocol ]; then[0m
+2026-12-28T17:49:53.8760070Z [36;1m  if rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[89]\.'; then[0m
+2026-12-28T17:49:53.8760455Z [36;1m    touch "D:\a\_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-12-28T17:49:53.8760808Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse >> $GITHUB_ENV[0m
+2026-12-28T17:49:53.8761181Z [36;1m  elif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[67]\.'; then[0m
+2026-12-28T17:49:53.8761561Z [36;1m    touch "D:\a\_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-12-28T17:49:53.8762007Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=git >> $GITHUB_ENV[0m
+2026-12-28T17:49:53.8762343Z [36;1m  fi[0m
+2026-12-28T17:49:53.8762485Z [36;1mfi[0m
+2026-12-28T17:49:53.8771462Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-28T17:49:53.8771760Z env:
+2026-12-28T17:49:53.8771902Z   CARGO_TERM_COLOR: always
+2026-12-28T17:49:53.8772092Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-28T17:49:53.8772291Z   CARGO_INCREMENTAL: 0
+2026-12-28T17:49:53.8772452Z   toolchain: stable
+2026-12-28T17:49:53.8772596Z ##[endgroup]
+2026-12-28T17:49:54.0359969Z ##[end-action id=__dtolnay_rust-toolchain.__run_8;outcome=success;conclusion=success;duration_ms=170]
+2026-12-28T17:49:54.0363625Z ##[start-action display=Work around spurious network errors in curl 8.0;id=__dtolnay_rust-toolchain.__run_9]
+2026-12-28T17:49:54.0463938Z ##[group]Run # https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation
+2026-12-28T17:49:54.0464672Z [36;1m# https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation[0m
+2026-12-28T17:49:54.0465178Z [36;1mif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.7[01]\.'; then[0m
+2026-12-28T17:49:54.0465546Z [36;1m  echo CARGO_HTTP_MULTIPLEXING=false >> $GITHUB_ENV[0m
+2026-12-28T17:49:54.0465771Z [36;1mfi[0m
+2026-12-28T17:49:54.0475207Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-28T17:49:54.0475570Z env:
+2026-12-28T17:49:54.0475712Z   CARGO_TERM_COLOR: always
+2026-12-28T17:49:54.0475903Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-28T17:49:54.0476105Z   CARGO_INCREMENTAL: 0
+2026-12-28T17:49:54.0476263Z   toolchain: stable
+2026-12-28T17:49:54.0476685Z ##[endgroup]
+2026-12-28T17:49:54.1466032Z ##[end-action id=__dtolnay_rust-toolchain.__run_9;outcome=success;conclusion=success;duration_ms=110]
+2026-12-28T17:49:54.1470710Z ##[start-action display=rustc +stable --version --verbose;id=__dtolnay_rust-toolchain.__run_10]
+2026-12-28T17:49:54.1568499Z ##[group]Run rustc +"$toolchain" --version --verbose
+2026-12-28T17:49:54.1568801Z [36;1mrustc +"$toolchain" --version --verbose[0m
+2026-12-28T17:49:54.1578891Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-28T17:49:54.1579191Z env:
+2026-12-28T17:49:54.1579336Z   CARGO_TERM_COLOR: always
+2026-12-28T17:49:54.1579542Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-28T17:49:54.1579886Z   CARGO_INCREMENTAL: 0
+2026-12-28T17:49:54.1580043Z   toolchain: stable
+2026-12-28T17:49:54.1580185Z ##[endgroup]
+2026-12-28T17:49:54.2212073Z rustc 1.101.0 (4fe83d837 2026-12-22)
+2026-12-28T17:49:54.2212348Z binary: rustc
+2026-12-28T17:49:54.2212551Z commit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25
+2026-12-28T17:49:54.2212787Z commit-date: 2026-12-22
+2026-12-28T17:49:54.2212967Z host: x86_64-pc-windows-msvc
+2026-12-28T17:49:54.2213141Z release: 1.101.0
+2026-12-28T17:49:54.2213693Z LLVM version: 23.1.8
+2026-12-28T17:49:54.2309335Z ##[end-action id=__dtolnay_rust-toolchain.__run_10;outcome=success;conclusion=success;duration_ms=83]
+2026-12-28T17:49:54.2489183Z ##[group]Run Swatinem/rust-cache@v2
+2026-12-28T17:49:54.2489438Z with:
+2026-12-28T17:49:54.2489598Z   key: test-matrix-windows-latest
+2026-12-28T17:49:54.2489804Z   prefix-key: v0-rust
+2026-12-28T17:49:54.2489977Z   add-job-id-key: true
+2026-12-28T17:49:54.2490155Z   add-rust-environment-hash-key: true
+2026-12-28T17:49:54.2490351Z   cache-targets: true
+2026-12-28T17:49:54.2490508Z   cache-all-crates: false
+2026-12-28T17:49:54.2490684Z   cache-workspace-crates: false
+2026-12-28T17:49:54.2490861Z   save-if: true
+2026-12-28T17:49:54.2491007Z   cache-provider: github
+2026-12-28T17:49:54.2491163Z   cache-bin: true
+2026-12-28T17:49:54.2491304Z   lookup-only: false
+2026-12-28T17:49:54.2491449Z   cmd-format: {0}
+2026-12-28T17:49:54.2491579Z env:
+2026-12-28T17:49:54.2491715Z   CARGO_TERM_COLOR: always
+2026-12-28T17:49:54.2491893Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-28T17:49:54.2492089Z   CARGO_INCREMENTAL: 0
+2026-12-28T17:49:54.2492238Z ##[endgroup]
+2026-12-28T17:49:55.3797979Z ##[group]Cache Configuration
+2026-12-28T17:49:55.3798372Z Cache Provider:
+2026-12-28T17:49:55.3798615Z     github
+2026-12-28T17:49:55.3798837Z Workspaces:
+2026-12-28T17:49:55.3799063Z     D:\a\OxideMix\OxideMix
+2026-12-28T17:49:55.3799326Z Cache Paths:
+2026-12-28T17:49:55.3799625Z     C:\Users\runneradmin\.cargo\bin
+2026-12-28T17:49:55.3799943Z     C:\Users\runneradmin\.cargo\.crates.toml
+2026-12-28T17:49:55.3800292Z     C:\Users\runneradmin\.cargo\.crates2.json
+2026-12-28T17:49:55.3800626Z     C:\Users\runneradmin\.cargo\registry
+2026-12-28T17:49:55.3800955Z     C:\Users\runneradmin\.cargo\git
+2026-12-28T17:49:55.3801223Z     D:\a\OxideMix\OxideMix\target
+2026-12-28T17:49:55.3801500Z Restore Key:
+2026-12-28T17:49:55.3801927Z     v0-rust-test-matrix-windows-latest-test-matrix-Windows_NT-x64-c8515d86
+2026-12-28T17:49:55.3802416Z Cache Key:
+2026-12-28T17:49:55.3802861Z     v0-rust-test-matrix-windows-latest-test-matrix-Windows_NT-x64-c8515d86-0c61a1b9
+2026-12-28T17:49:55.3803376Z .. Prefix:
+2026-12-28T17:49:55.3803741Z   - v0-rust-test-matrix-windows-latest-test-matrix-Windows_NT-x64
+2026-12-28T17:49:55.3804215Z .. Environment considered:
+2026-12-28T17:49:55.3804476Z   - Rust Versions:
+2026-12-28T17:49:55.3804858Z     - 1.101.0 x86_64-pc-windows-msvc 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25
+2026-12-28T17:49:55.3805306Z   - CARGO_HOME
+2026-12-28T17:49:55.3805505Z   - CARGO_INCREMENTAL
+2026-12-28T17:49:55.3805715Z   - CARGO_TERM_COLOR
+2026-12-28T17:49:55.3805943Z .. Lockfiles considered:
+2026-12-28T17:49:55.3806278Z   - D:\a\OxideMix\OxideMix\crates\oxidemix-audio\Cargo.toml
+2026-12-28T17:49:55.3806746Z   - D:\a\OxideMix\OxideMix\crates\oxidemix-control\Cargo.toml
+2026-12-28T17:49:55.3807199Z   - D:\a\OxideMix\OxideMix\crates\oxidemix-core\Cargo.toml
+2026-12-28T17:49:55.3807627Z   - D:\a\OxideMix\OxideMix\crates\oxidemix-media\Cargo.toml
+2026-12-28T17:49:55.3808054Z   - D:\a\OxideMix\OxideMix\crates\oxidemix-ui\Cargo.toml
+2026-12-28T17:49:55.3808614Z ##[endgroup]
+2026-12-28T17:49:55.3808754Z 
+2026-12-28T17:49:55.3808849Z ... Restoring cache ...
+2026-12-28T17:49:55.6060498Z Cache hit for: v0-rust-test-matrix-windows-latest-test-matrix-Windows_NT-x64-c8515d86-0c61a1b9
+2026-12-28T17:49:57.1238071Z Received 134217728 of 305579995 (43.9%), 93.2 MBs/sec
+2026-12-28T17:49:58.3175182Z Received 268435456 of 305579995 (87.8%), 99.7 MBs/sec
+2026-12-28T17:49:58.6748454Z Received 305579995 of 305579995 (100.0%), 99.6 MBs/sec
+2026-12-28T17:49:58.6751155Z Cache Size: ~291 MB (305579995 B)
+2026-12-28T17:49:58.6830273Z [command]"C:\Program Files\Git\usr\bin\tar.exe" -xf D:/a/_temp/eb33b277-8ca0-4ff0-bb14-6497037de1f4/cache.tzst -P -C D:/a/OxideMix/OxideMix --force-local --use-compress-program "zstd -d"
+2026-12-28T17:50:08.2215792Z Cache restored successfully
+2026-12-28T17:50:08.2368170Z Restored from cache key "v0-rust-test-matrix-windows-latest-test-matrix-Windows_NT-x64-c8515d86-0c61a1b9" full match: true.
+2026-12-28T17:50:08.2604347Z ##[group]Run cargo test --workspace --no-default-features
+2026-12-28T17:50:08.2604923Z [36;1mcargo test --workspace --no-default-features[0m
+2026-12-28T17:50:08.3832891Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-28T17:50:08.3833205Z env:
+2026-12-28T17:50:08.3833373Z   CARGO_TERM_COLOR: always
+2026-12-28T17:50:08.3833571Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-28T17:50:08.3833786Z   CARGO_INCREMENTAL: 0
+2026-12-28T17:50:08.3833967Z   CACHE_ON_FAILURE: false
+2026-12-28T17:50:08.3834144Z ##[endgroup]
+2026-12-28T17:50:08.7272206Z [1m[92m    Updating[0m crates.io index
+2026-12-28T17:50:09.5460480Z [1m[92m     Locking[0m 368 packages to highest compatible versions
+2026-12-28T17:50:09.5644104Z [1m[92m      Adding[0m eframe v0.31.1 [1m[93m(available: v0.38.1)[0m
+2026-12-28T17:50:09.5723965Z [1m[92m      Adding[0m generic-array v0.14.7 [1m[93m(available: v0.14.9)[0m
+2026-12-28T17:50:09.5985275Z [1m[92m      Adding[0m matchit v0.8.4 [1m[93m(available: v0.8.6)[0m
+2026-12-28T17:50:09.6369804Z [1m[92m      Adding[0m schemars v0.8.22 [1m[93m(available: v1.2.3)[0m
+2026-12-28T17:50:21.5398128Z [1m[92m   Compiling[0m oxidemix-core v0.2.0 (D:\a\OxideMix\OxideMix\crates\oxidemix-core)
+2026-12-28T17:50:21.5538239Z [1m[92m   Compiling[0m oxidemix-audio v0.2.0 (D:\a\OxideMix\OxideMix\crates\oxidemix-audio)
+2026-12-28T17:50:22.8183485Z [1m[92m   Compiling[0m oxidemix-control v0.2.0 (D:\a\OxideMix\OxideMix\crates\oxidemix-control)
+2026-12-28T17:50:24.6437817Z [1m[92m   Compiling[0m oxidemix-media v0.2.0 (D:\a\OxideMix\OxideMix\crates\oxidemix-media)
+2026-12-28T17:50:28.9540311Z [1m[92m   Compiling[0m oxidemix-ui v0.2.0 (D:\a\OxideMix\OxideMix\crates\oxidemix-ui)
+2026-12-28T17:50:29.0596448Z [1m[91merror[E0560][0m[1m[97m: struct `InputTrigger` has no field named `target_id`[0m
+2026-12-28T17:50:29.0603897Z    [1m[96m--> [0mcrates\oxidemix-core\tests\contract_tests.rs:151:9
+2026-12-28T17:50:29.0622838Z     [1m[96m|[0m
+2026-12-28T17:50:29.0624471Z [1m[96m151[0m [1m[96m|[0m         target_id: None,
+2026-12-28T17:50:29.0625715Z     [1m[96m|[0m         [1m[91m^^^^^^^^^[0m [1m[91m`InputTrigger` does not have this field[0m
+2026-12-28T17:50:29.0627298Z     [1m[96m|[0m
+2026-12-28T17:50:29.0628506Z     [1m[96m= [0m[1m[97mnote[0m: available fields are: `id`, `enabled`
+2026-12-28T17:50:29.0629198Z 
+2026-12-28T17:50:29.0629981Z [1m[91merror[E0063][0m[1m[97m: missing field `id` in initializer of `MultiViewLayer`[0m
+2026-12-28T17:50:29.0630972Z    [1m[96m--> [0mcrates\oxidemix-core\tests\contract_tests.rs:162:33
+2026-12-28T17:50:29.0631593Z     [1m[96m|[0m
+2026-12-28T17:50:29.0638044Z [1m[96m162[0m [1m[96m|[0m     let make_layer = |id: &str| oxidemix_core::MultiViewLayer {
+2026-12-28T17:50:29.0638794Z     [1m[96m|[0m                                 [1m[91m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [1m[91mmissing `id`[0m
+2026-12-28T17:50:29.0639143Z 
+2026-12-28T17:50:29.0887674Z [1m[97mSome errors have detailed explanations: E0063, E0560.[0m
+2026-12-28T17:50:29.0901515Z [1m[97mFor more information about an error, try `rustc --explain E0063`.[0m
+2026-12-28T17:50:29.0965869Z [1m[91merror[0m: could not compile `oxidemix-core` (test "contract_tests") due to 2 previous errors
+2026-12-28T17:50:29.0988988Z [1m[93mwarning[0m: build failed, waiting for other jobs to finish...
+2026-12-28T17:50:29.8308186Z ##[error]Process completed with exit code 1.
+2026-12-28T17:50:29.8495877Z Post job cleanup.
+2026-12-28T17:50:29.9790474Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-28T17:50:30.0052626Z git version 2.56.1.windows.2
+2026-12-28T17:50:30.0105061Z Temporarily overriding HOME='D:\a\_temp\f3a40cad-830b-4e34-8593-e848a0f73e06' before making global git config changes
+2026-12-28T17:50:30.0105846Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-28T17:50:30.0113618Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\OxideMix\OxideMix
+2026-12-28T17:50:30.0417634Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-28T17:50:30.0732390Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-28T17:50:30.5365205Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-28T17:50:30.5613208Z http.https://github.com/.extraheader
+2026-12-28T17:50:30.5645721Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-28T17:50:30.5928984Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-28T17:50:31.0397537Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-28T17:50:31.0671816Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-28T17:50:31.5176444Z Cleaning up orphan processes
+2026-12-28T17:50:31.5442485Z Terminate orphan process: pid (5948) (vctip)
+2026-12-28T17:50:31.5516022Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+
