@@ -1,12 +1,34 @@
-//! Media pipeline trait abstractions for OxideMix.
+//! Media pipeline trait abstractions and lightweight Tier 1 implementation for OxideMix.
 //!
-//! Phase 2 defines pure, dependency-free contracts so `oxidemix-core` and
-//! `oxidemix-ui` remain decoupled from FFmpeg, `wgpu` shaders, NDI, or SRT
-//! implementations scheduled behind feature flags in Phases 3–4.
+//! Tier 1 builds stay zero-dependency (beyond `oxidemix-core`) with deterministic fallback
+//! sources, Live Pause isolation, FTB scoping, clean-feed overlay masks, and bounded frame
+//! pooling. Optional FFmpeg, `wgpu`, SRT, RTMP, and NDI backends remain strictly gated behind
+//! feature flags.
 
 use std::fmt;
 
 use oxidemix_core::InputKind;
+
+pub mod compositor;
+pub mod recording;
+pub mod sources;
+pub mod tier2;
+
+pub use compositor::{
+    should_render_border_during_transition, transition_blend_factor, validate_layer_graph,
+    BoundedFramePool, CompositedOutputSummary, CompositorPipeline, FtbScope, LayerGraphError,
+    LayerVisualStyle, OutputOverlayMask, OutputTarget, OverlaySlotState, MAX_LAYER_DEPTH,
+    OVERLAY_CHANNELS,
+};
+pub use recording::{
+    default_field_order, validate_recording_config, CaptureMode, CaptureModeGuard, FieldOrder,
+    RecordingConfig, RecordingFormat, RecordingValidation,
+};
+pub use sources::{BlankSource, ColorBarSource, FallbackSource, SolidColorSource};
+pub use tier2::{
+    capabilities, probe_ffmpeg_decoder, probe_ndi_output, probe_rtmp_output, probe_srt_transport,
+    probe_wgpu_compositor, MediaCapabilities,
+};
 
 /// Pixel format descriptor for decoded or composited video frames.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -108,7 +130,60 @@ pub trait FrameSink: fmt::Debug + Send {
     fn flush(&mut self) -> Result<(), MediaError>;
 }
 
-/// Minimal stub source used in Phase 2 tests and headless validation.
+/// In-memory counting sink useful for deterministic pipeline tests and headless operation.
+#[derive(Debug, Clone)]
+pub struct MemoryFrameSink {
+    name: String,
+    pushed: u64,
+    flushed: u64,
+    last_frame: Option<FrameHandle>,
+}
+
+impl MemoryFrameSink {
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            name: name.into(),
+            pushed: 0,
+            flushed: 0,
+            last_frame: None,
+        }
+    }
+
+    #[must_use]
+    pub fn pushed(&self) -> u64 {
+        self.pushed
+    }
+
+    #[must_use]
+    pub fn flushed(&self) -> u64 {
+        self.flushed
+    }
+
+    #[must_use]
+    pub fn last_frame(&self) -> Option<&FrameHandle> {
+        self.last_frame.as_ref()
+    }
+}
+
+impl FrameSink for MemoryFrameSink {
+    fn name(&self) -> &str {
+        &self.name
+    }
+
+    fn push_frame(&mut self, frame: &FrameHandle) -> Result<(), MediaError> {
+        self.last_frame = Some(frame.clone());
+        self.pushed = self.pushed.saturating_add(1);
+        Ok(())
+    }
+
+    fn flush(&mut self) -> Result<(), MediaError> {
+        self.flushed = self.flushed.saturating_add(1);
+        Ok(())
+    }
+}
+
+/// Minimal stub source preserved for Phase 2 compatibility and headless validation.
 #[derive(Debug, Clone)]
 pub struct StubMediaSource {
     id: String,
@@ -175,6 +250,10 @@ impl MediaSource for StubMediaSource {
 
 #[cfg(test)]
 mod tests {
+    use std::collections::HashMap;
+
+    use oxidemix_core::TransitionType;
+
     use super::*;
 
     #[test]
@@ -187,5 +266,189 @@ mod tests {
 
         assert!(src.set_paused(true).is_ok());
         assert!(matches!(src.next_frame(), Ok(None)));
+    }
+
+    #[test]
+    fn live_pause_freezes_presentation_but_advances_raw_tap() {
+        let mut bars = ColorBarSource::new("bars", VideoFormat::default(), true);
+        let first = bars.next_frame();
+        assert!(matches!(first, Ok(Some(FrameHandle { sequence: 0, .. }))));
+
+        bars.set_live_paused(true);
+        assert!(bars.is_live_paused());
+        let held = bars.next_frame();
+        assert!(matches!(held, Ok(Some(FrameHandle { sequence: 0, .. }))));
+
+        let raw = bars.next_raw_frame();
+        assert!(matches!(raw, Ok(FrameHandle { sequence: 2, .. })));
+
+        bars.set_live_paused(false);
+        let resumed = bars.next_frame();
+        assert!(matches!(
+            resumed,
+            Ok(Some(FrameHandle { sequence: 3, .. }))
+        ));
+    }
+
+    #[test]
+    fn ftb_blacks_air_outputs_not_operator_monitor() {
+        let ftb = FtbScope {
+            active: true,
+            ..FtbScope::default()
+        };
+        assert!(!ftb.should_blackout(OutputTarget::OperatorMonitor));
+        assert!(ftb.should_blackout(OutputTarget::Recording));
+        assert!(ftb.should_blackout(OutputTarget::External1));
+        assert!(ftb.should_blackout(OutputTarget::Fullscreen1));
+    }
+
+    #[test]
+    fn merge_border_is_hidden_only_when_styles_differ() {
+        let a = LayerVisualStyle {
+            border_width: 2.0,
+            ..LayerVisualStyle::default()
+        };
+        let b = LayerVisualStyle {
+            border_width: 4.0,
+            ..LayerVisualStyle::default()
+        };
+        assert!(!should_render_border_during_transition(
+            TransitionType::Merge,
+            true,
+            &a,
+            &b
+        ));
+        assert!(should_render_border_during_transition(
+            TransitionType::Merge,
+            true,
+            &a,
+            &a
+        ));
+        assert!(should_render_border_during_transition(
+            TransitionType::Fade,
+            true,
+            &a,
+            &b
+        ));
+    }
+
+    #[test]
+    fn compositor_respects_clean_feed_mask_and_pool() {
+        let mut comp = CompositorPipeline::new("main", 2);
+        let ov_ok = comp.set_overlay(OverlaySlotState {
+            channel: 1,
+            input_id: Some("title-1".to_owned()),
+            fullscreen: true,
+            alpha: 1.0,
+            border_width: 0.0,
+            border_radius: 0.0,
+            active: true,
+        });
+        assert!(ov_ok.is_ok());
+
+        let mut sink = MemoryFrameSink::new("rec-clean");
+        comp.set_target_and_mask(OutputTarget::Recording, OutputOverlayMask::clean_feed());
+        let out = comp.process(&[], VideoFormat::default());
+        assert!(out.is_ok());
+        if let Ok(frame) = out {
+            assert!(sink.push_frame(&frame).is_ok());
+        }
+        assert_eq!(sink.pushed(), 1);
+        assert!(sink.flush().is_ok());
+        assert_eq!(sink.flushed(), 1);
+        assert_eq!(comp.frame_pool().in_use(), 0);
+        assert_eq!(
+            comp.last_summary().map(|s| s.active_overlays.len()),
+            Some(0)
+        );
+
+        let mut mask_only_1 = OutputOverlayMask::clean_feed();
+        mask_only_1.set_channel(1, true);
+        assert_eq!(
+            comp.visible_overlays_for(OutputTarget::External1, mask_only_1),
+            vec![1]
+        );
+    }
+
+    #[test]
+    fn layer_graph_rejects_cycles_and_depth_over_two() {
+        let mut valid: HashMap<String, Vec<String>> = HashMap::new();
+        valid.insert("root".to_owned(), vec!["mid".to_owned()]);
+        valid.insert("mid".to_owned(), vec!["leaf".to_owned()]);
+        assert!(validate_layer_graph(&valid).is_ok());
+
+        let mut too_deep = valid.clone();
+        too_deep.insert("leaf".to_owned(), vec!["too-deep".to_owned()]);
+        assert!(matches!(
+            validate_layer_graph(&too_deep),
+            Err(LayerGraphError::DepthExceeded { .. })
+        ));
+
+        let mut cyclic = HashMap::new();
+        cyclic.insert("a".to_owned(), vec!["b".to_owned()]);
+        cyclic.insert("b".to_owned(), vec!["a".to_owned()]);
+        assert!(matches!(
+            validate_layer_graph(&cyclic),
+            Err(LayerGraphError::CycleDetected { .. })
+        ));
+    }
+
+    #[test]
+    fn recording_rules_and_capture_exclusion() {
+        let mp4_cfg = RecordingConfig {
+            format: RecordingFormat::Mp4,
+            height: 1080,
+            interlaced: false,
+            requested_audio_channels: 6,
+        };
+        let v = validate_recording_config(&mp4_cfg);
+        assert!(!v.fault_tolerant);
+        assert_eq!(v.effective_audio_channels, 2);
+        assert_eq!(v.warnings.len(), 2);
+
+        let ntsc_cfg = RecordingConfig {
+            format: RecordingFormat::Ts,
+            height: 480,
+            interlaced: true,
+            requested_audio_channels: 2,
+        };
+        let v_ntsc = validate_recording_config(&ntsc_cfg);
+        assert!(v_ntsc.fault_tolerant);
+        assert_eq!(v_ntsc.field_order, FieldOrder::LowerFieldFirst);
+        assert_eq!(
+            default_field_order(1080, true),
+            FieldOrder::UpperFieldFirst
+        );
+
+        let mut guard = CaptureModeGuard::default();
+        assert!(guard.try_activate(CaptureMode::MultiCorder).is_ok());
+        assert!(guard.try_activate(CaptureMode::InstantReplay).is_err());
+        guard.stop();
+        assert!(guard.try_activate(CaptureMode::InstantReplay).is_ok());
+    }
+
+    #[test]
+    fn bounded_frame_pool_reports_exhaustion() {
+        let mut pool = BoundedFramePool::new(1);
+        assert!(pool.acquire().is_ok());
+        assert!(pool.acquire().is_err());
+        assert_eq!(pool.dropped_allocations(), 1);
+        pool.release();
+        assert!(pool.acquire().is_ok());
+    }
+
+    #[test]
+    fn fallback_source_handles_offline_state() {
+        let mut src = FallbackSource::new(
+            "cam-fb",
+            InputKind::Camera,
+            VideoFormat::default(),
+            "missing",
+        );
+        src.set_offline(true);
+        assert_eq!(src.status(), SourceStatus::Offline);
+        assert!(matches!(src.next_frame(), Err(MediaError::SourceOffline(_))));
+        src.set_offline(false);
+        assert!(matches!(src.next_frame(), Ok(Some(_))));
     }
 }

@@ -19,6 +19,8 @@ use oxidemix_core::{
 use serde::Serialize;
 use tokio::sync::broadcast;
 
+pub mod tcp_api;
+
 /// Default bind address restricted to localhost for safe operation out of the box.
 pub const DEFAULT_BIND_ADDR: &str = "127.0.0.1:8088";
 
@@ -117,8 +119,8 @@ impl AppState {
 }
 
 fn unreachable_default_guard() -> SwitcherStateMachine {
-    // This path is unreachable for `SwitcherState::default_minimal()`, which is verified in core tests.
-    // Using `panic!` avoids clippy::unwrap_used/expect_used while never silencing a broken invariant.
+    // Unreachable for `SwitcherState::default_minimal()`, which is verified in core tests.
+    // Using `panic!` avoids clippy::unwrap_used/expect_used while never silencing broken state.
     panic!("SwitcherState::default_minimal() violated core invariants");
 }
 
@@ -255,6 +257,33 @@ pub fn parse_bind_addr(addr: &str) -> Result<SocketAddr, std::net::AddrParseErro
     addr.parse()
 }
 
+/// Enforces the 256 KiB payload ceiling for incoming WebSocket text frames.
+#[must_use]
+pub fn is_ws_payload_within_limit(bytes_len: usize) -> bool {
+    bytes_len <= MAX_COMMAND_BODY_BYTES
+}
+
+/// Returns `true` for loopback, RFC 1918 private, link-local, or ULA IP addresses.
+///
+/// Mirrors the default "Restrict access to LAN only" policy from vMix PDF p. 165.
+#[must_use]
+pub fn is_lan_or_loopback_ip(ip: std::net::IpAddr) -> bool {
+    match ip {
+        std::net::IpAddr::V4(v4) => v4.is_loopback() || v4.is_private() || v4.is_link_local(),
+        std::net::IpAddr::V6(v6) => {
+            if v6.is_loopback() {
+                return true;
+            }
+            if let Some(mapped) = v6.to_ipv4_mapped() {
+                return mapped.is_loopback() || mapped.is_private() || mapped.is_link_local();
+            }
+            let seg0 = v6.segments()[0];
+            // Unique local (fc00::/7) or unicast link-local (fe80::/10); stable on Rust 1.83+.
+            (seg0 & 0xfe00) == 0xfc00 || (seg0 & 0xffc0) == 0xfe80
+        }
+    }
+}
+
 async fn handle_health() -> Json<HealthResponse> {
     Json(HealthResponse {
         status: "ok",
@@ -342,21 +371,33 @@ async fn handle_ws_connection(mut socket: WebSocket, state: AppState) {
                 };
                 match message {
                     Message::Text(text) => {
+                        if !is_ws_payload_within_limit(text.len()) {
+                            let warn = EventMessage::Warning {
+                                code: "PAYLOAD_TOO_LARGE".to_owned(),
+                                message: "message exceeded 256 KiB limit".to_owned(),
+                            };
+                            if !send_event(&mut socket, &warn).await {
+                                break;
+                            }
+                            continue;
+                        }
                         match serde_json::from_str::<CommandEnvelope>(&text) {
                             Ok(envelope) => {
                                 let req_id = envelope.request_id.clone();
                                 match state.dispatch_command(envelope) {
                                     Ok(result) => {
                                         if let Ok(reply) = serde_json::to_string(&result) {
-                                            if socket.send(Message::Text(reply.into())).await.is_err() {
+                                            let frame = Message::Text(reply.into());
+                                            if socket.send(frame).await.is_err() {
                                                 break;
                                             }
                                         }
                                     }
                                     Err(_) => {
+                                        let msg = format!("failed to dispatch request '{req_id}'");
                                         let warn = EventMessage::Warning {
                                             code: "STATE_UNAVAILABLE".to_owned(),
-                                            message: format!("failed to dispatch request '{req_id}'"),
+                                            message: msg,
                                         };
                                         if !send_event(&mut socket, &warn).await {
                                             break;
@@ -365,9 +406,12 @@ async fn handle_ws_connection(mut socket: WebSocket, state: AppState) {
                                 }
                             }
                             Err(_) => {
+                                let msg =
+                                    "message did not match CommandEnvelope contract v1.0.0"
+                                        .to_owned();
                                 let warn = EventMessage::Warning {
                                     code: "INVALID_COMMAND_JSON".to_owned(),
-                                    message: "message did not match CommandEnvelope contract v1.0.0".to_owned(),
+                                    message: msg,
                                 };
                                 if !send_event(&mut socket, &warn).await {
                                     break;
@@ -395,7 +439,8 @@ async fn handle_ws_connection(mut socket: WebSocket, state: AppState) {
                             break;
                         }
                         if let Ok(tally) = state.tally_snapshot() {
-                            if !send_event(&mut socket, &EventMessage::TallyChanged { tally }).await {
+                            let ev = EventMessage::TallyChanged { tally };
+                            if !send_event(&mut socket, &ev).await {
                                 break;
                             }
                         }
@@ -472,5 +517,164 @@ mod tests {
     #[test]
     fn default_bind_is_loopback() {
         assert!(DEFAULT_BIND_ADDR.starts_with("127.0.0.1:"));
+    }
+
+    #[test]
+    fn dispatch_command_broadcasts_overlay_and_audio_events() {
+        let state = AppState::with_default_minimal(Vec::new());
+        let mut rx = state.subscribe();
+
+        let Ok(snap) = state.state_snapshot() else {
+            panic!("state snapshot should succeed");
+        };
+        let Some(first_input) = snap.inputs.first() else {
+            panic!("default minimal state must contain at least one input");
+        };
+
+        let ov_payload = serde_json::from_value(json!({
+            "channel": 1,
+            "inputId": first_input.id,
+        }));
+        let Ok(ov_map) = ov_payload else {
+            panic!("overlay payload must deserialize");
+        };
+        let ov_res = state.dispatch_command(CommandEnvelope {
+            schema_version: SCHEMA_VERSION.to_owned(),
+            request_id: "ctl-ov-01".to_owned(),
+            timestamp: "2026-12-28T00:00:00Z".to_owned(),
+            command_type: CommandType::OverlayToggle,
+            payload: ov_map,
+        });
+        assert!(ov_res.is_ok_and(|r| r.ok));
+
+        let aud_payload = serde_json::from_value(json!({
+            "busId": "M",
+            "muted": true,
+        }));
+        let Ok(aud_map) = aud_payload else {
+            panic!("audio payload must deserialize");
+        };
+        let aud_res = state.dispatch_command(CommandEnvelope {
+            schema_version: SCHEMA_VERSION.to_owned(),
+            request_id: "ctl-aud-01".to_owned(),
+            timestamp: "2026-12-28T00:00:00Z".to_owned(),
+            command_type: CommandType::AudioUpdateBus,
+            payload: aud_map,
+        });
+        assert!(aud_res.is_ok_and(|r| r.ok));
+
+        let mut saw_overlay = false;
+        let mut saw_audio = false;
+        while let Ok(evt) = rx.try_recv() {
+            match evt {
+                EventMessage::OverlayChanged { channel: 1, .. } => saw_overlay = true,
+                EventMessage::AudioChanged { scope, target_id }
+                    if scope == "bus" && target_id == "M" =>
+                {
+                    saw_audio = true;
+                }
+                _ => {}
+            }
+        }
+        assert!(saw_overlay);
+        assert!(saw_audio);
+    }
+
+    #[test]
+    fn ws_payload_cap_and_lan_ip_policy() {
+        use std::net::IpAddr;
+
+        assert!(is_ws_payload_within_limit(MAX_COMMAND_BODY_BYTES));
+        assert!(!is_ws_payload_within_limit(MAX_COMMAND_BODY_BYTES + 1));
+
+        let allowed = [
+            "127.0.0.1",
+            "192.168.1.10",
+            "10.0.0.5",
+            "169.254.1.2",
+            "::1",
+            "fc00::1",
+            "fe80::1",
+            "::ffff:192.168.0.5",
+        ];
+        for raw in allowed {
+            let Ok(ip) = raw.parse::<IpAddr>() else {
+                panic!("test IP must parse: {raw}");
+            };
+            assert!(is_lan_or_loopback_ip(ip), "expected LAN allowed: {raw}");
+        }
+
+        let rejected = ["8.8.8.8", "2001:db8::1"];
+        for raw in rejected {
+            let Ok(ip) = raw.parse::<IpAddr>() else {
+                panic!("test IP must parse: {raw}");
+            };
+            assert!(!is_lan_or_loopback_ip(ip), "expected WAN rejected: {raw}");
+        }
+    }
+
+    #[test]
+    fn tcp_api_framing_cap_and_async_interleaving() {
+        use tcp_api::{
+            format_binary_response, format_tally_response, parse_tcp_command, AsyncTcpEventQueue,
+            TcpCommand, TcpProtocolError, MAX_TALLY_ENTRIES, MAX_TCP_LINE_BYTES,
+        };
+
+        assert_eq!(parse_tcp_command("TALLY\r\n"), Ok(TcpCommand::Tally));
+        assert_eq!(
+            parse_tcp_command("FUNCTION Fade Input=1&Duration=500\r\n"),
+            Ok(TcpCommand::Function {
+                name: "Fade".to_owned(),
+                query: "Input=1&Duration=500".to_owned(),
+            })
+        );
+        assert_eq!(
+            parse_tcp_command("ACTS Input 2\r\n"),
+            Ok(TcpCommand::Acts {
+                activator: "Input".to_owned(),
+                input: Some(2),
+            })
+        );
+        assert_eq!(parse_tcp_command("XML\r\n"), Ok(TcpCommand::Xml));
+        assert_eq!(
+            parse_tcp_command("SUBSCRIBE tally\r\n"),
+            Ok(TcpCommand::Subscribe {
+                event: "TALLY".to_owned(),
+            })
+        );
+        assert_eq!(
+            parse_tcp_command("UNSUBSCRIBE tally\r\n"),
+            Ok(TcpCommand::Unsubscribe {
+                event: "TALLY".to_owned(),
+            })
+        );
+        assert_eq!(parse_tcp_command("QUIT\r\n"), Ok(TcpCommand::Quit));
+        assert_eq!(
+            parse_tcp_command("TALLY\u{0007}\r\n"),
+            Err(TcpProtocolError::InvalidControlChars)
+        );
+        let too_long = "X".repeat(MAX_TCP_LINE_BYTES + 1);
+        assert_eq!(
+            parse_tcp_command(&too_long),
+            Err(TcpProtocolError::LineTooLong)
+        );
+
+        let codes = vec![1u8; MAX_TALLY_ENTRIES + 50];
+        let tally_line = format_tally_response(&codes);
+        assert_eq!(tally_line.len(), "TALLY OK ".len() + MAX_TALLY_ENTRIES + 2);
+        assert!(tally_line.ends_with("\r\n"));
+
+        let bin = format_binary_response("XML", "<vmix/>");
+        assert_eq!(bin, "XML 7\r\n<vmix/>");
+
+        let mut queue = AsyncTcpEventQueue::default();
+        queue.set_command_response("FUNCTION OK Completed\r\n".to_owned());
+        queue.push_event("TALLY OK 120\r\n".to_owned());
+        assert_eq!(queue.next_frame().as_deref(), Some("TALLY OK 120\r\n"));
+        assert_eq!(
+            queue.next_frame().as_deref(),
+            Some("FUNCTION OK Completed\r\n")
+        );
+        assert_eq!(queue.next_frame(), None);
     }
 }

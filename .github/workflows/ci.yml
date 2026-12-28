@@ -126,6 +126,11 @@ jobs:
       - name: Inspect duplicate dependencies
         run: cargo tree -d
 
+      - name: Check optional media and TCP API feature gates (zero C deps)
+        run: |
+          cargo check -p oxidemix-media --features "ffmpeg,wgpu_compositor,stinger_gpu"
+          cargo check -p oxidemix-control --features "tcp_api"
+
   test-matrix:
     name: Test Matrix (${{ matrix.os }})
     strategy:

@@ -1,6 +1,7 @@
 use std::collections::{HashMap, HashSet};
 
 use crate::command::InvariantViolation;
+use crate::runtime::{MAX_LAYER_DEPTH, MAX_TRIGGER_DELAY_MS};
 use crate::schema::{
     AudioBusId, InputItem, SwitcherState, AUDIO_BUS_COUNT, OVERLAY_SLOT_COUNT, SCHEMA_VERSION,
 };
@@ -133,17 +134,19 @@ pub fn check_invariants(state: &SwitcherState) -> Vec<InvariantViolation> {
             }
         }
         for (tidx, trigger) in item.triggers.iter().enumerate() {
-            if !is_finite_in(trigger.delay_ms, 0.0, f64::MAX) {
+            if !is_finite_in(trigger.delay_ms, 0.0, MAX_TRIGGER_DELAY_MS) {
                 violations.push(InvariantViolation::new(
                     "TRIGGER_DELAY_INVALID",
                     format!("{prefix}.triggers[{tidx}].delayMs"),
-                    "trigger delayMs must be >= 0",
+                    "trigger delayMs must be finite and within 0..=30000 ms",
                 ));
             }
         }
     }
 
-    // Validate layer references and max depth of 2 (prevent infinite recursion).
+    // Validate layer references, cycles, and explicit max depth (PDF p. 93).
+    let mut reported_cycle = HashSet::new();
+    let mut reported_depth = HashSet::new();
     for item in &state.inputs {
         for layer in &item.layers {
             if !input_map.contains_key(layer.input_id.as_str()) {
@@ -152,12 +155,30 @@ pub fn check_invariants(state: &SwitcherState) -> Vec<InvariantViolation> {
                     format!("inputs[{}].layers", item.id),
                     format!("layer references unknown inputId '{}'", layer.input_id),
                 ));
-            } else if has_layer_cycle(item.id.as_str(), &input_map) {
-                violations.push(InvariantViolation::new(
-                    "LAYER_CYCLE_DETECTED",
-                    format!("inputs[{}].layers", item.id),
-                    format!("layer recursion cycle detected involving '{}'", item.id),
-                ));
+            }
+        }
+        match inspect_layer_graph(item.id.as_str(), &input_map) {
+            LayerGraphIssue::None => {}
+            LayerGraphIssue::Cycle => {
+                if reported_cycle.insert(item.id.as_str()) {
+                    violations.push(InvariantViolation::new(
+                        "LAYER_CYCLE_DETECTED",
+                        format!("inputs[{}].layers", item.id),
+                        format!("layer recursion cycle detected involving '{}'", item.id),
+                    ));
+                }
+            }
+            LayerGraphIssue::DepthExceeded => {
+                if reported_depth.insert(item.id.as_str()) {
+                    violations.push(InvariantViolation::new(
+                        "LAYER_DEPTH_EXCEEDED",
+                        format!("inputs[{}].layers", item.id),
+                        format!(
+                            "layer nesting for '{}' exceeds max depth of {}",
+                            item.id, MAX_LAYER_DEPTH
+                        ),
+                    ));
+                }
             }
         }
     }
@@ -322,16 +343,24 @@ pub fn check_invariants(state: &SwitcherState) -> Vec<InvariantViolation> {
     violations
 }
 
-fn has_layer_cycle(start_id: &str, inputs: &HashMap<&str, &InputItem>) -> bool {
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum LayerGraphIssue {
+    None,
+    Cycle,
+    DepthExceeded,
+}
+
+fn inspect_layer_graph(start_id: &str, inputs: &HashMap<&str, &InputItem>) -> LayerGraphIssue {
     let mut visited = HashSet::new();
     let mut stack = vec![(start_id, 0usize)];
+    let mut depth_exceeded = false;
     while let Some((node, depth)) = stack.pop() {
         if depth > 0 && node == start_id {
-            return true;
+            return LayerGraphIssue::Cycle;
         }
-        if depth > 2 {
-            // Exceeds max supported layer depth guard.
-            return false;
+        if depth > MAX_LAYER_DEPTH {
+            depth_exceeded = true;
+            continue;
         }
         if !visited.insert((node, depth)) {
             continue;
@@ -342,7 +371,11 @@ fn has_layer_cycle(start_id: &str, inputs: &HashMap<&str, &InputItem>) -> bool {
             }
         }
     }
-    false
+    if depth_exceeded {
+        LayerGraphIssue::DepthExceeded
+    } else {
+        LayerGraphIssue::None
+    }
 }
 
 /// Ensures switching transitions never accidentally modify input or bus audio state.

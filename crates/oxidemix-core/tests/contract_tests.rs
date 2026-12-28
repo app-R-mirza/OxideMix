@@ -141,3 +141,102 @@ fn generated_schema_keeps_canonical_tally_enum() -> Result<(), Box<dyn std::erro
     );
     Ok(())
 }
+
+#[test]
+fn rejects_trigger_delay_above_30000_ms() -> Result<(), Box<dyn std::error::Error>> {
+    let mut state: SwitcherState = serde_json::from_str(DEFAULT_FIXTURE_JSON)?;
+    state.inputs[0].triggers.push(oxidemix_core::InputTrigger {
+        event: "OnTransitionIn".to_owned(),
+        action: "OverlayInput1In".to_owned(),
+        target_id: None,
+        delay_ms: 30_001.0,
+    });
+    let violations = check_invariants(&state);
+    assert!(violations
+        .iter()
+        .any(|v| v.code == "TRIGGER_DELAY_INVALID"));
+    Ok(())
+}
+
+#[test]
+fn detects_layer_depth_exceeded_and_cycle() -> Result<(), Box<dyn std::error::Error>> {
+    let mut state: SwitcherState = serde_json::from_str(DEFAULT_FIXTURE_JSON)?;
+    let make_layer = |id: &str| oxidemix_core::MultiViewLayer {
+        input_id: id.to_owned(),
+        x: 0.0,
+        y: 0.0,
+        scale: 1.0,
+        crop: 0.0,
+        z_index: 0,
+    };
+
+    // Build depth 3 chain using existing inputs: 0 -> 1 -> 2 -> 3.
+    let id1 = state.inputs[1].id.clone();
+    let id2 = state.inputs[2].id.clone();
+    let id3 = state.inputs[3].id.clone();
+    state.inputs[0].layers = vec![make_layer(&id1)];
+    state.inputs[1].layers = vec![make_layer(&id2)];
+    state.inputs[2].layers = vec![make_layer(&id3)];
+    let depth_violations = check_invariants(&state);
+    assert!(depth_violations
+        .iter()
+        .any(|v| v.code == "LAYER_DEPTH_EXCEEDED"));
+
+    // Close a cycle 0 -> 1 -> 2 -> 0.
+    let id0 = state.inputs[0].id.clone();
+    state.inputs[2].layers = vec![make_layer(&id0)];
+    let cycle_violations = check_invariants(&state);
+    assert!(cycle_violations
+        .iter()
+        .any(|v| v.code == "LAYER_CYCLE_DETECTED"));
+    Ok(())
+}
+
+#[test]
+fn runtime_guards_enforce_pdf_safety_rules() {
+    use oxidemix_core::{
+        compute_clock_adjustment_ms, is_transition_allowed_in_trigger, mix_reentrancy_delay_frames,
+        padlock_allows_action, AlertKind, AlertQueue, CaptureExclusion, PadlockAction,
+    };
+
+    assert!(!is_transition_allowed_in_trigger("OnTransitionIn"));
+    assert!(!is_transition_allowed_in_trigger("onTransitionOut"));
+    assert!(is_transition_allowed_in_trigger("OnCompletion"));
+
+    assert_eq!(mix_reentrancy_delay_frames(3, 4), 0);
+    assert_eq!(mix_reentrancy_delay_frames(4, 2), 1);
+
+    assert!(padlock_allows_action(
+        true,
+        PadlockAction::SwitchOrOverlay
+    ));
+    assert!(padlock_allows_action(true, PadlockAction::AdjustAudio));
+    assert!(!padlock_allows_action(true, PadlockAction::StopRecording));
+    assert!(!padlock_allows_action(true, PadlockAction::FadeToBlack));
+    assert!(padlock_allows_action(false, PadlockAction::StopRecording));
+
+    let mut alerts = AlertQueue::default();
+    assert_eq!(alerts.active_alert(), None);
+    alerts.set(AlertKind::LowVolume, true);
+    assert_eq!(alerts.active_alert(), Some(AlertKind::LowVolume));
+    alerts.set(AlertKind::NoRecording, true);
+    assert_eq!(alerts.active_alert(), Some(AlertKind::NoRecording));
+    alerts.set(AlertKind::FadeToBlack, true);
+    assert_eq!(alerts.active_alert(), Some(AlertKind::FadeToBlack));
+    alerts.set(AlertKind::FadeToBlack, false);
+    assert_eq!(alerts.active_alert(), Some(AlertKind::NoRecording));
+
+    let slow = compute_clock_adjustment_ms(5, 0, 0, 29.97);
+    assert!(slow.is_some_and(|ms| (ms + 166.833).abs() < 0.2));
+    let fast = compute_clock_adjustment_ms(0, 0, 5, 29.97);
+    assert!(fast.is_some_and(|ms| (ms - 166.833).abs() < 0.2));
+    assert_eq!(compute_clock_adjustment_ms(2, 1, 0, 29.97), None);
+    assert_eq!(compute_clock_adjustment_ms(2, 0, 1, 29.97), None);
+
+    let mut capture = CaptureExclusion::default();
+    assert!(capture.try_enter(CaptureExclusion::MultiCorder).is_ok());
+    assert!(capture.try_enter(CaptureExclusion::InstantReplay).is_err());
+    assert!(capture.try_enter(CaptureExclusion::Idle).is_ok());
+    assert!(capture.try_enter(CaptureExclusion::InstantReplay).is_ok());
+}
+
