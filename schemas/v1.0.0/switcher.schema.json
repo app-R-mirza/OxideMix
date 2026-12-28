@@ -1,0 +1,235 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://oxidemix.dev/schemas/v1.0.0/switcher.schema.json",
+  "title": "OxideMix Switcher Contract v1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "runtimeMode",
+    "previewInputId",
+    "programInputId",
+    "defaultDurationMs",
+    "autoButtons",
+    "activeTransition",
+    "inputs",
+    "overlays",
+    "audioBuses",
+    "outputs",
+    "shortcuts",
+    "tallyConvention",
+    "activePresetName"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "runtimeMode": { "enum": ["simulated", "native"] },
+    "previewInputId": { "type": "string", "minLength": 1 },
+    "programInputId": { "type": "string", "minLength": 1 },
+    "defaultDurationMs": { "type": "number", "minimum": 50, "maximum": 10000 },
+    "autoButtons": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": { "enum": ["cut", "fade", "merge", "wipe", "stinger"] }
+    },
+    "activeTransition": {
+      "type": "object",
+      "required": ["type", "durationMs", "progress", "inFlight", "tBarLocked", "fromInputId", "toInputId"],
+      "properties": {
+        "type": { "enum": ["cut", "fade", "merge", "wipe", "stinger"] },
+        "durationMs": { "type": "number", "minimum": 0, "maximum": 10000 },
+        "progress": { "type": "number", "minimum": 0, "maximum": 1 },
+        "inFlight": { "type": "boolean" },
+        "tBarLocked": { "type": "boolean" },
+        "fromInputId": { "type": "string", "minLength": 1 },
+        "toInputId": { "type": "string", "minLength": 1 }
+      }
+    },
+    "inputs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id", "index", "name", "kind", "sourceRef", "resolution",
+          "fps", "accentColor", "colorKey", "border", "layers",
+          "audio", "triggers", "simulated"
+        ],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "index": { "type": "integer", "minimum": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "kind": {
+            "enum": ["camera", "ndi_srt", "video_list", "image", "color_blank", "title", "multiview"]
+          },
+          "sourceRef": { "type": "string" },
+          "resolution": { "type": "string" },
+          "fps": { "type": "number", "minimum": 1, "maximum": 240 },
+          "accentColor": { "type": "string" },
+          "colorKey": {
+            "type": "object",
+            "required": ["enabled", "hue", "tolerance", "spill"],
+            "properties": {
+              "enabled": { "type": "boolean" },
+              "hue": { "type": "number", "minimum": 0, "maximum": 360 },
+              "tolerance": { "type": "number", "minimum": 0, "maximum": 100 },
+              "spill": { "type": "number", "minimum": 0, "maximum": 100 }
+            }
+          },
+          "border": {
+            "type": "object",
+            "required": ["width", "radius", "color"],
+            "properties": {
+              "width": { "type": "number", "minimum": 0 },
+              "radius": { "type": "number", "minimum": 0 },
+              "color": { "type": "string" }
+            }
+          },
+          "layers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "inputId", "x", "y", "scale", "crop", "zIndex"],
+              "properties": {
+                "id": { "type": "string" },
+                "inputId": { "type": "string" },
+                "x": { "type": "number" },
+                "y": { "type": "number" },
+                "scale": { "type": "number", "minimum": 0 },
+                "crop": { "type": "number", "minimum": 0 },
+                "zIndex": { "type": "integer" }
+              }
+            }
+          },
+          "audio": {
+            "type": "object",
+            "required": ["hasAudio", "gainDb", "muted", "solo", "followVideo", "routingBuses", "baseLevelDb"],
+            "properties": {
+              "hasAudio": { "type": "boolean" },
+              "gainDb": { "type": "number", "minimum": -60, "maximum": 12 },
+              "muted": { "type": "boolean" },
+              "solo": { "type": "boolean" },
+              "followVideo": { "type": "boolean" },
+              "routingBuses": {
+                "type": "array",
+                "items": { "enum": ["M", "A", "B", "C", "D", "E", "F", "G"] }
+              },
+              "baseLevelDb": { "type": "number", "minimum": -120, "maximum": 12 }
+            }
+          },
+          "triggers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "event", "action", "delayMs", "enabled"],
+              "properties": {
+                "id": { "type": "string" },
+                "event": { "type": "string" },
+                "action": { "type": "string" },
+                "delayMs": { "type": "number", "minimum": 0 },
+                "enabled": { "type": "boolean" }
+              }
+            }
+          },
+          "simulated": { "type": "boolean" },
+          "titleText": { "type": "string" },
+          "subtitleText": { "type": "string" }
+        }
+      }
+    },
+    "overlays": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "required": [
+          "channel", "inputId", "mode", "pipRect", "alpha",
+          "border", "effectInOut", "durationMs", "active", "progress"
+        ],
+        "properties": {
+          "channel": { "type": "integer", "minimum": 1, "maximum": 4 },
+          "inputId": { "type": ["string", "null"] },
+          "mode": { "enum": ["fullscreen", "pip"] },
+          "pipRect": {
+            "type": "object",
+            "required": ["x", "y", "w", "h"],
+            "properties": {
+              "x": { "type": "number" },
+              "y": { "type": "number" },
+              "w": { "type": "number", "minimum": 0 },
+              "h": { "type": "number", "minimum": 0 }
+            }
+          },
+          "alpha": { "type": "number", "minimum": 0, "maximum": 1 },
+          "border": {
+            "type": "object",
+            "required": ["width", "radius", "color"],
+            "properties": {
+              "width": { "type": "number", "minimum": 0 },
+              "radius": { "type": "number", "minimum": 0 },
+              "color": { "type": "string" }
+            }
+          },
+          "effectInOut": { "enum": ["cut", "fade", "zoom", "slide"] },
+          "durationMs": { "type": "number", "minimum": 0, "maximum": 5000 },
+          "active": { "type": "boolean" },
+          "progress": { "type": "number", "minimum": 0, "maximum": 1 }
+        }
+      }
+    },
+    "audioBuses": {
+      "type": "object",
+      "required": ["M", "A", "B", "C", "D", "E", "F", "G"],
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[MABCDEFG]$": {
+          "type": "object",
+          "required": ["id", "label", "gainDb", "muted", "solo", "peakDb", "clipping"],
+          "properties": {
+            "id": { "enum": ["M", "A", "B", "C", "D", "E", "F", "G"] },
+            "label": { "type": "string" },
+            "gainDb": { "type": "number", "minimum": -60, "maximum": 12 },
+            "muted": { "type": "boolean" },
+            "solo": { "type": "boolean" },
+            "peakDb": { "type": "number", "minimum": -120, "maximum": 12 },
+            "clipping": { "type": "boolean" }
+          }
+        }
+      }
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "previewDisplay", "programDisplay", "recording",
+        "recordElapsedSec", "streamingRtmp", "streamingSrt", "externalNdi"
+      ],
+      "properties": {
+        "previewDisplay": { "type": "boolean" },
+        "programDisplay": { "type": "boolean" },
+        "recording": { "type": "boolean" },
+        "recordElapsedSec": { "type": "number", "minimum": 0 },
+        "streamingRtmp": { "type": "boolean" },
+        "streamingSrt": { "type": "boolean" },
+        "externalNdi": { "type": "boolean" }
+      }
+    },
+    "shortcuts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "key", "label", "commandType", "payloadSummary", "payload"],
+        "properties": {
+          "id": { "type": "string" },
+          "key": { "type": "string" },
+          "label": { "type": "string" },
+          "commandType": { "type": "string" },
+          "payloadSummary": { "type": "string" },
+          "payload": { "type": "object" }
+        }
+      }
+    },
+    "tallyConvention": { "enum": ["vmix", "conventional"] },
+    "activePresetName": { "type": "string" }
+  }
+}
