@@ -284,10 +284,7 @@ mod tests {
 
         bars.set_live_paused(false);
         let resumed = bars.next_frame();
-        assert!(matches!(
-            resumed,
-            Ok(Some(FrameHandle { sequence: 3, .. }))
-        ));
+        assert!(matches!(resumed, Ok(Some(FrameHandle { sequence: 3, .. }))));
     }
 
     #[test]
@@ -415,10 +412,7 @@ mod tests {
         let v_ntsc = validate_recording_config(&ntsc_cfg);
         assert!(v_ntsc.fault_tolerant);
         assert_eq!(v_ntsc.field_order, FieldOrder::LowerFieldFirst);
-        assert_eq!(
-            default_field_order(1080, true),
-            FieldOrder::UpperFieldFirst
-        );
+        assert_eq!(default_field_order(1080, true), FieldOrder::UpperFieldFirst);
 
         let mut guard = CaptureModeGuard::default();
         assert!(guard.try_activate(CaptureMode::MultiCorder).is_ok());
@@ -447,7 +441,10 @@ mod tests {
         );
         src.set_offline(true);
         assert_eq!(src.status(), SourceStatus::Offline);
-        assert!(matches!(src.next_frame(), Err(MediaError::SourceOffline(_))));
+        assert!(matches!(
+            src.next_frame(),
+            Err(MediaError::SourceOffline(_))
+        ));
         src.set_offline(false);
         assert!(matches!(src.next_frame(), Ok(Some(_))));
     }

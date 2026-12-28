@@ -840,9 +840,7 @@ impl OxideMixApp {
                         );
                         for (ch, active, target, mode, alpha_pct, dur_ms) in &overlays_summary {
                             let fill = if *active { COLOR_BLUE } else { COLOR_SURFACE };
-                            let text = format!(
-                                "OV{ch} {mode} {alpha_pct}% {dur_ms}ms · {target}"
-                            );
+                            let text = format!("OV{ch} {mode} {alpha_pct}% {dur_ms}ms · {target}");
                             if ui
                                 .add(
                                     egui::Button::new(
@@ -1096,10 +1094,8 @@ fn draw_pause_button(ui: &mut egui::Ui, paused: bool) -> egui::Response {
     let painter = ui.painter();
     painter.rect_filled(rect, egui::CornerRadius::same(3), bg);
     let c = rect.center();
-    let left_bar =
-        egui::Rect::from_center_size(egui::pos2(c.x - 2.5, c.y), egui::vec2(2.2, 8.5));
-    let right_bar =
-        egui::Rect::from_center_size(egui::pos2(c.x + 2.5, c.y), egui::vec2(2.2, 8.5));
+    let left_bar = egui::Rect::from_center_size(egui::pos2(c.x - 2.5, c.y), egui::vec2(2.2, 8.5));
+    let right_bar = egui::Rect::from_center_size(egui::pos2(c.x + 2.5, c.y), egui::vec2(2.2, 8.5));
     painter.rect_filled(left_bar, egui::CornerRadius::ZERO, COLOR_TEXT);
     painter.rect_filled(right_bar, egui::CornerRadius::ZERO, COLOR_TEXT);
     resp
@@ -1115,7 +1111,12 @@ fn draw_safe_area_button(ui: &mut egui::Ui, active: bool) -> egui::Response {
         egui::vec2(12.0, 10.0),
     );
     let stroke = egui::Stroke::new(1.0_f32, COLOR_TEXT);
-    painter.rect_stroke(icon, egui::CornerRadius::ZERO, stroke, egui::StrokeKind::Inside);
+    painter.rect_stroke(
+        icon,
+        egui::CornerRadius::ZERO,
+        stroke,
+        egui::StrokeKind::Inside,
+    );
     painter.rect_stroke(
         icon.shrink(2.5_f32),
         egui::CornerRadius::ZERO,
@@ -1148,8 +1149,11 @@ fn draw_chevron_button(ui: &mut egui::Ui, collapsed: bool) -> egui::Response {
             egui::pos2(c.x, c.y + 3.0),
         ]
     };
-    ui.painter()
-        .add(egui::Shape::convex_polygon(pts, COLOR_MUTED, egui::Stroke::NONE));
+    ui.painter().add(egui::Shape::convex_polygon(
+        pts,
+        COLOR_MUTED,
+        egui::Stroke::NONE,
+    ));
     resp
 }
 

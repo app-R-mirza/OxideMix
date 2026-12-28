@@ -178,9 +178,9 @@ pub fn format_tally_from_snapshot(
 ) -> String {
     let mut codes = Vec::with_capacity(ordered_input_ids.len().min(MAX_TALLY_ENTRIES));
     for id in ordered_input_ids.iter().take(MAX_TALLY_ENTRIES) {
-        let code = if snapshot.program.as_deref() == Some(id.as_str()) {
+        let code = if snapshot.program_input_id == *id {
             1
-        } else if snapshot.preview.as_deref() == Some(id.as_str()) {
+        } else if snapshot.preview_input_id == *id {
             2
         } else {
             0

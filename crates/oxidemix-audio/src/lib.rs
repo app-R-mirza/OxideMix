@@ -256,7 +256,10 @@ mod tests {
         let level = engine.meter_level("M");
         assert!(level.clipping);
         assert_eq!(classify_meter_band(level.left_db), MeterBand::Clip);
-        assert_eq!(classify_meter_tone(level.left_db, false), MeterTone::ClipRed);
+        assert_eq!(
+            classify_meter_tone(level.left_db, false),
+            MeterTone::ClipRed
+        );
 
         // Fade To Black attenuates Master when ftb_fade_audio is enabled.
         engine.ftb_gain = 0.0_f32;
@@ -302,4 +305,3 @@ mod tests {
         assert!((sink.samples()[0] - 0.25_f32).abs() < 1.0e-5_f32);
     }
 }
-

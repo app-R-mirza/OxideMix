@@ -152,9 +152,7 @@ fn rejects_trigger_delay_above_30000_ms() -> Result<(), Box<dyn std::error::Erro
         delay_ms: 30_001.0,
     });
     let violations = check_invariants(&state);
-    assert!(violations
-        .iter()
-        .any(|v| v.code == "TRIGGER_DELAY_INVALID"));
+    assert!(violations.iter().any(|v| v.code == "TRIGGER_DELAY_INVALID"));
     Ok(())
 }
 
@@ -206,10 +204,7 @@ fn runtime_guards_enforce_pdf_safety_rules() {
     assert_eq!(mix_reentrancy_delay_frames(3, 4), 0);
     assert_eq!(mix_reentrancy_delay_frames(4, 2), 1);
 
-    assert!(padlock_allows_action(
-        true,
-        PadlockAction::SwitchOrOverlay
-    ));
+    assert!(padlock_allows_action(true, PadlockAction::SwitchOrOverlay));
     assert!(padlock_allows_action(true, PadlockAction::AdjustAudio));
     assert!(!padlock_allows_action(true, PadlockAction::StopRecording));
     assert!(!padlock_allows_action(true, PadlockAction::FadeToBlack));
@@ -239,4 +234,3 @@ fn runtime_guards_enforce_pdf_safety_rules() {
     assert!(capture.try_enter(CaptureExclusion::Idle).is_ok());
     assert!(capture.try_enter(CaptureExclusion::InstantReplay).is_ok());
 }
-
