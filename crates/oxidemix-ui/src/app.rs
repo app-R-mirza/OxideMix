@@ -105,7 +105,7 @@ impl OxideMixApp {
                 egui::Frame::new()
                     .fill(COLOR_PANEL)
                     .inner_margin(egui::Margin::symmetric(12, 8))
-                    .stroke(egui::Stroke::new(1.0, COLOR_BORDER)),
+                    .stroke(egui::Stroke::new(1.0_f32, COLOR_BORDER)),
             )
             .show(ctx, |ui| {
                 ui.horizontal(|ui| {
@@ -175,7 +175,7 @@ impl OxideMixApp {
                 egui::Frame::new()
                     .fill(COLOR_PANEL)
                     .inner_margin(egui::Margin::symmetric(10, 10))
-                    .stroke(egui::Stroke::new(1.0, COLOR_BORDER)),
+                    .stroke(egui::Stroke::new(1.0_f32, COLOR_BORDER)),
             )
             .show(ctx, |ui| {
                 ui.horizontal(|ui| {
@@ -330,7 +330,7 @@ impl OxideMixApp {
                 egui::Frame::new()
                     .fill(COLOR_PANEL)
                     .inner_margin(egui::Margin::symmetric(12, 8))
-                    .stroke(egui::Stroke::new(1.0, COLOR_BORDER)),
+                    .stroke(egui::Stroke::new(1.0_f32, COLOR_BORDER)),
             )
             .show(ctx, |ui| {
                 ui.label(
@@ -356,7 +356,7 @@ impl OxideMixApp {
                             egui::Frame::new()
                                 .fill(COLOR_SURFACE)
                                 .corner_radius(egui::CornerRadius::same(4))
-                                .stroke(egui::Stroke::new(2.0, border_color))
+                                .stroke(egui::Stroke::new(2.0_f32, border_color))
                                 .inner_margin(egui::Margin::same(8))
                                 .show(ui, |ui| {
                                     ui.set_width(190.0);
@@ -653,7 +653,7 @@ fn render_monitor(
     painter.rect_stroke(
         rect,
         egui::CornerRadius::same(4),
-        egui::Stroke::new(2.0, tally_color),
+        egui::Stroke::new(2.0_f32, tally_color),
         egui::StrokeKind::Inside,
     );
 }
