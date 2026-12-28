@@ -1,0 +1,6 @@
+{
+  "name": "OxideMix",
+  "description": "Lightweight vMix-inspired live video switcher and audio mixer simulator with locked JSON Schema v1.0.0 contract validation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
