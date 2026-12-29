@@ -27,7 +27,9 @@ pub use recording::{
 pub use sources::{BlankSource, ColorBarSource, FallbackSource, SolidColorSource};
 pub use tier2::{
     capabilities, probe_ffmpeg_decoder, probe_ndi_output, probe_rtmp_output, probe_srt_transport,
-    probe_wgpu_compositor, MediaCapabilities,
+    probe_wgpu_compositor, sync_compositor_from_state, validate_rtmp_config, validate_srt_config,
+    FfmpegDecoderConfig, MediaCapabilities, NdiAlphaMode, NdiOutputConfig, RtmpDestination,
+    RtmpStreamConfig, SrtAlphaMode, SrtConfig, SrtMode, StreamingAdapter,
 };
 
 /// Pixel format descriptor for decoded or composited video frames.
@@ -447,5 +449,93 @@ mod tests {
         ));
         src.set_offline(false);
         assert!(matches!(src.next_frame(), Ok(Some(_))));
+    }
+
+    #[test]
+    fn srt_config_validation_enforces_transport_rules() {
+        let valid = SrtConfig {
+            mode: SrtMode::Caller,
+            host: "127.0.0.1".to_owned(),
+            port: 9000,
+            latency_ms: 120,
+            key_length: 32,
+            passphrase: "studio-secret-passphrase".to_owned(),
+            stream_id: "live-main".to_owned(),
+            alpha_mode: SrtAlphaMode::None,
+            hardware_decode: false,
+        };
+        assert!(validate_srt_config(&valid).is_ok());
+
+        let mut no_host = valid.clone();
+        no_host.host = "   ".to_owned();
+        assert!(validate_srt_config(&no_host).is_err());
+
+        let mut short_pass = valid.clone();
+        short_pass.passphrase = "short".to_owned();
+        assert!(validate_srt_config(&short_pass).is_err());
+
+        let mut bad_key = valid.clone();
+        bad_key.key_length = 20;
+        assert!(validate_srt_config(&bad_key).is_err());
+
+        let mut missing_pass = valid;
+        missing_pass.passphrase.clear();
+        assert!(validate_srt_config(&missing_pass).is_err());
+    }
+
+    #[test]
+    fn rtmp_config_validation_enforces_caps_and_schemes() {
+        let dest = |url: &str, enabled: bool| RtmpDestination {
+            url: url.to_owned(),
+            stream_key: "key-123".to_owned(),
+            enabled,
+        };
+        let valid = RtmpStreamConfig {
+            destinations: vec![
+                dest("rtmps://a.example/live", true),
+                dest("rtmp://b.example/live", true),
+                dest("rtmp://c.example/live", true),
+                dest("rtmp://d.example/live", false),
+            ],
+            video_bitrate_kbps: 4500,
+            audio_bitrate_kbps: 128,
+            keyframe_interval_sec: 2,
+        };
+        assert!(validate_rtmp_config(&valid).is_ok());
+
+        let mut four_active = valid.clone();
+        four_active.destinations[3].enabled = true;
+        assert!(validate_rtmp_config(&four_active).is_err());
+
+        let mut bad_scheme = valid.clone();
+        bad_scheme.destinations[0].url = "http://invalid.example".to_owned();
+        assert!(validate_rtmp_config(&bad_scheme).is_err());
+
+        let mut six_total = valid;
+        six_total.destinations.push(dest("rtmp://e.example", false));
+        six_total.destinations.push(dest("rtmp://f.example", false));
+        assert!(validate_rtmp_config(&six_total).is_err());
+    }
+
+    #[test]
+    fn sync_compositor_applies_switcher_state_and_ftb() {
+        let mut state = oxidemix_core::SwitcherState::default_minimal();
+        state.active_transition.progress = 0.5;
+        state.active_transition.in_flight = true;
+        state.overlays[0].active = true;
+        state.overlays[0].input_id = Some("inp-3".to_owned());
+
+        let mut pipeline = CompositorPipeline::new("main", 4);
+        pipeline.set_target_and_mask(OutputTarget::External1, OutputOverlayMask::all());
+        assert!(sync_compositor_from_state(&mut pipeline, &state, false).is_ok());
+        assert_eq!(
+            pipeline.visible_overlays_for(OutputTarget::External1, OutputOverlayMask::all()),
+            vec![1]
+        );
+
+        assert!(sync_compositor_from_state(&mut pipeline, &state, true).is_ok());
+        assert!(pipeline
+            .visible_overlays_for(OutputTarget::External1, OutputOverlayMask::all())
+            .is_empty());
     }
 }

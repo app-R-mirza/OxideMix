@@ -319,15 +319,26 @@ async fn handle_tcp_connection(
                                     queue.set_command_response(format_err("UNSUBSCRIBE", &msg));
                                 }
                                 Ok(TcpCommand::Xml) => {
-                                    let xml = build_minimal_xml_reply(&state);
-                                    queue.set_command_response(format_binary_response("XML", &xml));
+                                    let reply = match state.state_snapshot() {
+                                        Ok(snap) => {
+                                            let xml = crate::vmix_api::render_state_xml(&snap);
+                                            format_binary_response("XML", &xml)
+                                        }
+                                        Err(_) => format_err("XML", "State unavailable"),
+                                    };
+                                    queue.set_command_response(reply);
                                 }
                                 Ok(TcpCommand::Acts { .. }) => {
                                     queue.set_command_response(format_err("ACTS", "No Input"));
                                 }
-                                Ok(TcpCommand::Function { name, .. }) => {
-                                    let msg = format!("Unsupported function {name}");
-                                    queue.set_command_response(format_err("FUNCTION", &msg));
+                                Ok(TcpCommand::Function { name, query }) => {
+                                    let reply = match crate::vmix_api::dispatch_vmix_function(
+                                        &state, &name, &query,
+                                    ) {
+                                        Ok(msg) => format_ok("FUNCTION", &msg),
+                                        Err(err) => format_err("FUNCTION", &err.to_string()),
+                                    };
+                                    queue.set_command_response(reply);
                                 }
                                 Err(e) => {
                                     queue.set_command_response(format_err("CMD", &e.to_string()));
@@ -358,26 +369,4 @@ fn build_tally_reply(state: &crate::AppState) -> String {
     };
     let ids: Vec<String> = snap.inputs.iter().map(|i| i.id.clone()).collect();
     format_tally_from_snapshot(&tally, &ids)
-}
-
-#[cfg(feature = "tcp_api")]
-fn build_minimal_xml_reply(state: &crate::AppState) -> String {
-    let Ok(snap) = state.state_snapshot() else {
-        return "<vmix><version>0.0.0</version></vmix>\r\n".to_owned();
-    };
-    let preview = snap
-        .inputs
-        .iter()
-        .find(|i| i.id == snap.preview_input_id)
-        .map_or(0, |i| i.index);
-    let active = snap
-        .inputs
-        .iter()
-        .find(|i| i.id == snap.program_input_id)
-        .map_or(0, |i| i.index);
-    format!(
-        "<vmix><version>{}</version><preview>{preview}</preview>\
-         <active>{active}</active></vmix>\r\n",
-        snap.schema_version
-    )
 }

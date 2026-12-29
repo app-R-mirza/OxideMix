@@ -34,15 +34,44 @@ const INPUT_CARD_EXPANDED_W: f32 = 204.0;
 const INPUT_CARD_COLLAPSED_W: f32 = 64.0;
 const INPUT_CARD_GAP: f32 = 8.0;
 
+#[derive(Debug, Clone, Copy, PartialEq)]
+struct TransitionSlot {
+    effect: TransitionType,
+    duration_ms: f64,
+}
+
+const fn transition_type_str(tr: TransitionType) -> &'static str {
+    match tr {
+        TransitionType::Cut => "cut",
+        TransitionType::Fade => "fade",
+        TransitionType::Merge => "merge",
+        TransitionType::Wipe => "wipe",
+        TransitionType::Stinger => "stinger",
+    }
+}
+
+const fn transition_type_label(tr: TransitionType) -> &'static str {
+    match tr {
+        TransitionType::Cut => "Cut",
+        TransitionType::Fade => "Fade",
+        TransitionType::Merge => "Merge",
+        TransitionType::Wipe => "Wipe",
+        TransitionType::Stinger => "Stinger",
+    }
+}
+
 /// Native OxideMix application shell driven strictly by [`SwitcherStateMachine`].
 #[derive(Debug)]
 pub struct OxideMixApp {
     machine: SwitcherStateMachine,
     command_seq: u64,
     show_audio_mixer: bool,
+    audio_mixer_detached: bool,
     show_extended_buses: bool,
     padlock_locked: bool,
     ftb_active: bool,
+    ftb_includes_audio: bool,
+    transition_slots: [TransitionSlot; 4],
     safe_areas_enabled: bool,
     recording_active: bool,
     low_volume_alert_enabled: bool,
@@ -70,9 +99,29 @@ impl OxideMixApp {
             machine,
             command_seq: 1,
             show_audio_mixer: true,
+            audio_mixer_detached: false,
             show_extended_buses: false,
             padlock_locked: false,
             ftb_active: false,
+            ftb_includes_audio: true,
+            transition_slots: [
+                TransitionSlot {
+                    effect: TransitionType::Fade,
+                    duration_ms: 500.0,
+                },
+                TransitionSlot {
+                    effect: TransitionType::Merge,
+                    duration_ms: 500.0,
+                },
+                TransitionSlot {
+                    effect: TransitionType::Wipe,
+                    duration_ms: 500.0,
+                },
+                TransitionSlot {
+                    effect: TransitionType::Stinger,
+                    duration_ms: 1000.0,
+                },
+            ],
             safe_areas_enabled: false,
             recording_active: false,
             low_volume_alert_enabled: false,
@@ -254,146 +303,173 @@ impl OxideMixApp {
         if !self.show_audio_mixer {
             return;
         }
-        egui::SidePanel::right("oxidemix_audio_mixer")
-            .resizable(true)
-            .default_width(268.0)
-            .min_width(210.0)
-            .frame(
-                egui::Frame::new()
-                    .fill(COLOR_PANEL)
-                    .inner_margin(egui::Margin::symmetric(10, 10))
-                    .stroke(egui::Stroke::new(1.0_f32, COLOR_BORDER)),
-            )
-            .show(ctx, |ui| {
-                ui.horizontal(|ui| {
-                    ui.label(
-                        egui::RichText::new("Audio Mixer")
-                            .strong()
-                            .color(COLOR_TEXT),
-                    );
-                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                        let label = if self.show_extended_buses {
-                            "M/A/B"
-                        } else {
-                            "Show A-G"
-                        };
-                        if ui.small_button(label).clicked() {
-                            self.show_extended_buses = !self.show_extended_buses;
-                        }
-                    });
+        if self.audio_mixer_detached {
+            egui::Window::new("Audio Mixer")
+                .default_width(268.0)
+                .min_width(210.0)
+                .resizable(true)
+                .frame(
+                    egui::Frame::new()
+                        .fill(COLOR_PANEL)
+                        .inner_margin(egui::Margin::symmetric(10, 10))
+                        .stroke(egui::Stroke::new(1.0_f32, COLOR_BORDER)),
+                )
+                .show(ctx, |ui| {
+                    self.render_audio_mixer_contents(ui);
                 });
-                ui.separator();
-
-                let mut pending_commands: Vec<(CommandType, Value)> = Vec::new();
-                egui::ScrollArea::vertical().show(ui, |ui| {
-                    ui.label(
-                        egui::RichText::new("BUSES (dBFS)")
-                            .size(11.0)
-                            .strong()
-                            .color(COLOR_MUTED),
-                    );
-                    ui.checkbox(&mut self.low_volume_alert_enabled, "Low Vol Alert (-20 dB)");
-
-                    for bus_id in AudioBusId::ALL {
-                        if !self.show_extended_buses
-                            && !matches!(bus_id, AudioBusId::M | AudioBusId::A | AudioBusId::B)
-                        {
-                            continue;
-                        }
-                        let bus = self.machine.state().audio_buses.get(bus_id);
-                        let mut gain_db = bus.gain_db;
-                        let muted = bus.muted;
-                        let solo = bus.solo;
-                        let peak_db = bus.peak_db;
-                        let clipping = bus.clipping || peak_db >= -0.1;
-                        let label = bus.label.clone();
-
-                        egui::Frame::new()
-                            .fill(COLOR_SURFACE)
-                            .corner_radius(egui::CornerRadius::same(4))
-                            .inner_margin(egui::Margin::same(6))
-                            .show(ui, |ui| {
-                                ui.horizontal(|ui| {
-                                    ui.label(egui::RichText::new(label).strong().color(COLOR_TEXT));
-                                    let (led_rect, _) = ui.allocate_exact_size(
-                                        egui::vec2(8.0, 8.0),
-                                        egui::Sense::hover(),
-                                    );
-                                    draw_clip_led(ui.painter(), led_rect.center(), clipping);
-                                    if clipping {
-                                        ui.label(
-                                            egui::RichText::new("CLIP")
-                                                .size(10.0)
-                                                .strong()
-                                                .color(COLOR_RED),
-                                        );
-                                    }
-
-                                    ui.with_layout(
-                                        egui::Layout::right_to_left(egui::Align::Center),
-                                        |ui| {
-                                            if draw_mute_button(ui, muted).clicked() {
-                                                pending_commands.push((
-                                                    CommandType::AudioUpdateBus,
-                                                    json!({
-                                                        "busId": bus_id.as_str(),
-                                                        "toggleMute": true
-                                                    }),
-                                                ));
-                                            }
-                                            let solo_fill =
-                                                if solo { COLOR_AMBER } else { COLOR_BORDER };
-                                            let solo_resp = ui
-                                                .add(
-                                                    egui::Button::new(
-                                                        egui::RichText::new("S")
-                                                            .size(11.0)
-                                                            .color(COLOR_TEXT),
-                                                    )
-                                                    .fill(solo_fill),
-                                                )
-                                                .on_hover_text(
-                                                    "Non-destructive Solo (Headphones \
-                                                     AFL/PFL only; Master bus is unaffected)",
-                                                );
-                                            if solo_resp.clicked() {
-                                                pending_commands.push((
-                                                    CommandType::AudioUpdateBus,
-                                                    json!({
-                                                        "busId": bus_id.as_str(),
-                                                        "solo": !solo
-                                                    }),
-                                                ));
-                                            }
-                                        },
-                                    );
-                                });
-                                ui.add_space(3.0);
-                                draw_dbfs_meter_bar(ui, peak_db, muted, clipping);
-                                ui.add_space(2.0);
-                                let changed = ui
-                                    .add(
-                                        egui::Slider::new(&mut gain_db, -60.0..=12.0).suffix(" dB"),
-                                    )
-                                    .changed();
-                                if changed {
-                                    pending_commands.push((
-                                        CommandType::AudioUpdateBus,
-                                        json!({
-                                            "busId": bus_id.as_str(),
-                                            "gainDb": gain_db
-                                        }),
-                                    ));
-                                }
-                            });
-                        ui.add_space(4.0);
-                    }
+        } else {
+            egui::SidePanel::right("oxidemix_audio_mixer")
+                .resizable(true)
+                .default_width(268.0)
+                .min_width(210.0)
+                .frame(
+                    egui::Frame::new()
+                        .fill(COLOR_PANEL)
+                        .inner_margin(egui::Margin::symmetric(10, 10))
+                        .stroke(egui::Stroke::new(1.0_f32, COLOR_BORDER)),
+                )
+                .show(ctx, |ui| {
+                    self.render_audio_mixer_contents(ui);
                 });
+        }
+    }
 
-                for (cmd, payload) in pending_commands {
-                    self.dispatch(cmd, payload);
+    fn render_audio_mixer_contents(&mut self, ui: &mut egui::Ui) {
+        ui.horizontal(|ui| {
+            ui.label(
+                egui::RichText::new("Audio Mixer")
+                    .strong()
+                    .color(COLOR_TEXT),
+            );
+            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                let dock_label = if self.audio_mixer_detached {
+                    "Dock"
+                } else {
+                    "Pin"
+                };
+                if ui
+                    .small_button(dock_label)
+                    .on_hover_text("Detach or dock Audio Mixer window")
+                    .clicked()
+                {
+                    self.audio_mixer_detached = !self.audio_mixer_detached;
+                }
+                let label = if self.show_extended_buses {
+                    "M/A/B"
+                } else {
+                    "Show A-G"
+                };
+                if ui.small_button(label).clicked() {
+                    self.show_extended_buses = !self.show_extended_buses;
                 }
             });
+        });
+        ui.separator();
+
+        let mut pending_commands: Vec<(CommandType, Value)> = Vec::new();
+        egui::ScrollArea::vertical().show(ui, |ui| {
+            ui.label(
+                egui::RichText::new("BUSES (dBFS)")
+                    .size(11.0)
+                    .strong()
+                    .color(COLOR_MUTED),
+            );
+            ui.checkbox(&mut self.low_volume_alert_enabled, "Low Vol Alert (-20 dB)");
+
+            for bus_id in AudioBusId::ALL {
+                if !self.show_extended_buses
+                    && !matches!(bus_id, AudioBusId::M | AudioBusId::A | AudioBusId::B)
+                {
+                    continue;
+                }
+                let bus = self.machine.state().audio_buses.get(bus_id);
+                let mut gain_db = bus.gain_db;
+                let muted = bus.muted;
+                let solo = bus.solo;
+                let peak_db = bus.peak_db;
+                let clipping = bus.clipping || peak_db >= -0.1;
+                let label = bus.label.clone();
+
+                egui::Frame::new()
+                    .fill(COLOR_SURFACE)
+                    .corner_radius(egui::CornerRadius::same(4))
+                    .inner_margin(egui::Margin::same(6))
+                    .show(ui, |ui| {
+                        ui.horizontal(|ui| {
+                            ui.label(egui::RichText::new(label).strong().color(COLOR_TEXT));
+                            let (led_rect, _) =
+                                ui.allocate_exact_size(egui::vec2(8.0, 8.0), egui::Sense::hover());
+                            draw_clip_led(ui.painter(), led_rect.center(), clipping);
+                            if clipping {
+                                ui.label(
+                                    egui::RichText::new("CLIP")
+                                        .size(10.0)
+                                        .strong()
+                                        .color(COLOR_RED),
+                                );
+                            }
+
+                            ui.with_layout(
+                                egui::Layout::right_to_left(egui::Align::Center),
+                                |ui| {
+                                    if draw_mute_button(ui, muted).clicked() {
+                                        pending_commands.push((
+                                            CommandType::AudioUpdateBus,
+                                            json!({
+                                                "busId": bus_id.as_str(),
+                                                "toggleMute": true
+                                            }),
+                                        ));
+                                    }
+                                    let solo_fill = if solo { COLOR_AMBER } else { COLOR_BORDER };
+                                    let solo_resp = ui
+                                        .add(
+                                            egui::Button::new(
+                                                egui::RichText::new("S")
+                                                    .size(11.0)
+                                                    .color(COLOR_TEXT),
+                                            )
+                                            .fill(solo_fill),
+                                        )
+                                        .on_hover_text(
+                                            "Non-destructive Solo (Headphones \
+                                             AFL/PFL only; Master bus is unaffected)",
+                                        );
+                                    if solo_resp.clicked() {
+                                        pending_commands.push((
+                                            CommandType::AudioUpdateBus,
+                                            json!({
+                                                "busId": bus_id.as_str(),
+                                                "solo": !solo
+                                            }),
+                                        ));
+                                    }
+                                },
+                            );
+                        });
+                        ui.add_space(3.0);
+                        draw_dbfs_meter_bar(ui, peak_db, muted, clipping);
+                        ui.add_space(2.0);
+                        let changed = ui
+                            .add(egui::Slider::new(&mut gain_db, -60.0..=12.0).suffix(" dB"))
+                            .changed();
+                        if changed {
+                            pending_commands.push((
+                                CommandType::AudioUpdateBus,
+                                json!({
+                                    "busId": bus_id.as_str(),
+                                    "gainDb": gain_db
+                                }),
+                            ));
+                        }
+                    });
+                ui.add_space(4.0);
+            }
+        });
+
+        for (cmd, payload) in pending_commands {
+            self.dispatch(cmd, payload);
+        }
     }
 
     fn render_input_bar(&mut self, ctx: &egui::Context) {
@@ -401,14 +477,22 @@ impl OxideMixApp {
         let state = self.machine.state();
         let preview_id = state.preview_input_id.clone();
         let program_id = state.program_input_id.clone();
-        let inputs: Vec<(String, u32, String, bool)> = state
+        let inputs: Vec<(String, u32, String, bool, bool)> = state
             .inputs
             .iter()
-            .map(|i| (i.id.clone(), i.index, i.name.clone(), i.audio.muted))
+            .map(|i| {
+                (
+                    i.id.clone(),
+                    i.index,
+                    i.name.clone(),
+                    i.audio.muted,
+                    i.audio.follow_video,
+                )
+            })
             .collect();
         let overlay_active_for: Vec<Vec<u8>> = inputs
             .iter()
-            .map(|(id, _, _, _)| {
+            .map(|(id, _, _, _, _)| {
                 state
                     .overlays
                     .iter()
@@ -443,7 +527,9 @@ impl OxideMixApp {
                 egui::ScrollArea::horizontal().show(ui, |ui| {
                     let view_clip = ui.clip_rect().expand(64.0);
                     ui.horizontal(|ui| {
-                        for (idx, (id, input_index, name, muted)) in inputs.iter().enumerate() {
+                        for (idx, (id, input_index, name, muted, follow_video)) in
+                            inputs.iter().enumerate()
+                        {
                             let is_collapsed = self.collapsed_inputs.contains(id);
                             let is_paused = self.live_paused_inputs.contains(id);
                             let card_w = if is_collapsed {
@@ -582,6 +668,28 @@ impl OxideMixApp {
                                         {
                                             toggle_pause = Some(id.clone());
                                         }
+                                        let afv_fill = if *follow_video {
+                                            COLOR_EMERALD
+                                        } else {
+                                            COLOR_BORDER
+                                        };
+                                        let afv_btn = egui::Button::new(
+                                            egui::RichText::new("AFV").size(10.0).color(COLOR_TEXT),
+                                        )
+                                        .fill(afv_fill);
+                                        if ui
+                                            .add(afv_btn)
+                                            .on_hover_text("Audio Follow Video")
+                                            .clicked()
+                                        {
+                                            pending.push((
+                                                CommandType::AudioUpdateInput,
+                                                json!({
+                                                    "inputId": id,
+                                                    "followVideo": !follow_video
+                                                }),
+                                            ));
+                                        }
                                     });
                                     ui.add_space(3.0);
                                     ui.horizontal(|ui| {
@@ -652,7 +760,6 @@ impl OxideMixApp {
             .find(|i| i.id == state.program_input_id)
             .map(|i| format!("{} · {}", i.index, i.name))
             .unwrap_or_else(|| state.program_input_id.clone());
-        let default_duration = state.default_duration_ms;
         let mut tbar_progress = state.active_transition.progress;
         let tbar_locked = state.active_transition.t_bar_locked;
         let overlays_summary: Vec<(u8, bool, String, &'static str, u32, u32)> = state
@@ -677,6 +784,8 @@ impl OxideMixApp {
 
         let active_alert = self.alerts.active_alert();
         let ftb_active = self.ftb_active;
+        let mut ftb_includes_audio = self.ftb_includes_audio;
+        let mut slots = self.transition_slots;
         let safe_areas = self.safe_areas_enabled;
         let mut pending: Vec<(CommandType, Value)> = Vec::new();
         let mut toggle_ftb = false;
@@ -714,7 +823,7 @@ impl OxideMixApp {
                 }
 
                 let total_w = ui.available_width().max(320.0);
-                let center_w = 172.0_f32;
+                let center_w = 212.0_f32;
                 let monitor_w = ((total_w - center_w - 24.0) * 0.5).max(160.0);
                 let monitor_h = (monitor_w * 9.0 / 16.0).clamp(160.0, 380.0);
 
@@ -750,37 +859,105 @@ impl OxideMixApp {
                         );
                         ui.add_space(4.0);
 
-                        for (label, tr_type) in [
-                            ("Cut", TransitionType::Cut),
-                            ("Fade", TransitionType::Fade),
-                            ("Merge", TransitionType::Merge),
-                            ("Wipe", TransitionType::Wipe),
-                            ("Stinger", TransitionType::Stinger),
-                        ] {
-                            let tr_str = match tr_type {
-                                TransitionType::Cut => "cut",
-                                TransitionType::Fade => "fade",
-                                TransitionType::Merge => "merge",
-                                TransitionType::Wipe => "wipe",
-                                TransitionType::Stinger => "stinger",
-                            };
-                            let duration = if tr_type == TransitionType::Cut {
-                                0.0
-                            } else {
-                                default_duration
-                            };
-                            let btn = egui::Button::new(
-                                egui::RichText::new(label).strong().color(COLOR_TEXT),
-                            )
-                            .min_size(egui::vec2(center_w - 8.0, 26.0))
-                            .fill(COLOR_SURFACE);
-                            if ui.add(btn).clicked() {
+                        let quick_play_btn = egui::Button::new(
+                            egui::RichText::new("Quick Play").strong().color(COLOR_TEXT),
+                        )
+                        .min_size(egui::vec2(center_w - 8.0, 26.0))
+                        .fill(COLOR_BLUE);
+                        if ui
+                            .add(quick_play_btn)
+                            .on_hover_text("500 ms Fade transition from Preview to Program")
+                            .clicked()
+                        {
+                            pending.push((
+                                CommandType::TransitionExecute,
+                                json!({ "type": "fade", "durationMs": 500.0 }),
+                            ));
+                        }
+                        ui.add_space(3.0);
+
+                        let cut_btn = egui::Button::new(
+                            egui::RichText::new("Cut").strong().color(COLOR_TEXT),
+                        )
+                        .min_size(egui::vec2(center_w - 8.0, 26.0))
+                        .fill(COLOR_SURFACE);
+                        if ui.add(cut_btn).clicked() {
+                            pending.push((
+                                CommandType::TransitionExecute,
+                                json!({ "type": "cut", "durationMs": 0.0 }),
+                            ));
+                        }
+                        ui.add_space(3.0);
+
+                        let slot_effects = [
+                            TransitionType::Fade,
+                            TransitionType::Merge,
+                            TransitionType::Wipe,
+                            TransitionType::Stinger,
+                        ];
+                        let slot_durations = [250.0_f64, 500.0, 1000.0, 1500.0, 2000.0];
+                        for (idx, slot) in slots.iter_mut().enumerate() {
+                            let prev_fx = slot.effect;
+                            let prev_dur = slot.duration_ms;
+                            ui.horizontal(|ui| {
+                                let label = transition_type_label(slot.effect);
+                                let btn = egui::Button::new(
+                                    egui::RichText::new(label).strong().color(COLOR_TEXT),
+                                )
+                                .min_size(egui::vec2(66.0, 24.0))
+                                .fill(COLOR_SURFACE);
+                                if ui.add(btn).clicked() {
+                                    let tr_str = transition_type_str(slot.effect);
+                                    pending.push((
+                                        CommandType::TransitionExecute,
+                                        json!({
+                                            "type": tr_str,
+                                            "durationMs": slot.duration_ms
+                                        }),
+                                    ));
+                                }
+                                egui::ComboBox::from_id_salt(("tr_slot_fx", idx))
+                                    .width(60.0)
+                                    .selected_text(label)
+                                    .show_ui(ui, |ui| {
+                                        for fx in slot_effects {
+                                            ui.selectable_value(
+                                                &mut slot.effect,
+                                                fx,
+                                                transition_type_label(fx),
+                                            );
+                                        }
+                                    });
+                                let dur_label = format!("{}ms", slot.duration_ms.round() as u32);
+                                egui::ComboBox::from_id_salt(("tr_slot_dur", idx))
+                                    .width(56.0)
+                                    .selected_text(dur_label)
+                                    .show_ui(ui, |ui| {
+                                        for dur in slot_durations {
+                                            ui.selectable_value(
+                                                &mut slot.duration_ms,
+                                                dur,
+                                                format!("{}ms", dur.round() as u32),
+                                            );
+                                        }
+                                    });
+                            });
+                            if idx == 0 && slot.effect != prev_fx {
                                 pending.push((
-                                    CommandType::TransitionExecute,
-                                    json!({ "type": tr_str, "durationMs": duration }),
+                                    CommandType::SetAutoButton,
+                                    json!({
+                                        "slot": 0,
+                                        "type": transition_type_str(slot.effect)
+                                    }),
                                 ));
                             }
-                            ui.add_space(3.0);
+                            if idx == 0 && (slot.duration_ms - prev_dur).abs() > f64::EPSILON {
+                                pending.push((
+                                    CommandType::SetTransitionDuration,
+                                    json!({ "durationMs": slot.duration_ms }),
+                                ));
+                            }
+                            ui.add_space(2.0);
                         }
 
                         let ftb_fill = if ftb_active { COLOR_RED } else { COLOR_SURFACE };
@@ -799,6 +976,7 @@ impl OxideMixApp {
                         {
                             toggle_ftb = true;
                         }
+                        ui.checkbox(&mut ftb_includes_audio, "FTB includes audio");
 
                         ui.add_space(6.0);
                         ui.label(
@@ -871,6 +1049,8 @@ impl OxideMixApp {
                 });
             });
 
+        self.transition_slots = slots;
+        self.ftb_includes_audio = ftb_includes_audio;
         if toggle_safe_areas {
             self.safe_areas_enabled = !self.safe_areas_enabled;
         }

@@ -14,9 +14,9 @@ pub use dsp::{
     MeterTone, NoiseGate, ThreeBandEq, BUS_COUNT, DEFAULT_SAMPLE_RATE_HZ, METER_FLOOR_DBFS,
 };
 pub use engine::{
-    check_vst3_allowed, compute_mix_minus_mask, process_gap_handling,
-    resolve_master_headphones_priority, AudioMixerEngine, DevicePriorityWinner, GapStats,
-    RingBufferAudioSink, DEFAULT_MAX_DELAY_MS,
+    check_vst3_allowed, compute_mix_minus_mask, map_switcher_gain_db, process_gap_handling,
+    resolve_master_headphones_priority, AudioMixerEngine, BusAudioSync, DevicePriorityWinner,
+    GapStats, InputAudioSync, RingBufferAudioSink, SwitcherAudioSync, DEFAULT_MAX_DELAY_MS,
 };
 
 /// Negotiated audio stream format.
@@ -303,5 +303,82 @@ mod tests {
         assert!(engine.flush_bus_to_sink(BusId::M, 4, &mut sink).is_ok());
         assert_eq!(sink.total_written_samples(), 8);
         assert!((sink.samples()[0] - 0.25_f32).abs() < 1.0e-5_f32);
+    }
+
+    #[test]
+    fn switcher_gain_mapping_splits_fader_and_makeup_gain() {
+        assert_eq!(map_switcher_gain_db(-60.0_f32), (0.0_f32, 0.0_f32));
+        assert_eq!(map_switcher_gain_db(f32::NAN), (0.0_f32, 0.0_f32));
+        let (fader_neg6, boost_neg6) = map_switcher_gain_db(-6.0_f32);
+        assert!(fader_neg6 > 0.49_f32 && fader_neg6 < 0.52_f32);
+        assert_eq!(boost_neg6, 0.0_f32);
+        assert_eq!(map_switcher_gain_db(6.0_f32), (1.0_f32, 6.0_f32));
+        assert_eq!(map_switcher_gain_db(20.0_f32), (1.0_f32, 12.0_f32));
+    }
+
+    #[test]
+    fn apply_switcher_sync_updates_routing_and_preserves_dsp() {
+        let mut engine = AudioMixerEngine::default();
+        let mut existing = InputStripConfig::new("cam-1");
+        existing.delay_ms = 42.0_f32;
+        existing.solo_mode = SoloMode::Pfl;
+        engine.upsert_strip(existing);
+
+        let buses = BusId::ALL.map(|id| BusAudioSync {
+            id,
+            gain_db: if id == BusId::M { -6.0_f32 } else { 0.0_f32 },
+            muted: id == BusId::A,
+            solo: false,
+        });
+
+        let sync = SwitcherAudioSync {
+            ftb_active: true,
+            ftb_includes_audio: true,
+            buses,
+            inputs: vec![
+                InputAudioSync {
+                    id: "cam-1".to_owned(),
+                    gain_db: 3.0_f32,
+                    muted: false,
+                    solo: true,
+                    follow_video: true,
+                    is_live_on_program: true,
+                    bus_routing_mask: 0b0000_0011,
+                },
+                InputAudioSync {
+                    id: "mic-1".to_owned(),
+                    gain_db: 0.0_f32,
+                    muted: true,
+                    solo: false,
+                    follow_video: false,
+                    is_live_on_program: false,
+                    bus_routing_mask: 0b0000_0001,
+                },
+            ],
+        };
+
+        engine.apply_switcher_sync(&sync);
+        assert_eq!(engine.ftb_gain, 0.0_f32);
+        assert!(engine.buses[BusId::A.index()].muted);
+        assert!(engine.buses[BusId::M.index()].fader < 0.6_f32);
+
+        if let Some(cfg) = engine.strip_config_mut("cam-1") {
+            assert_eq!(cfg.delay_ms, 42.0_f32);
+            assert_eq!(cfg.solo_mode, SoloMode::Pfl);
+            assert_eq!(cfg.fader, 1.0_f32);
+            assert_eq!(cfg.gain_db, 3.0_f32);
+            assert!(cfg.solo);
+            assert!(cfg.afv_enabled);
+            assert_eq!(cfg.bus_routing_mask, 0b0000_0011);
+        } else {
+            panic!("cam-1 strip must exist");
+        }
+
+        assert!(engine.strip_config_mut("mic-1").is_some_and(|c| c.muted));
+
+        let mut no_ftb_audio = sync;
+        no_ftb_audio.ftb_includes_audio = false;
+        engine.apply_switcher_sync(&no_ftb_audio);
+        assert_eq!(engine.ftb_gain, 1.0_f32);
     }
 }

@@ -8,7 +8,7 @@ use std::sync::{Arc, Mutex};
 
 use axum::extract::ws::{Message, WebSocket};
 use axum::extract::{DefaultBodyLimit, State, WebSocketUpgrade};
-use axum::http::{header, HeaderMap, StatusCode};
+use axum::http::{header, HeaderMap, StatusCode, Uri};
 use axum::response::{IntoResponse, Response};
 use axum::routing::{get, post};
 use axum::{Json, Router};
@@ -20,6 +20,7 @@ use serde::Serialize;
 use tokio::sync::broadcast;
 
 pub mod tcp_api;
+pub mod vmix_api;
 
 /// Default bind address restricted to localhost for safe operation out of the box.
 pub const DEFAULT_BIND_ADDR: &str = "127.0.0.1:8088";
@@ -243,13 +244,22 @@ fn is_valid_port_suffix(suffix: &str) -> bool {
 pub fn build_router(state: AppState) -> Router {
     let command_route = post(handle_command).layer(DefaultBodyLimit::max(MAX_COMMAND_BODY_BYTES));
 
-    Router::new()
+    let mut router = Router::new()
         .route("/health", get(handle_health))
         .route("/api/v1/state", get(handle_get_state))
         .route("/api/v1/tally", get(handle_get_tally))
         .route("/api/v1/command", command_route)
-        .route("/api/v1/ws", get(handle_ws_upgrade))
-        .with_state(state)
+        .route("/api/v1/ws", get(handle_ws_upgrade));
+
+    #[cfg(feature = "vmix_xml_api")]
+    {
+        router = router
+            .route("/", get(handle_vmix_api))
+            .route("/api", get(handle_vmix_api))
+            .route("/api/", get(handle_vmix_api));
+    }
+
+    router.with_state(state)
 }
 
 /// Parses a bind address string into a [`SocketAddr`].
@@ -302,6 +312,70 @@ async fn handle_get_tally(State(state): State<AppState>) -> Response {
     match state.tally_snapshot() {
         Ok(tally) => (StatusCode::OK, Json(tally)).into_response(),
         Err(err) => err.into_response(),
+    }
+}
+
+#[cfg(feature = "vmix_xml_api")]
+fn vmix_response(status: StatusCode, content_type: &'static str, body: String) -> Response {
+    (
+        status,
+        [
+            (header::CONTENT_TYPE, content_type),
+            (header::X_CONTENT_TYPE_OPTIONS, "nosniff"),
+        ],
+        body,
+    )
+        .into_response()
+}
+
+#[cfg(feature = "vmix_xml_api")]
+async fn handle_vmix_api(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    uri: Uri,
+) -> Response {
+    if !state.is_origin_allowed(&headers) {
+        return ControlError::OriginForbidden.into_response();
+    }
+
+    let raw_query = uri.query().unwrap_or("");
+    let pairs = match vmix_api::parse_query_pairs(raw_query) {
+        Ok(parsed) => parsed,
+        Err(err) => {
+            return vmix_response(
+                StatusCode::BAD_REQUEST,
+                "text/plain; charset=utf-8",
+                err.to_string(),
+            );
+        }
+    };
+
+    let func_opt = vmix_api::find_param(&pairs, "function").filter(|s| !s.is_empty());
+    let Some(func_name) = func_opt else {
+        return match state.state_snapshot() {
+            Ok(snap) => vmix_response(
+                StatusCode::OK,
+                "application/xml; charset=utf-8",
+                vmix_api::render_state_xml(&snap),
+            ),
+            Err(err) => err.into_response(),
+        };
+    };
+
+    match vmix_api::dispatch_vmix_function(&state, func_name, raw_query) {
+        Ok(msg) => vmix_response(StatusCode::OK, "text/plain; charset=utf-8", msg),
+        Err(err) => {
+            let status = match err {
+                vmix_api::VmixApiError::InvalidQuery(_)
+                | vmix_api::VmixApiError::InvalidParam(_) => StatusCode::BAD_REQUEST,
+                vmix_api::VmixApiError::ForbiddenFunction(_) => StatusCode::FORBIDDEN,
+                vmix_api::VmixApiError::InputNotFound(_) => StatusCode::NOT_FOUND,
+                vmix_api::VmixApiError::Rejected(_) => StatusCode::UNPROCESSABLE_ENTITY,
+                vmix_api::VmixApiError::UnsupportedFunction(_) => StatusCode::NOT_IMPLEMENTED,
+                vmix_api::VmixApiError::StateUnavailable => StatusCode::INTERNAL_SERVER_ERROR,
+            };
+            vmix_response(status, "text/plain; charset=utf-8", err.to_string())
+        }
     }
 }
 

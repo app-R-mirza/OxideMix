@@ -641,3 +641,89 @@ impl AudioMeterTap for AudioMixerEngine {
         AudioMeterLevel::default()
     }
 }
+
+/// Snapshot of a single input strip's switcher-controlled audio fields.
+#[derive(Debug, Clone, PartialEq)]
+pub struct InputAudioSync {
+    pub id: String,
+    pub gain_db: f32,
+    pub muted: bool,
+    pub solo: bool,
+    pub follow_video: bool,
+    pub is_live_on_program: bool,
+    pub bus_routing_mask: u8,
+}
+
+/// Snapshot of a single output bus's switcher-controlled audio fields.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct BusAudioSync {
+    pub id: BusId,
+    pub gain_db: f32,
+    pub muted: bool,
+    pub solo: bool,
+}
+
+/// Complete switcher-to-audio synchronization batch applied without resetting DSP settings.
+#[derive(Debug, Clone, PartialEq)]
+pub struct SwitcherAudioSync {
+    pub ftb_active: bool,
+    pub ftb_includes_audio: bool,
+    pub buses: [BusAudioSync; BUS_COUNT],
+    pub inputs: Vec<InputAudioSync>,
+}
+
+/// Splits a switcher gain in dB (`-60..=+12`) into `(fader_linear, makeup_gain_db)`.
+#[must_use]
+pub fn map_switcher_gain_db(db: f32) -> (f32, f32) {
+    if !db.is_finite() || db <= -60.0_f32 {
+        (0.0_f32, 0.0_f32)
+    } else if db <= 0.0_f32 {
+        (db_to_linear(db).clamp(0.0_f32, 1.0_f32), 0.0_f32)
+    } else {
+        (1.0_f32, db.clamp(0.0_f32, 12.0_f32))
+    }
+}
+
+impl AudioMixerEngine {
+    /// Applies switcher fader, mute, solo, AFV, routing, and FTB-audio state while preserving
+    /// operator-configured DSP settings (EQ, gate, compressor, delay, matrix, and solo mode).
+    pub fn apply_switcher_sync(&mut self, sync: &SwitcherAudioSync) {
+        self.ftb_gain = if sync.ftb_active && sync.ftb_includes_audio {
+            0.0_f32
+        } else {
+            1.0_f32
+        };
+
+        for bus_sync in &sync.buses {
+            let (fader, gain_db) = map_switcher_gain_db(bus_sync.gain_db);
+            let target = &mut self.buses[bus_sync.id.index()];
+            target.fader = fader;
+            target.gain_db = gain_db;
+            target.muted = bus_sync.muted;
+            target.solo = bus_sync.solo;
+        }
+
+        for inp in &sync.inputs {
+            let (fader, gain_db) = map_switcher_gain_db(inp.gain_db);
+            if let Some(cfg) = self.strip_config_mut(&inp.id) {
+                cfg.fader = fader;
+                cfg.gain_db = gain_db;
+                cfg.muted = inp.muted;
+                cfg.solo = inp.solo;
+                cfg.afv_enabled = inp.follow_video;
+                cfg.is_live_on_program = inp.is_live_on_program;
+                cfg.bus_routing_mask = inp.bus_routing_mask;
+            } else {
+                let mut cfg = InputStripConfig::new(inp.id.clone());
+                cfg.fader = fader;
+                cfg.gain_db = gain_db;
+                cfg.muted = inp.muted;
+                cfg.solo = inp.solo;
+                cfg.afv_enabled = inp.follow_video;
+                cfg.is_live_on_program = inp.is_live_on_program;
+                cfg.bus_routing_mask = inp.bus_routing_mask;
+                self.upsert_strip(cfg);
+            }
+        }
+    }
+}

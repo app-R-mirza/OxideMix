@@ -126,10 +126,10 @@ jobs:
       - name: Inspect duplicate dependencies
         run: cargo tree -d
 
-      - name: Check optional media and TCP API feature gates (zero C deps)
+      - name: Check optional media and control feature gates (zero C deps)
         run: |
-          cargo check -p oxidemix-media --features "ffmpeg,wgpu_compositor,stinger_gpu"
-          cargo check -p oxidemix-control --features "tcp_api"
+          cargo check -p oxidemix-media --features "ffmpeg,wgpu_compositor,stinger_gpu,streaming_rtmp,srt_transport,ndi_output,dual_recorder"
+          cargo check -p oxidemix-control --features "tcp_api,vmix_xml_api"
 
   test-matrix:
     name: Test Matrix (${{ matrix.os }})
@@ -163,6 +163,23 @@ jobs:
 
       - name: Run oxidemix-core schema-gen tests
         run: cargo test -p oxidemix-core --features schema-gen
+
+      - name: Build Windows release binaries (--no-default-features)
+        if: runner.os == 'Windows'
+        run: |
+          cargo build --release -p oxidemix-ui --no-default-features
+          cargo build --release -p oxidemix-control --no-default-features
+
+      - name: Upload Windows executable artifacts
+        if: runner.os == 'Windows'
+        uses: actions/upload-artifact@v4
+        with:
+          name: oxidemix-windows-x64-exe
+          retention-days: 14
+          if-no-files-found: error
+          path: |
+            target/release/oxidemix-ui.exe
+            target/release/oxidemix-control.exe
 
   size-budget:
     name: Size Budget (Release & Bloat)
