@@ -329,11 +329,7 @@ fn vmix_response(status: StatusCode, content_type: &'static str, body: String) -
 }
 
 #[cfg(feature = "vmix_xml_api")]
-async fn handle_vmix_api(
-    State(state): State<AppState>,
-    headers: HeaderMap,
-    uri: Uri,
-) -> Response {
+async fn handle_vmix_api(State(state): State<AppState>, headers: HeaderMap, uri: Uri) -> Response {
     if !state.is_origin_allowed(&headers) {
         return ControlError::OriginForbidden.into_response();
     }

@@ -248,7 +248,11 @@ fn append_input_xml(xml: &mut String, input: &InputItem, program_id: &str) {
 }
 
 fn input_index_by_id(state: &SwitcherState, id: &str) -> u32 {
-    state.inputs.iter().find(|i| i.id == id).map_or(0, |i| i.index)
+    state
+        .inputs
+        .iter()
+        .find(|i| i.id == id)
+        .map_or(0, |i| i.index)
 }
 
 const fn xml_bool(val: bool) -> &'static str {
@@ -443,7 +447,9 @@ fn execute_overlay(
 ) -> Result<String, VmixApiError> {
     let idx = usize::from(channel.saturating_sub(1));
     let Some(ov) = snap.overlays.get(idx) else {
-        return Err(VmixApiError::InvalidParam("overlay channel out of range".to_owned()));
+        return Err(VmixApiError::InvalidParam(
+            "overlay channel out of range".to_owned(),
+        ));
     };
 
     let input_id = if find_param(pairs, "input").is_some() {
