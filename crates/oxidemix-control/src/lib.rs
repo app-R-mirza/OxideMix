@@ -8,7 +8,7 @@ use std::sync::{Arc, Mutex};
 
 use axum::extract::ws::{Message, WebSocket};
 use axum::extract::{DefaultBodyLimit, State, WebSocketUpgrade};
-use axum::http::{header, HeaderMap, StatusCode, Uri};
+use axum::http::{header, HeaderMap, StatusCode};
 use axum::response::{IntoResponse, Response};
 use axum::routing::{get, post};
 use axum::{Json, Router};
@@ -18,6 +18,9 @@ use oxidemix_core::{
 };
 use serde::Serialize;
 use tokio::sync::broadcast;
+
+#[cfg(feature = "vmix_xml_api")]
+use axum::http::Uri;
 
 pub mod tcp_api;
 pub mod vmix_api;
@@ -244,7 +247,7 @@ fn is_valid_port_suffix(suffix: &str) -> bool {
 pub fn build_router(state: AppState) -> Router {
     let command_route = post(handle_command).layer(DefaultBodyLimit::max(MAX_COMMAND_BODY_BYTES));
 
-    let mut router = Router::new()
+    let router = Router::new()
         .route("/health", get(handle_health))
         .route("/api/v1/state", get(handle_get_state))
         .route("/api/v1/tally", get(handle_get_tally))
@@ -252,12 +255,10 @@ pub fn build_router(state: AppState) -> Router {
         .route("/api/v1/ws", get(handle_ws_upgrade));
 
     #[cfg(feature = "vmix_xml_api")]
-    {
-        router = router
-            .route("/", get(handle_vmix_api))
-            .route("/api", get(handle_vmix_api))
-            .route("/api/", get(handle_vmix_api));
-    }
+    let router = router
+        .route("/", get(handle_vmix_api))
+        .route("/api", get(handle_vmix_api))
+        .route("/api/", get(handle_vmix_api));
 
     router.with_state(state)
 }
